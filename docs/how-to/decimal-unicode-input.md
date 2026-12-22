@@ -3,7 +3,7 @@
 ## Python's Decimal accepts Unicode full-width digits
 
 `decimal.Decimal()` interprets Unicode full-width digits (U+FF10–U+FF19:
-０１２３４５６７８９) as numbers as-is. When a user submits full-width digits through
+０１２３４５６７８９) directly as numbers. When a user submits full-width digits through
 an HTTP API, they can **pass straight through a Pydantic `str` field**.
 
 ```python
@@ -39,7 +39,7 @@ unicodedata.normalize("NFKC", "１.５")  # → "1.5"
 
 ## Validation with Pydantic
 
-We recommend forcing input normalization with a Pydantic `model_validator`.
+We recommend enforcing input normalization with a Pydantic `model_validator`.
 
 ```python
 from pydantic import BaseModel, Field, model_validator

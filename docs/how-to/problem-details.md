@@ -60,7 +60,7 @@ To use a different `base_url` for a specific call, pass it explicitly to overrid
 ## Use type-safe constants for problem_type
 
 `problem_type` is passed as a string literal, so a typo won't be caught by mypy.
-Manage them type-safely with a `StrEnum` in your project.
+Manage the values type-safely with a `StrEnum` in your project.
 
 ```python
 from enum import StrEnum

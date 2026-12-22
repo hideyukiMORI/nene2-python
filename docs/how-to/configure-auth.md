@@ -47,11 +47,11 @@ curl -H "X-Api-Key: key1" http://localhost:8080/notes
 
 ## Using both at once (AND condition)
 
-When both middlewares are added via `add_middleware`, requests must pass **both** checks (AND condition). A Bearer token alone or an API key alone will both result in 401.
+When both middlewares are added via `add_middleware`, requests must pass **both** checks (AND condition). Sending only a Bearer token or only an API key results in 401.
 
 ## Either-or authentication (Bearer Token OR API Key)
 
-If you want to accept **either** a Bearer token or an API key — whichever is present — the built-in middlewares cannot express this. Implement a custom middleware that reuses the existing verifiers:
+The built-in middlewares cannot accept **either** a Bearer token or an API key, whichever is present. Implement a custom middleware that reuses the existing verifiers:
 
 ```python
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint

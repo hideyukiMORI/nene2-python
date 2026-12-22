@@ -100,7 +100,7 @@ In maintenance mode the recurring obligations are the monthly
 
 When an on-demand FT does run, record each friction point (F-1, F-2, …) with a
 **kind** and a **decision**, so findings stay consistent and analyzable across
-trials rather than as free-form prose.
+trials instead of being recorded as free-form prose.
 
 **Friction kinds**
 

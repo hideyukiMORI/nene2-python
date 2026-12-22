@@ -31,7 +31,7 @@ app = FastAPI(lifespan=lifespan)
 ## 2. Type-safe access to app.state
 
 `app.state` is a `starlette.datastructures.State` object to which arbitrary
-attributes can be added dynamically. Since it has no type annotations, type
+attributes can be added dynamically. Since these attributes have no type annotations, type
 checking doesn't apply when accessing it.
 
 **Recommended: define typed accessor functions**

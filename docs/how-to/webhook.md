@@ -40,7 +40,7 @@ async def github_webhook(request: Request) -> JSONResponse:
 
 ## 2. Stripe style (signature with a timestamp)
 
-Stripe sends `Stripe-Signature: t=<timestamp>,v1=<hex>`. You HMAC the timestamp +
+Stripe sends `Stripe-Signature: t=<timestamp>,v1=<hex>`. You compute the HMAC of the timestamp +
 body.
 
 ```python

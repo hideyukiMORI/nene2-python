@@ -3,7 +3,7 @@
 ## parseaddr() is a lenient parser
 
 `email.utils.parseaddr()` parses RFC 2822 formats (`"Name <addr@example.com>"`),
-but **it does not raise on a malformed address — it returns an empty string**.
+but **it does not raise on a malformed address — it returns a pair of empty strings**.
 
 ```python
 from email.utils import parseaddr

@@ -73,7 +73,7 @@ When a handler raises an exception:
 3. that Response **does not pass through** the inner `RequestId` middleware
 4. result: **the 500 error has no `X-Request-Id`**
 
-For the same reason, if `SecurityHeadersMiddleware` is inner, error responses
+For the same reason, if `SecurityHeadersMiddleware` is inside `ErrorHandlerMiddleware`, error responses
 won't get security headers.
 
 ### The correct stack diagram

@@ -3,7 +3,7 @@
 ## Basic AsyncUseCaseProtocol implementation
 
 `AsyncUseCaseProtocol` is a Protocol (structural subtyping), so no inheritance is
-needed. Just implementing `async def execute(self, input_: I) -> O` conforms.
+needed. Simply implementing `async def execute(self, input_: I) -> O` is enough to conform.
 
 ```python
 from dataclasses import dataclass
@@ -57,7 +57,7 @@ async def get_user(
 
 ## DI for a UseCase with external dependencies
 
-A UseCase that takes a repository or external client gets those injected via
+A UseCase that takes a repository or external client has them injected via
 Depends too.
 
 ```python

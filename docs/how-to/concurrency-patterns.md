@@ -40,7 +40,7 @@ async def execute(self, input_: ListNotesInput) -> ListNotesOutput:
 
 ## threading (FT188)
 
-Under the GIL this is unsuited to CPU parallelism, but it is useful as a bridge to
+Under the GIL, threading is unsuited to CPU parallelism, but it is useful as a bridge to
 **legacy APIs whose blocking I/O hasn't been made async**.
 
 - `threading.Lock` / `asyncio.Lock` — protect shared state
@@ -55,7 +55,7 @@ Under the GIL this is unsuited to CPU parallelism, but it is useful as a bridge 
 1. `shell=False` only
 2. Validate the command name against an allowlist
 3. Set a timeout and an stdout size limit
-4. `# noqa: S603` for ruff only after the allowlist check (state the reason in the docstring)
+4. Add `# noqa: S603` for ruff only after the allowlist check (state the reason in the docstring)
 
 ---
 

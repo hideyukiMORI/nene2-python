@@ -145,7 +145,7 @@ def test_create_tag() -> None:
 
 ## Done
 
-The Tag domain you just built matches the Comment domain at `src/example/comment/`.
+The Tag domain you just built follows the same pattern as the Comment domain at `src/example/comment/`.
 See `src/example/tag/` for the full reference implementation.
 
 ## Next steps
