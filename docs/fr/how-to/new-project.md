@@ -139,8 +139,8 @@ app = create_app()
 
 > **Note sur l'ordre des middleware :** Le `add_middleware` de Starlette applique les middleware
 > dans l'ordre inverse d'enregistrement — le dernier enregistré devient la couche la plus externe.
-> Enregistrez `ErrorHandlerMiddleware` en premier pour qu'il englobe tout et capture toutes les
-> exceptions non gérées.
+> Enregistrez `ErrorHandlerMiddleware` en premier pour qu'il soit la couche la plus interne et capture les
+> exceptions non gérées des handlers de route.
 
 > **Règle CORS + Auth** : Enregistrez toujours `CORSMiddleware` *après* les middlewares d'auth.
 > Dans l'ordre inverse de Starlette, "dernier enregistré = le plus externe" signifie que CORS

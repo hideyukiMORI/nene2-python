@@ -1,7 +1,7 @@
 # Implémenter un repository SQLAlchemy
 
 Ce guide montre comment écrire un `SqlAlchemyXxxRepository` qui utilise
-`SqlAlchemyQueryExecutor` pour la persistance SQL brut — sans ORM, sans magie.
+`SqlAlchemyQueryExecutor` pour la persistance en SQL brut — sans ORM, sans magie.
 
 ## Prérequis
 
@@ -211,7 +211,7 @@ if affected == 0:
 
 ## 4. Entités avec des champs `datetime`
 
-Quand votre entité a un champ `created_at: datetime` soutenu par un
+Quand votre entité a un champ `created_at: datetime` alimenté par un
 `DEFAULT CURRENT_TIMESTAMP` généré par la base de données, utilisez `parse_db_datetime()`
 depuis `nene2.database`.
 
@@ -219,7 +219,7 @@ depuis `nene2.database`.
 
 SQLite stocke `CURRENT_TIMESTAMP` comme une **chaîne brute** (`"2026-05-20 12:34:56"`),
 pas comme un objet Python `datetime`. `datetime.fromisoformat()` analyse la chaîne mais retourne
-un datetime **naïf** (sans fuseau horaire), donc la réponse JSON fuit un timestamp ambigu.
+un datetime **naïf** (sans fuseau horaire), donc la réponse JSON laisse fuiter un timestamp ambigu.
 `parse_db_datetime()` gère les trois cas de manière transparente :
 
 | Driver | Valeur brute | Après `parse_db_datetime()` |

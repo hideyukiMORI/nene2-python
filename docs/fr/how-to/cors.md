@@ -65,7 +65,7 @@ app.add_middleware(
 ```
 
 **Note** : `add_middleware` est LIFO, donc ajouter `CORSMiddleware` en dernier le place à
-l'extérieur. L'appeler après `setup_middlewares()` fait s'exécuter CORS en position externe.
+l'extérieur. L'appeler après `setup_middlewares()` place CORS en position externe.
 
 ---
 

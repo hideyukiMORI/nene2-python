@@ -100,7 +100,7 @@ def create_user(
 
 ## 4. Vérifier les événements dans les tests
 
-Dans les tests, la complétion n'attend pas BackgroundTasks — sous TestClient, il s'exécute
+Dans les tests, il n'est pas nécessaire d'attendre la fin de BackgroundTasks — sous TestClient, il s'exécute
 de façon synchrone et immédiate.
 
 ```python

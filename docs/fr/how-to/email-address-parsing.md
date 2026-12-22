@@ -3,7 +3,7 @@
 ## parseaddr() est un analyseur permissif
 
 `email.utils.parseaddr()` analyse les formats RFC 2822 (`"Name <addr@example.com>"`),
-mais **il ne lève pas d'erreur sur une adresse malformée — il retourne une chaîne vide**.
+mais **il ne lève pas d'erreur sur une adresse malformée — il retourne une paire de chaînes vides**.
 
 ```python
 from email.utils import parseaddr

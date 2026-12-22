@@ -35,7 +35,7 @@ Le Content-Type est automatiquement défini à `application/problem+json`.
 
 ## Définir une base_url pour tout le projet
 
-Pour changer la `base_url` par défaut (`https://nene2.dev/problems/`) par une URL spécifique
+Pour remplacer la `base_url` par défaut (`https://nene2.dev/problems/`) par une URL spécifique
 au projet, appelez `configure_problem_details()` une fois au démarrage de l'application.
 
 ```python

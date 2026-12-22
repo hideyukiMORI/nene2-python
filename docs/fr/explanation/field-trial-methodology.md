@@ -52,7 +52,7 @@ l'[INDEX FT](../field-trials/INDEX.md) et du corpus how-to.
 la série "évitement des primitives dangereuses" : `secrets`/`hashlib`/`hmac` (crypto),
 `pickle`/`marshal`/`ast.literal_eval`/`eval` (désérialisation), `subprocess` (injection de commandes),
 `urllib.parse`/`ipaddress` (SSRF), `re` (ReDoS), `zipfile`/`tarfile`/`zlib`/`gzip`/`lzma`
-(bombes à glissement et de décompression), `string.Formatter`/`string.Template` (format-string / SSTI).
+(zip slip et bombes de décompression), `string.Formatter`/`string.Template` (format-string / SSTI).
 Ces FTs ont la plus grande valeur durable car ils servent également de **liste de contrôle d'audit**.
 
 ### Cadence
@@ -90,7 +90,7 @@ En mode maintenance, les obligations récurrentes sont le cycle mensuel
 - Si un FT candidat ne correspond à **aucun** des quatre déclencheurs ci-dessus, préférez
   **ne pas** l'exécuter — clôturez la boucle et consacrez le cycle aux issues ouvertes ou
   aux fonctionnalités du framework.
-- "Complétion" est une décision documentée, pas un nombre. Enregistrez la décision dans
+- "L'achèvement" est une décision documentée, pas un nombre. Enregistrez la décision dans
   [`docs/todo/current.md`](../todo/current.md) (et mettez à jour le
   [pied de page de l'INDEX FT](../field-trials/INDEX.md)) lorsque la boucle est mise en pause.
 

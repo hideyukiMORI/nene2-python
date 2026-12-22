@@ -3,7 +3,7 @@
 Ce tutoriel vous guide dans l'ajout du domaine `Tag` de zéro.
 En construisant chaque couche dans l'ordre, vous découvrirez comment l'architecture propre de nene2-python s'articule.
 
-> **Prérequis** : Complétez d'abord [Premiers pas](getting-started.md).
+> **Prérequis** : Terminez d'abord [Premiers pas](getting-started.md).
 
 ## Ce que nous allons construire
 
