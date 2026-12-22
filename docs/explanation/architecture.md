@@ -48,7 +48,7 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 ### RepositoryInterface
 
 - Defined as an ABC — the UseCase depends only on the interface
-- Same interface is implemented by InMemory and SQLAlchemy versions
+- The same interface is implemented by the InMemory and SQLAlchemy versions
 - `find_all`, `find_by_id`, `save`, `update`, `delete`, `count`
 
 ### ConcreteRepository

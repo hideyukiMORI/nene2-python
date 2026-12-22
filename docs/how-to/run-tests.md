@@ -66,7 +66,7 @@ def test_save_and_find(repo) -> None:
 
 ### HTTP integration tests
 
-Use FastAPI's `TestClient`. Tests the full stack from HTTP to repository.
+Use FastAPI's `TestClient`. These test the full stack from HTTP to repository.
 
 ```python
 def test_create_note_returns_201() -> None:

@@ -70,7 +70,7 @@ class MyHealthCheck:
 ```
 
 `HealthStatus` fields: `status: str` (`"ok"` or `"error"`), `checks: dict[str, str]`.
-`is_healthy` property returns `True` when `status == "ok"`.
+The `is_healthy` property returns `True` when `status == "ok"`.
 
 ### ETag and conditional requests
 
@@ -202,7 +202,7 @@ app.add_middleware(
 
 #### `add_middleware` arguments
 
-Starlette applies middleware in **reverse registration order** — the last registered becomes the outermost layer. Register `ErrorHandlerMiddleware` first so it catches all exceptions from every other middleware.
+Starlette applies middleware in **reverse registration order** — the last registered becomes the outermost layer. Register `ErrorHandlerMiddleware` first so it is the innermost layer and catches all unhandled exceptions from the route handlers.
 
 | Middleware | Keyword arguments | Default |
 |---|---|---|
@@ -213,7 +213,7 @@ Starlette applies middleware in **reverse registration order** — the last regi
 | `RequestSizeLimitMiddleware` | `max_bytes: int` | `1_048_576` (1 MiB) |
 | `ThrottleMiddleware` | `limit: int`, `window: int` | `60`, `60` |
 
-`ThrottleMiddleware` has no `enabled` flag — wrap with `if settings.throttle_enabled:` to disable it.
+`ThrottleMiddleware` has no `enabled` flag — wrap its registration in `if settings.throttle_enabled:` to make it optional.
 
 > **Note — `X-Forwarded-For` spoofing**: The rate limit key is derived from the first entry of the `X-Forwarded-For` header, which clients can forge. In production, always place the application behind a trusted reverse proxy (nginx, Caddy, AWS ALB, etc.) that rewrites `X-Forwarded-For` before the request reaches the app. See [ADR-0006](../adr/0006-rate-limiting.md) for details.
 
@@ -448,7 +448,7 @@ class TransferUseCase:
 
 `transactional()` uses `engine.begin()` internally — any exception inside the callback triggers an automatic rollback.
 
-**Testing with InMemory:** Implement `DatabaseTransactionManagerInterface` with a no-op executor that calls the callback directly. The `_in_tx` methods on the InMemory repository ignore the executor and operate on their in-memory store.
+**Testing with InMemory:** Implement `DatabaseTransactionManagerInterface` so that it calls the callback directly with a no-op executor. The `_in_tx` methods on the InMemory repository ignore the executor and operate on their in-memory store.
 
 ### `DatabaseHealthCheck`
 

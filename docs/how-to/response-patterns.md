@@ -5,7 +5,7 @@ Patterns for returning responses with FastAPI + nene2.
 **The default is "return an instance of the response model"** (§1). You return a
 `JSONResponse` by hand only in special cases — custom status / headers /
 streaming / mixing success and error (§3 onward). The reference implementation
-`src/example/*/handler.py` is uniformly the former.
+`src/example/*/handler.py` uses the default pattern throughout.
 
 ---
 
@@ -95,7 +95,7 @@ def get_note(note_id: int) -> JSONResponse:
 ## 4. The `response: Response` parameter is incompatible with JSONResponse
 
 Adding headers via FastAPI's `response: Response` parameter and returning a
-`JSONResponse` directly **cannot be mixed**.
+`JSONResponse` directly **do not work together**.
 
 ```python
 # ❌ headers set via response: Response are not reflected in a JSONResponse

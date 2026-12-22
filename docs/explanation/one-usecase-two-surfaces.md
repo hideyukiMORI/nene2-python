@@ -34,7 +34,7 @@ def create_note(title: str, body: str) -> dict:
 
 Same `CreateNoteUseCase`, same `CreateNoteInput`, same repository — only the
 **edge** differs. The UseCase `Input`/`Output` DTOs *are* the contract for both
-surfaces; FastMCP derives the tool schema from the function signature, FastAPI
+surfaces; FastMCP derives the tool schema from the function signature, and FastAPI
 derives the OpenAPI schema from the Pydantic body and `response_model`.
 
 ## What this buys you

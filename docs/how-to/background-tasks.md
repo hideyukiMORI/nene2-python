@@ -31,7 +31,7 @@ def create_order(
 ## 2. Keeping it separate from the UseCase
 
 To keep the UseCase HTTP-independent, don't pass `BackgroundTasks` into it.
-Receive the event in the handler layer and add it to BackgroundTasks there.
+Receive the result in the handler layer and add the task to BackgroundTasks there.
 
 ```python
 # ✅ the UseCase doesn't know about BackgroundTasks
@@ -71,7 +71,7 @@ assert r.status_code == 201
 assert len(executed) == 1  # already executed
 ```
 
-In production it runs asynchronously (after the response); note it runs
+In production it runs asynchronously (after the response); note that it runs
 synchronously in tests.
 
 ---

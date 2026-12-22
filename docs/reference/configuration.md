@@ -42,7 +42,7 @@ Uses a fixed-window algorithm keyed on client IP. Exceeding the limit returns `4
 | Variable | Default | Description |
 |---|---|---|
 | `CORS_ENABLED` | `false` | Enable CORS middleware |
-| `CORS_ORIGINS` | `[]` | Allowed origins (comma-separated) |
+| `CORS_ORIGINS` | `[]` | Allowed origins (JSON array) |
 | `CORS_ALLOW_CREDENTIALS` | `false` | Allow credentials |
 | `CORS_ALLOW_METHODS` | `GET,POST,PUT,DELETE,OPTIONS` | Allowed methods |
 | `CORS_ALLOW_HEADERS` | `*` | Allowed headers |

@@ -22,7 +22,7 @@ class ValidationCode(StrEnum):
     OUT_OF_RANGE = "out_of_range"
 ```
 
-Using a `StrEnum`:
+A `StrEnum` member:
 - can be passed directly to the `ValidationError` constructor (type-safe)
 - serializes to its string value in JSON
 - gets IDE completion and static analysis
@@ -161,6 +161,6 @@ def list_posts(after: str | None = Query(None)) -> JSONResponse:
         # continue using cursor_id
 ```
 
-Catch decode failures such as `binascii.Error` together via `ValueError` /
+Catch decode failures such as `binascii.Error` through a base class such as `ValueError` /
 `Exception` and return `400 Bad Request` — this is user input error, not a server
 error.
