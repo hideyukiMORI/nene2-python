@@ -22,7 +22,7 @@ parseaddr("bad @ format")              # → ("", "")
 
 Checking whether `parseaddr()`'s return value is empty is **not sufficient as a
 security check**. Validate user-supplied addresses with Pydantic's `EmailStr` or a
-regular expression *before* using `parseaddr()`.
+regular expression *before* using the result of `parseaddr()`.
 
 ```python
 import re

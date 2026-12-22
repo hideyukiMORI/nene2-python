@@ -111,7 +111,7 @@ app.add_middleware(RequestIdMiddleware)
 
 ## When using ErrorHandlerMiddleware.install()
 
-`install()` does `add_middleware` and `add_exception_handler` together, but you
+`install()` calls both `add_middleware` and `add_exception_handler`, but you
 still need to set the order relative to other middleware manually:
 
 ```python
@@ -136,6 +136,6 @@ response also gets an `X-Request-Id`. Just follow the recommended order above.
 **Q: Where do I add custom middleware?**
 
 A: It depends on the middleware's nature:
-- want to add something to every response → right before `RequestIdMiddleware` (outer)
-- want to catch handler exceptions → right after `ErrorHandlerMiddleware` (inner)
+- want to add something to every response → just outside `RequestIdMiddleware`
+- want to catch handler exceptions → just inside `ErrorHandlerMiddleware`
 - want to reject requests early → near `RequestSizeLimitMiddleware` or `ThrottleMiddleware`

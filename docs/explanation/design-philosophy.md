@@ -2,7 +2,7 @@
 
 ## NENE2 core principles
 
-nene2-python shares the same design philosophy as PHP NENE2.
+nene2-python shares its design philosophy with PHP NENE2.
 
 ### API First
 

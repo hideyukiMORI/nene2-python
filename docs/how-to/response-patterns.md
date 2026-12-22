@@ -12,7 +12,7 @@ streaming / mixing success and error (§3 onward). The reference implementation
 ## 1. Default pattern: return a response-model instance
 
 The handler declares `response_model` and **returns an instance of that type**.
-FastAPI validates the content and serializes it exactly as the declared schema
+FastAPI validates the content and serializes it exactly according to the declared schema
 (so OpenAPI and the response body match).
 
 ```python
@@ -79,7 +79,7 @@ async def get_note(note_id: int) -> NoteResponse:
 
 When the same endpoint returns a `JSONResponse` on success and a
 `problem_details_response()` on error, the return types differ. Both are instances
-or subclasses of `JSONResponse`, so the return type can be unified as
+of `JSONResponse` or one of its subclasses, so the return type can be unified as
 `JSONResponse`.
 
 ```python
@@ -111,7 +111,7 @@ def get_item(item_id: int) -> JSONResponse:
 ```
 
 The `response: Response` parameter only works when FastAPI auto-generates the
-response object (i.e. when you return a `dict`).
+response object (e.g. when you return a `dict` or a model instance).
 
 ---
 
@@ -119,7 +119,7 @@ response object (i.e. when you return a `dict`).
 
 When you pass `model_dump()` directly to `JSONResponse`, Python objects such as
 `datetime` cannot be serialized by `json.dumps` and you get a 500. Specifying
-`mode="json"` makes Pydantic convert to JSON-compatible types.
+`mode="json"` makes Pydantic convert the values to JSON-compatible types.
 
 ```python
 from pydantic import BaseModel
@@ -139,7 +139,7 @@ return JSONResponse(line.model_dump(mode="json"))
 ```
 
 **When this bites**: normal routes using `response_model=` are fine because
-FastAPI converts automatically. Watch out on routes that return `JSONResponse`
+FastAPI converts automatically. Watch out for this in routes that return `JSONResponse`
 directly (207 Multi-Status, custom responses, a `/preview` containing nested
 models, etc.).
 

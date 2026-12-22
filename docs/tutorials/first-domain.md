@@ -1,7 +1,7 @@
 # Implement a new domain
 
 This tutorial walks you through adding the `Tag` domain from scratch.
-By building each layer in order you will see how nene2-python's clean architecture fits together.
+By building each layer in order, you will see how nene2-python's clean architecture fits together.
 
 > **Prerequisite**: Complete [Getting started](getting-started.md) first.
 

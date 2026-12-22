@@ -78,5 +78,5 @@ headers = {"X-Request-Id": "550e8400-e29b-41d4-a716-446655440000"}
 ```
 
 To pin a request ID in tests, generate one with `uuid.uuid4()` or use a fixed
-UUID v4 string (third group `4xxx`, fourth group `[89ab]xxx`). This design is
+UUID v4 string (third group `4xxx`, fourth group `[89ab]xxx`). The UUID v4 restriction is
 intentional, as a defense against log injection.

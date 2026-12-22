@@ -27,7 +27,7 @@ release (v1.8.163+) directly from PyPI.
 1. **Update `CHANGELOG.md`** — add a `## [X.Y.Z] — YYYY-MM-DD` section. The
    GitHub Release step extracts notes by matching this header, so the section must
    exist or the release notes will be empty.
-2. **Bump the version** in `pyproject.toml` and refresh the lock:
+2. **Bump the version** in `pyproject.toml` and refresh the lockfile:
    ```bash
    uv lock
    ```
@@ -61,12 +61,12 @@ excluded by `[tool.hatch.build.targets.wheel] packages = ["src/nene2"]`).
 
 ## Notes
 
-- **Versioning**: `pyproject.toml` `version` is the source of truth and is bumped
+- **Versioning**: the `version` in `pyproject.toml` is the source of truth and is bumped
   per FT / feature / fix PR. Git `v*` tags are created selectively at release time
-  (the publish workflow only fires on tags), so `pyproject` runs ahead of tags.
+  (the publish workflow only fires on tags), so the version in `pyproject.toml` runs ahead of the tags.
 - **CHANGELOG granularity**: per-version one-liners live in the
   [`docs/todo/current.md`](../todo/current.md) milestone table; `CHANGELOG.md`
-  records release-grained aggregated entries.
+  records aggregated entries, one per release.
 - This procedure corresponds to the **FT7-class "publish flow" trial** (#541): the
   flow is fully operational — v1.8.163 was published to PyPI through it and is
   installable via `pip install nene2-python`.

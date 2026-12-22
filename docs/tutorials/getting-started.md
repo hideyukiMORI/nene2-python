@@ -1,6 +1,6 @@
 # Getting started with nene2-python
 
-In this tutorial you will run a Note CRUD API in under 5 minutes.
+In this tutorial, you will run a Note CRUD API in under 5 minutes.
 
 ## Prerequisites
 

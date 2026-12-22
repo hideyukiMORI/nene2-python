@@ -1,13 +1,13 @@
 # How-to: domain event patterns
 
-A pattern for separating side effects after a UseCase runs (sending email,
+A pattern for separating out the side effects that follow a UseCase (sending email,
 logging, notifications) using domain events and BackgroundTasks.
 
 ---
 
 ## 1. Basic pattern: run events asynchronously with BackgroundTasks
 
-Run work after the response with FastAPI's `BackgroundTasks`.
+Run work after the response is sent, using FastAPI's `BackgroundTasks`.
 
 ```python
 from fastapi import BackgroundTasks, FastAPI
@@ -129,7 +129,7 @@ assert executed[0].email == "alice@example.com"
 ## 5. dataclass inheritance: required fields after default fields
 
 If a base class has a `default_factory` field, adding a required field in a
-subclass errors out under Python's dataclass rules. `kw_only=True` (Python 3.10+)
+subclass raises a `TypeError` under Python's dataclass rules. `kw_only=True` (Python 3.10+)
 resolves it.
 
 ```python

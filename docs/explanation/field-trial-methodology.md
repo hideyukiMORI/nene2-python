@@ -2,7 +2,7 @@
 
 This document explains **why** the Field Trial (FT) loop exists, **how its purpose
 changed over time**, and **what counts as "done"**. For the mechanical process
-(cadence, report template, DX review personas) see CLAUDE.md §12 and
+(cadence, report template, DX review personas), see CLAUDE.md §12 and
 [`docs/templates/field-trial-report.md`](../templates/field-trial-report.md).
 
 ---
@@ -57,8 +57,8 @@ highest lasting value because they double as an **audit checklist**.
 
 ### Cadence
 
-- **Security diagnosis** (🔒) every FT where `FT % 3 == 0`.
-- **Cracker pentest** (🔍) every FT where `FT % 4 == 0`.
+- **Security diagnosis** (🔒) on every FT where `FT % 3 == 0`.
+- **Cracker pentest** (🔍) on every FT where `FT % 4 == 0`.
 - **6-persona DX review** on every FT.
 
 ---
@@ -82,7 +82,7 @@ one of these triggers fires:
 3. **An uncovered security category** is identified (e.g., a new injection class).
 4. **Explicit request** from the maintainer.
 
-In maintenance mode the recurring obligations are the monthly
+In maintenance mode, the recurring obligation is the monthly
 `uv lock --upgrade` → `pip-audit` → test → PR cycle (CLAUDE.md §5), not new FTs.
 
 ### How to decide to stop or continue
@@ -115,7 +115,7 @@ trials instead of being recorded as free-form prose.
 The last kind replaces NeNe's renovation-specific `legacy-preserved`, which does
 not apply to a greenfield Python framework.
 
-**Decision kinds** — each friction resolves to exactly one:
+**Decision kinds** — each friction point resolves to exactly one:
 
 | Decision | Action |
 |---|---|
@@ -139,4 +139,4 @@ low-value by the loop reaching its terminus.
 | 0 — Framework feedback | FT1–FT6 | Harden the nene2 API | ✅ done |
 | 1 — Stdlib validation | FT7–~FT202 | Confirm ergonomics + grow docs | ✅ swept |
 | 2 — Security deepening | FT203+ | Security primitives as audit checklist | ✅ surface covered |
-| Maintenance + on-demand | — | FT only on the 4 triggers; monthly deps | 🔄 current |
+| Maintenance + on-demand | — | FTs only on the 4 triggers; monthly dependency upgrades | 🔄 current |

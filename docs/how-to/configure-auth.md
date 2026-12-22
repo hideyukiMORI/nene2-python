@@ -6,7 +6,7 @@ nene2-python supports Bearer Token and API Key authentication, both implemented 
 
 ### Enable
 
-Add to your `.env` file:
+Add the following to your `.env` file:
 
 ```dotenv
 BEARER_TOKEN_ENABLED=true
@@ -51,7 +51,7 @@ When both middlewares are added via `add_middleware`, requests must pass **both*
 
 ## Either-or authentication (Bearer Token OR API Key)
 
-The built-in middlewares cannot accept **either** a Bearer token or an API key, whichever is present. Implement a custom middleware that reuses the existing verifiers:
+The built-in middlewares cannot be combined so that **either** a Bearer token or an API key is enough. Implement a custom middleware that reuses the existing verifiers:
 
 ```python
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
@@ -164,7 +164,7 @@ app.add_middleware(
 
 ## MCP server — fail fast on missing token
 
-When an MCP server calls a Bearer-protected API via `HttpxMcpClient`, validate the token
+When an MCP server calls a Bearer-protected API via `HttpxMcpClient`, check that the token is set
 at startup rather than discovering a missing token at call time:
 
 ```python

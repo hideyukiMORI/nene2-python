@@ -35,7 +35,7 @@ article = replace(article, deleted_at=datetime.now(UTC))
 ```
 
 A `frozen=True` dataclass can't have its fields mutated directly, but `replace()`
-creates a new instance.
+creates a new instance with the updated values.
 
 ---
 

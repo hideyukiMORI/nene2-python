@@ -16,9 +16,9 @@ Decimal("１.５")   # → Decimal('1.5')
 ## Problem: unexpected input may slip through
 
 In a financial-calculation API that declares `price: str = Field(...)`, if a
-client sends `"１０００"` it is processed as `Decimal("１０００")` → `Decimal('1000')`.
+client sends `"１０００"`, it is processed as `Decimal("１０００")` → `Decimal('1000')`.
 That is not an error in itself, but **when you need normalized input** (logging,
-DB storage, etc.) perform Unicode normalization before processing.
+DB storage, etc.), perform Unicode normalization before processing.
 
 ```python
 import unicodedata

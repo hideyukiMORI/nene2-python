@@ -99,7 +99,7 @@ def export_users_csv() -> StreamingResponse:
 ## 4. `response_model` cannot be used
 
 `StreamingResponse` is incompatible with the `response_model` parameter. The model would
-appear in the OpenAPI schema but no validation is performed.
+appear in the OpenAPI schema, but no validation would be performed.
 
 ```python
 # ❌ don't specify response_model on a StreamingResponse

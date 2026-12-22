@@ -88,7 +88,7 @@ Why `type: ignore[attr-defined]` is needed: `request.state` is a
 
 ## 4. Role-based access control
 
-Define a role-checking Depends such as `require_admin()` and apply it to endpoints.
+Define a role-checking dependency such as `require_admin()` and apply it to endpoints.
 
 ```python
 from typing import Annotated
