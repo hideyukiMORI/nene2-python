@@ -28,7 +28,7 @@ class Tag:
     name: str
 ```
 
-`frozen=True` で不変オブジェクト、`slots=True` でメモリ効率を高めています。
+`frozen=True` で不変オブジェクトにし、`slots=True` でメモリ効率を高めています。
 
 ## ステップ 2: Repository Interface を作る
 
@@ -60,7 +60,7 @@ class TagRepositoryInterface(ABC):
 
 ## ステップ 3: InMemory 実装を作る
 
-テスト用の InMemory リポジトリを実装します。
+テスト用に、データベース不要の InMemory リポジトリを実装します。
 
 ```python
 class InMemoryTagRepository(TagRepositoryInterface):
@@ -100,7 +100,7 @@ class CreateTagUseCase:
 
 ## ステップ 5: Handler を作る
 
-`src/example/tag/handler.py` に HTTP ルーターを定義します。**parse → use-case → response** の 3 ステップだけ。
+`src/example/tag/handler.py` に HTTP ルーターを定義します。**parse → use-case → response** の 3 ステップだけです。
 
 ```python
 from fastapi import APIRouter

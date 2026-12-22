@@ -1,6 +1,6 @@
 # 設定リファレンス（環境変数）
 
-設定は `pydantic-settings` で管理されており、環境変数または `.env` ファイルから読み込みます。
+すべての設定は `AppSettings`（`pydantic-settings`）で管理されており、環境変数または `.env` ファイルで指定できます。
 
 ## 基本設定
 
@@ -35,14 +35,14 @@
 | `THROTTLE_LIMIT` | `60` | ウィンドウ内の最大リクエスト数 |
 | `THROTTLE_WINDOW` | `60` | ウィンドウの秒数 |
 
-固定ウィンドウ方式（IP アドレスをキーとする）。制限超過時は `429 Too Many Requests` + `Retry-After` ヘッダー。
+クライアント IP をキーとする固定ウィンドウ方式です。制限を超えると、`Retry-After` ヘッダー付きの `429 Too Many Requests` を返します。
 
 ## CORS 設定
 
 | 変数 | デフォルト | 説明 |
 |---|---|---|
 | `CORS_ENABLED` | `false` | CORS ミドルウェアを有効化 |
-| `CORS_ORIGINS` | `[]` | 許可オリジンのリスト — JSON配列形式: `["https://a.com","https://b.com"]` |
+| `CORS_ORIGINS` | `[]` | 許可オリジンのリスト — JSON 配列形式: `["https://a.com","https://b.com"]` |
 | `CORS_ALLOW_CREDENTIALS` | `false` | クレデンシャルを許可するか |
 | `CORS_ALLOW_METHODS` | `GET,POST,PUT,DELETE,OPTIONS` | 許可メソッド |
 | `CORS_ALLOW_HEADERS` | `*` | 許可ヘッダー |
@@ -54,11 +54,11 @@
 | 変数 | デフォルト | 説明 |
 |---|---|---|
 | `BEARER_TOKEN_ENABLED` | `false` | Bearer Token 認証を有効化 |
-| `BEARER_TOKENS` | `[]` | 有効なトークンのリスト — JSON配列形式: `["tok-1","tok-2"]` |
+| `BEARER_TOKENS` | `[]` | 有効なトークンのリスト — JSON 配列形式: `["tok-1","tok-2"]` |
 | `API_KEY_ENABLED` | `false` | API Key 認証を有効化 |
-| `API_KEYS` | `[]` | 有効な API キーのリスト — JSON配列形式: `["key-1","key-2"]` |
+| `API_KEYS` | `[]` | 有効な API キーのリスト — JSON 配列形式: `["key-1","key-2"]` |
 
-> **リスト型フィールドは `.env` で JSON 配列形式で書く必要があります。**
+> **リスト型フィールドは、`.env` では JSON 配列形式で書く必要があります。**
 > `BEARER_TOKENS=token-1`（プレーン文字列）と書くと起動時に `JSONDecodeError` になります。
 > `BEARER_TOKENS=["token-1","token-2"]` のように書いてください。
 > `API_KEYS` / `CORS_ORIGINS` も同様です。
@@ -88,7 +88,7 @@
 | `pgsql` | `mydb` | `postgresql+psycopg2://user:pass@localhost:5432/mydb` |
 
 > SQLite インメモリ DB（`DB_NAME=:memory:`）を使う場合は `create_engine()` に
-> `poolclass=StaticPool` を渡してください。詳細は
+> `poolclass=StaticPool` を渡し、すべての接続が同じ DB を共有するようにしてください。詳細は
 > [SQLAlchemy リポジトリのハウツー](../how-to/sqlalchemy-repository.md) を参照してください。
 
 ## .env ファイル例
@@ -116,4 +116,4 @@ DB_USER=myuser
 DB_PASSWORD=supersecret
 ```
 
-> `.env` ファイルは `.gitignore` で除外してください。`.env.example` にキー一覧をコミットしてください。
+> 実際の `.env` ファイルは `.gitignore` で除外し、代わりに値を空にした `.env.example` をコミットしてください。

@@ -11,7 +11,7 @@ FastAPI + nene2 でのレスポンス返却パターンをまとめる。
 ## 1. 既定パターン: レスポンスモデルのインスタンスを返す
 
 ハンドラーは `response_model` を指定し、**その型のインスタンスを返す**。FastAPI が内容を
-検証し、宣言したスキーマどおりに直列化する（OpenAPI とレスポンス本体が一致する）。
+検証し、宣言したスキーマどおりにシリアライズする（OpenAPI とレスポンス本体が一致する）。
 
 ```python
 from fastapi import APIRouter
@@ -70,7 +70,7 @@ async def get_note(note_id: int) -> NoteResponse:
 
 ## 3. problem_details_response() と JSONResponse の混在
 
-同じエンドポイントで成功時は `JSONResponse`、エラー時は `problem_details_response()` を返す場合、戻り値の型が異なる。どちらも `JSONResponse` のサブクラスまたはインスタンスなので、戻り値型は `JSONResponse` で統一できる。
+同じエンドポイントで成功時は `JSONResponse`、エラー時は `problem_details_response()` を返す場合、戻り値の型が異なる。どちらも `JSONResponse` またはそのサブクラスのインスタンスなので、戻り値型は `JSONResponse` で統一できる。
 
 ```python
 @app.get("/notes/{note_id}", response_model=NoteResponse)
@@ -99,7 +99,7 @@ def get_item(item_id: int) -> JSONResponse:
     return JSONResponse({"item_id": item_id}, headers={"X-Custom": "value"})
 ```
 
-`response: Response` パラメーターは、FastAPI がレスポンスオブジェクトを自動生成する場合（`dict` 返却）にのみ有効。
+`response: Response` パラメーターは、FastAPI がレスポンスオブジェクトを自動生成する場合（`dict` やモデルインスタンスを返すときなど）にのみ有効。
 
 ---
 
@@ -127,14 +127,14 @@ return JSONResponse(line.model_dump(mode="json"))
 ```
 
 **影響が出る場面**: `response_model=` を使う通常ルートは FastAPI が自動変換するため問題ない。
-`JSONResponse` を直接返すルート（207 Multi-Status、カスタムレスポンス、ネストモデル含む `/preview` など）
+`JSONResponse` を直接返すルート（207 Multi-Status、カスタムレスポンス、ネストしたモデルを含む `/preview` など）
 で注意が必要。
 
 ---
 
 ## 6. 204 No Content と response_model
 
-`204 No Content` のエンドポイントに `response_model` を指定すると FastAPI がアサーションエラーになる。
+`204 No Content` のエンドポイントに `response_model` を指定すると FastAPI でアサーションエラーが発生する。
 
 ```python
 # ❌ 204 に response_model は指定できない

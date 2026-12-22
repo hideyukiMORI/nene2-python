@@ -30,7 +30,7 @@ class ValidationCode(StrEnum):
 
 ## 2. 複数フィールドのバリデーション
 
-リストにエラーを積み上げて `ValidationException` をまとめて raise する。
+リストにエラーをためて、1 つの `ValidationException` としてまとめて raise する。
 
 ```python
 from nene2.validation import ValidationError, ValidationException
@@ -67,7 +67,7 @@ def validate_registration(username: str, email: str, age: int) -> None:
 
 ## 3. 単一フィールドのバリデーション
 
-`ValidationException.single()` で 1 行で raise できる。
+`ValidationException.single()` を使うと、単一フィールドのエラーを 1 行で raise できる。
 
 ```python
 from nene2.validation import ValidationException
@@ -90,7 +90,7 @@ ValidationError("items.0.quantity", "1 以上を入力してください", Valid
 
 ## 5. @model_validator エラーの field は "request" になる
 
-Pydantic の `@model_validator(mode="after")` で `raise ValueError(...)` すると、`loc` が空タプルになる。nene2 の `ValidationException` 変換ではこれを `field: "request"` に変換する。
+Pydantic の `@model_validator(mode="after")` で `raise ValueError(...)` すると、`loc` が空タプルになる。nene2 は `ValidationException` への変換時に、これを `field: "request"` に対応付ける。
 
 ```python
 class RegisterBody(BaseModel):
@@ -118,7 +118,7 @@ class RegisterBody(BaseModel):
 }
 ```
 
-フロントエンドでは `field: "request"` をフォーム全体に対するエラーとして扱い、エラーメッセージに関係するフィールド名を文言に含める。
+フロントエンドでは `field: "request"` をフォーム全体に対するエラーとして扱う。バリデーター側では、関係するフィールド名をエラーメッセージの文言に含める。
 
 ---
 

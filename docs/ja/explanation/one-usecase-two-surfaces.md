@@ -43,42 +43,42 @@ FastMCP は関数シグネチャからツールスキーマを、FastAPI は Pyd
 - ドメインを **一度だけ**書いてテストし、アプリ（HTTP）にもエージェント（MCP）にも
   同じコードパスから届ける。
 - UseCase で直したバグは **両サーフェスで同時に**直る。
-- 新しいドメインは UseCase が存在した瞬間からエージェントに到達可能になる。`mcp.py`
+- 新しいドメインは、UseCase をツールとして登録した時点でエージェントから利用できるようになる。`mcp.py`
   は Note / Tag / Comment の 15 ツールを追加の配線なしで公開している。
 
 ## 証明（主張ではなくテスト）
 
 [`tests/example/test_http_mcp_parity.py`](https://github.com/hideyukiMORI/nene2-python/blob/main/tests/example/test_http_mcp_parity.py)
 は HTTP アプリと MCP サーバーを **同一** の SQLite ストアに配線し、両サーフェスが
-交換可能であることを表明する:
+相互に置き換え可能であることを検証する:
 
-- MCP の `create_note` ツールで作成したノートが `GET /examples/notes/{id}` で読める、
-- HTTP の `POST /examples/notes` で作成したノートが MCP の `get_note` ツールで読める、
-- どちらの書き込みも 1 つのストアに着地する。
+- MCP の `create_note` ツールで作成したノートが `GET /examples/notes/{id}` で読める。
+- HTTP の `POST /examples/notes` で作成したノートが MCP の `get_note` ツールで読める。
+- どちらの書き込みも同じ 1 つのストアに保存される。
 
-これにより差別化機能をリグレッションテストとして守る——両サーフェスが乖離すれば CI が
+このリグレッションテストがその保証を守る——両サーフェスが乖離すれば CI が
 落ちる。
 
 ## 共有するもの・しないもの
 
 境界線は **ドメイン規則 か 転送機構 か**。ノートに「どう届いたかに関わらず」成り立つ
 べきことは UseCase の Input DTO に置かれ、両サーフェスで強制される。プロトコルの
-配管は端に留まる。
+つなぎ込みの処理は端に留める。
 
 | 関心事 | 置き場所 | MCP と共有？ |
 |---|---|---|
-| 長さ上限（`max_length`）・非空 | `use_case.py` の `CreateNoteInput.__post_init__` | **可** |
-| 作成/取得/更新/削除ロジック・not-found 意味論 | UseCase + エンティティ | **可** |
+| 長さ上限（`max_length`）・非空 | `use_case.py` の `CreateNoteInput.__post_init__` | **する** |
+| 作成/取得/更新/削除ロジック・not-found の扱い | UseCase + エンティティ | **する** |
 | リクエスト解析・引数の形/型 | Pydantic ボディ（HTTP）/ FastMCP シグネチャ（MCP） | 各サーフェス固有 |
-| 認証・CORS・スロットリング | `app.py` のミドルウェア | 否 |
-| ページネーション解析・RFC 9457 エラー整形 | HTTP 層 | 否 |
+| 認証・CORS・スロットリング | `app.py` のミドルウェア | しない |
+| ページネーション解析・RFC 9457 エラー整形 | HTTP 層 | しない |
 
-HTTP の `CreateNoteBody` は同じ `MAX_NOTE_TITLE_LENGTH` 定数で `max_length` を映す
+HTTP の `CreateNoteBody` は同じ `MAX_NOTE_TITLE_LENGTH` 定数を使って `max_length` を揃えている
 ——上限は一度だけ宣言され、OpenAPI に文書化され、*かつ* MCP 経路のためにドメインで
 強制される。
 
 これが **API-first / 薄い HTTP 層** の原則の実践である。端が各プロトコルに適合し、
-中核がドメインを保持する。実装者への実践的ルール:
+中核がドメインを保持する。実装者が従うべき実践的なルール:
 
 > **両**サーフェスで成り立つべきルールは、ハンドラーではなく UseCase かエンティティに
 > 置くこと。HTTP ハンドラーにしか無いチェックは MCP ツールを守らない。（長さ・非空の
@@ -86,7 +86,7 @@ HTTP の `CreateNoteBody` は同じ `MAX_NOTE_TITLE_LENGTH` 定数で `max_lengt
 
 ## 関連
 
-- [設計哲学 → LLM Delivery Ready](design-philosophy.md)
+- [設計思想 → LLM Delivery Ready](design-philosophy.md)
 - [アーキテクチャ概要](architecture.md)
 - [ADR 0011 — MCP をコア依存とする](../../adr/0011-mcp-as-core-dependency.md)
 - [MCP サーバーのセットアップ手順](../howto/mcp-setup.md)

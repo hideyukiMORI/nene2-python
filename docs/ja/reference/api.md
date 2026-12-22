@@ -76,21 +76,21 @@ nene2-python example アプリが提供するエンドポイントの一覧で�
 | メソッド | パス | 説明 |
 |---|---|---|
 | `GET` | `/tags` | タグ一覧 |
-| `POST` | `/tags` | タグ作成（`{"name": "..."}`) |
+| `POST` | `/tags` | タグ作成（`{"name": "..."}`） |
 | `GET` | `/tags/{tag_id}` | タグ取得 |
-| `PUT` | `/tags/{tag_id}` | タグ更新（`{"name": "..."}`) |
+| `PUT` | `/tags/{tag_id}` | タグ更新（`{"name": "..."}`） |
 | `DELETE` | `/tags/{tag_id}` | タグ削除 |
 
 ---
 
 ## Comments
 
-コメントはノートに紐づくネストリソースです。
+コメントはノートに紐づくネストされたリソースです。
 
 | メソッド | パス | 説明 |
 |---|---|---|
 | `GET` | `/notes/{note_id}/comments` | コメント一覧 |
-| `POST` | `/notes/{note_id}/comments` | コメント作成（`{"body": "..."}`) |
+| `POST` | `/notes/{note_id}/comments` | コメント作成（`{"body": "..."}`） |
 | `GET` | `/notes/{note_id}/comments/{comment_id}` | コメント取得 |
 | `PUT` | `/notes/{note_id}/comments/{comment_id}` | コメント更新 |
 | `DELETE` | `/notes/{note_id}/comments/{comment_id}` | コメント削除 |

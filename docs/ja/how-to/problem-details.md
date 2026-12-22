@@ -2,7 +2,7 @@
 
 ## 基本的な使い方
 
-`problem_details_response()` は RFC 9457 準拠の JSON エラー応答を返すファクトリ関数です。
+`problem_details_response()` は RFC 9457 準拠の JSON エラーレスポンスを返すファクトリ関数です。
 
 ```python
 from nene2.http import problem_details_response

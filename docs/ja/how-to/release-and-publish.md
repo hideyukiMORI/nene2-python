@@ -42,7 +42,7 @@ publish ワークフローは Trusted Publishing と GitHub Environments を使�
 
 ## ローカル検証（タグ前）
 
-CI の `package-build` ジョブが PR ごとに実行するが、手元でも再現できる:
+CI の `package-build` ジョブが同じ検証を PR ごとに実行するが、手元でも再現できる:
 
 ```bash
 uv build                        # dist/ に sdist + wheel
@@ -52,7 +52,7 @@ uv pip install --python /tmp/verify/bin/python dist/*.whl
 /tmp/verify/bin/python -c "import nene2; print('OK')"   # クリーン import。example/tests は import 不可であること
 ```
 
-v1.8.163 時点で通過する: `twine check` は `PASSED`、wheel はクリーン venv で
+v1.8.163 時点で、この検証は通過する: `twine check` は `PASSED`、wheel はクリーン venv で
 import 可能、配布物は `src/nene2` のみ（`example`/`tests` は
 `[tool.hatch.build.targets.wheel] packages = ["src/nene2"]` により除外）。
 
@@ -60,7 +60,7 @@ import 可能、配布物は `src/nene2` のみ（`example`/`tests` は
 
 - **バージョン管理**: `pyproject.toml` の `version` が信頼できる唯一の情報源で、FT / 機能 / 修正 PR
   ごとに更新する。Git `v*` タグはリリース時に選択的に作成（publish はタグ時のみ発火）
-  するため、pyproject がタグより先行する。
+  するため、`pyproject.toml` のバージョンがタグより先行する。
 - **CHANGELOG の粒度**: 版ごとの一行サマリーは
   [`docs/todo/current.md`](../../todo/current.md) のマイルストーン表に、
   `CHANGELOG.md` にはリリース粒度の集約エントリを記録する。

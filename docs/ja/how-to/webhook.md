@@ -39,7 +39,7 @@ async def github_webhook(request: Request) -> JSONResponse:
 
 ## 2. Stripe 方式（timestamp 付き署名）
 
-Stripe は `Stripe-Signature: t=<timestamp>,v1=<hex>` 形式で送る。timestamp + body を HMAC する。
+Stripe は `Stripe-Signature: t=<timestamp>,v1=<hex>` 形式で送る。タイムスタンプ、ピリオド（`.`）、生のボディを連結したものの HMAC を計算する。
 
 ```python
 import hashlib
@@ -101,7 +101,7 @@ verify_hmac_signature(
 ) -> bool
 ```
 
-`hmac.compare_digest()` で timing attack 対策済み。署名の比較に `==` を使わないこと。
+`hmac.compare_digest()` を使ってタイミング攻撃を防いでいる。署名の比較に `==` を使わないこと。
 
 ---
 
@@ -113,7 +113,7 @@ verify_hmac_signature(
 | Webhook 署名検証 | リクエストボディ + シークレット | `verify_hmac_signature()` |
 
 Webhook エンドポイントは `BearerTokenMiddleware` の `exclude_paths` に追加し、
-自前の署名検証を行う。ミドルウェアでは raw body を読む関係で `BearerTokenMiddleware` は使用できない。
+自前の署名検証を行う。Webhook は生のボディに対する署名で認証するため、`BearerTokenMiddleware` は使用できない。
 
 ```python
 from nene2.middleware import BearerTokenMiddleware

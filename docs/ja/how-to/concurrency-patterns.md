@@ -51,8 +51,8 @@ GIL 下では CPU 並列化には不向きだが、**ブロッキング I/O が 
 
 1. `shell=False` のみ
 2. コマンド名を allowlist で検証
-3. タイムアウトと stdout サイズ上限
-4. ruff S603 は allowlist 検証後に `# noqa: S603`（理由を docstring に記載）
+3. タイムアウトと stdout のサイズ上限を設定
+4. ruff の S603 には、allowlist 検証を済ませたうえでのみ `# noqa: S603` を付ける（理由を docstring に記載）
 
 ---
 
@@ -60,9 +60,9 @@ GIL 下では CPU 並列化には不向きだが、**ブロッキング I/O が 
 
 | 層 | 並行処理 |
 |---|---|
-| UseCase | `AsyncUseCaseProtocol` または純粋同期（InMemory テスト可能） |
+| UseCase | `AsyncUseCaseProtocol` または純粋同期（InMemory リポジトリでテスト可能） |
 | HTTP | `async def` ハンドラー、`BackgroundTasks`（[background-tasks.md](background-tasks.md)） |
-| Middleware | 同期 ASGI；ブロッキング処理をミドルウェア内に置かない |
-| MCP | UseCase をそのままツール化 — 並行は UseCase 内で完結 |
+| Middleware | 同期 ASGI。ブロッキング処理をミドルウェア内に置かない |
+| MCP | UseCase をそのままツール化 — 並行処理は UseCase 内で完結 |
 
 詳細レポート: [FT188](../../field-trials/2026-05-field-trial-188.md) · [FT189](../../field-trials/2026-05-field-trial-189.md) · [FT190](../../field-trials/2026-05-field-trial-190.md) · [FT191](../../field-trials/2026-05-field-trial-191.md) · [FT192](../../field-trials/2026-05-field-trial-192.md)

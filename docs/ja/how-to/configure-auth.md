@@ -17,8 +17,8 @@ BEARER_TOKENS=["token1","token2","token3"]
 ### 動作
 
 - `Authorization: Bearer <token>` ヘッダーが必須になります
-- トークンは `secrets.compare_digest` でタイミング安全な比較を行います
-- 無効なトークンは `401 Unauthorized` を返します
+- トークンは `secrets.compare_digest` でタイミング安全に比較されます
+- 無効なトークンには `401 Unauthorized`（RFC 9457 Problem Details）を返します
 
 ### curl での利用
 
@@ -38,7 +38,7 @@ API_KEYS=["key1","key2"]
 ### 動作
 
 - `X-Api-Key: <key>` ヘッダーが必須になります
-- 無効なキーは `401 Unauthorized` を返します
+- 無効なキーには `401 Unauthorized` を返します
 
 ### curl での利用
 
@@ -49,7 +49,7 @@ curl -H "X-Api-Key: key1" http://localhost:8080/notes
 ## 両方を有効化する場合
 
 Bearer Token と API Key を同時に有効化すると、リクエストは両方の認証を通過する必要があります。
-通常はどちらか一方を使います。
+Bearer Token だけ、または API Key だけを送信したリクエストは 401 になります。
 
 ## テスト時に認証を無効化する
 
@@ -81,11 +81,11 @@ class JwtTokenVerifier:
             raise TokenVerificationException(str(exc)) from exc
 ```
 
-`TokenVerificationException` を raise することで、`BearerTokenMiddleware` が自動的に `401 Unauthorized` を返します。
+`TokenVerificationException` を raise すると、`BearerTokenMiddleware` が自動的に `401 Unauthorized` を返します。実装した verifier は `BearerTokenMiddleware` に直接渡してください。
 
 ## カスタム TokenIssuer を実装する
 
-`TokenIssuerProtocol` を実装して、JWT などのトークンを発行できます。
+`TokenIssuerProtocol` を実装すると、JWT などのトークンを発行できます（ログインエンドポイントなどで使います）。
 
 ```python
 from nene2.auth import TokenIssuerProtocol

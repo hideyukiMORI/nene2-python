@@ -40,20 +40,20 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 
 - **唯一の責務**: ビジネスルールを 1 つ実装する
 - `execute(input_: XxxInput) -> XxxOutput` の単一メソッド
-- `import fastapi`, `import sqlalchemy` を持たない
+- `import fastapi` も `import sqlalchemy` も書かない
 - 他の UseCase を呼ばない（オーケストレーションは上位層）
-- `InMemoryRepository` でテスト可能
+- `InMemoryRepository` だけでテスト可能
 
 ### RepositoryInterface
 
 - ABC で契約を定義
 - UseCase は Interface のみに依存する（具象クラスを知らない）
-- InMemory 実装と SQLAlchemy 実装が同じ Interface を実装する
+- InMemory 版と SQLAlchemy 版が同じ Interface を実装する（`find_all`・`find_by_id`・`save`・`update`・`delete`・`count`）
 
 ### ConcreteRepository
 
 - SQLAlchemy Core（ORM なし）でパラメータ化クエリを実行
-- `SqlAlchemyQueryExecutor` でクエリを抽象化
+- クエリは `SqlAlchemyQueryExecutor` を介して実行
 - テーブルスキーマ: example アプリは `src/example/schema.py` で一元管理。新規プロジェクトでは各ドメインの `sqlalchemy_repository.py` に `ensure_schema()` を定義し `create_app()` から順番に呼ぶ
 
 ## ミドルウェアスタック
@@ -74,7 +74,7 @@ ErrorHandlerMiddleware       例外 → RFC 9457 Problem Details 変換
 
 ## DI パターン
 
-FastAPI の `Depends` は HTTP 境界のみで使用します。UseCase とリポジトリはコンストラクタインジェクションで接続します。
+FastAPI の `Depends` は HTTP 境界のみで使用します。UseCase とリポジトリは、`app.py` でコンストラクタインジェクションによって組み立てます。
 
 ```python
 # app.py — ワイヤリング

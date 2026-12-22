@@ -1,6 +1,6 @@
 # nene2 を使った新しいプロジェクトを作る
 
-このガイドは、このリポジトリを clone するのではなく、nene2 を依存関係として使う新しいプロジェクトを作成する手順を説明します。
+このガイドでは、このリポジトリを clone するのではなく、nene2 を依存関係として使う新しいプロジェクトを作成する手順を説明します。
 
 ## 前提条件
 
@@ -143,7 +143,7 @@ app = create_app()
 PYTHONPATH=src uv run uvicorn app:app --reload --port 8080
 ```
 
-`http://localhost:8080/docs` で Swagger UI が開きます。
+`http://localhost:8080/docs` を開くと Swagger UI が表示されます。
 
 ## 7. テストを実行する
 

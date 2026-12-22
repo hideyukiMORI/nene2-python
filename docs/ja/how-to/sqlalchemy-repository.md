@@ -168,14 +168,14 @@ def _build_repository(cfg: AppSettings) -> BookRepositoryInterface:
 | `INSERT` | `lastrowid` — 新規行の自動採番 ID（`int`） |
 | `UPDATE` / `DELETE` | `rowcount` — 影響を受けた行数（0 件なら `0`） |
 
-INSERT 後にエンティティを再構築する場合：
+INSERT 後にエンティティを再構築する場合:
 
 ```python
 new_id = self._executor.write("INSERT INTO ...", {...})
 return Book(id=new_id, ...)
 ```
 
-UPDATE / DELETE で存在しないリソースを検出する場合：
+UPDATE / DELETE で存在しないリソースを検出する場合:
 
 ```python
 affected = self._executor.write("UPDATE books SET ... WHERE id = :id", {"id": book_id})
@@ -187,7 +187,7 @@ if affected == 0:
 
 ## 4. テストでは `InMemoryXxxRepository` を使う
 
-DB のモックは禁止です。UseCase のユニットテストはインメモリ実装を使います。
+DB のモックは禁止です。UseCase の単体テストはインメモリ実装を使います。
 
 ```python
 from bookshelf.repository import InMemoryBookRepository
@@ -231,7 +231,7 @@ def _make_repo() -> SqlAlchemyBookRepository:
 
 ### インターフェースに `_in_tx` メソッドを定義する
 
-`transactional()` コールバック内からのみ呼ぶ専用メソッドを用意し、明示的な `executor` を受け取ります。
+`transactional()` コールバック内からのみ呼ぶ専用メソッドを用意します。このメソッドは `executor` を明示的な引数として受け取ります。
 
 ```python
 from nene2.database import DatabaseQueryExecutorInterface
@@ -255,7 +255,7 @@ class AccountRepositoryInterface(ABC):
 
 ### SQLAlchemy リポジトリで `_in_tx` を実装する
 
-`_in_tx` メソッドは `self._executor` の代わりに渡された `executor` を使うため、同じトランザクションに参加します。
+`_in_tx` メソッドは `self._executor` の代わりに渡された `executor` を使うため、同じ接続を共有し、同じトランザクションに参加します。
 
 ```python
 class SqlAlchemyAccountRepository(AccountRepositoryInterface):
@@ -336,4 +336,4 @@ class InMemoryTransactionManager(DatabaseTransactionManagerInterface):
     def rollback(self) -> None: pass
 ```
 
-> **ロールバックのタイミング**: `SqlAlchemyTransactionManager.transactional()` は `engine.begin()` を使用します。コールバック内で例外が発生すると自動的にロールバックされます。ドメイン例外（`AccountNotFoundException` 等）はロールバック後に正常に伝播します。
+> **例外発生時のロールバック**: `SqlAlchemyTransactionManager.transactional()` は `engine.begin()` を使用します。コールバック内で例外が発生すると自動的にロールバックされます。ドメイン例外（`AccountNotFoundException` 等）はロールバック後に通常どおり伝播します。

@@ -42,7 +42,7 @@ tests/
 
 ### UseCase 単体テスト
 
-DB なし・InMemory リポジトリを使用。最も高速。
+DB も HTTP も使わず、InMemory リポジトリを使用。最も高速。
 
 ```python
 def test_create_note() -> None:
@@ -66,7 +66,7 @@ def test_save_and_find(repo) -> None:
 
 ### HTTP 統合テスト
 
-FastAPI `TestClient` 経由。ルーター全体を検証。
+FastAPI `TestClient` 経由。HTTP からリポジトリまでのスタック全体を検証。
 
 ```python
 def test_create_note_returns_201() -> None:
@@ -77,7 +77,7 @@ def test_create_note_returns_201() -> None:
 
 ### 非同期テスト
 
-`asyncio_mode = "auto"` 設定済みのため `async def test_*` がそのまま動きます。
+`pyproject.toml` で `asyncio_mode = "auto"` を設定済みのため、`async def test_*` がそのまま動きます。
 
 ```python
 async def test_async_list_notes() -> None:
@@ -88,7 +88,7 @@ async def test_async_list_notes() -> None:
 
 ## カバレッジ要件
 
-- 全体: 80% 以上（CI で強制、現在 466 tests / ~93%）
+- 全体: 80% 以上（CI で強制、現在 466 テスト・約 93%）
 - UseCase / Domain 層: 90% 以上（CI で `example/*/use_case.py` 等に適用）
 
 ## 静的解析

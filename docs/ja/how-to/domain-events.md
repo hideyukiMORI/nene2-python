@@ -27,7 +27,7 @@ def create_user(body: CreateUserBody, background_tasks: BackgroundTasks) -> JSON
 
 ## 2. EventBus パターン: UseCase からドメインイベントを発行
 
-UseCase がイベントを発行し、ハンドラーが購読するパターン。UseCase は HTTP 知識（BackgroundTasks）を持たない。
+UseCase がイベントを発行し、ハンドラーが購読するパターン。UseCase は HTTP に関する知識を持たない（BackgroundTasks も使わない）。
 
 ```python
 from dataclasses import dataclass
@@ -123,7 +123,7 @@ assert executed[0].email == "alice@example.com"
 ## 5. dataclass 継承でデフォルト引数の後に必須引数を置く
 
 基底クラスに `default_factory` フィールドがある場合、サブクラスで必須フィールドを追加すると
-Python の dataclass 仕様でエラーになる。`kw_only=True`（Python 3.10+）で解決できる。
+Python の dataclass の仕様により `TypeError` になる。`kw_only=True`（Python 3.10+）で解決できる。
 
 ```python
 # ❌ エラー: 'order_id' は 'occurred_at' の後に来る必須フィールド
@@ -146,5 +146,5 @@ class OrderPlaced(DomainEvent):
     total_amount: int
 ```
 
-`kw_only=True` を指定すると `__init__` でキーワード引数専用になる。
+`kw_only=True` を指定すると、そのフィールドは `__init__` でキーワード引数専用になる。
 サブクラスの必須引数は通常の位置引数として定義でき、`occurred_at` はオプション扱いになる。
