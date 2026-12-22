@@ -72,7 +72,7 @@ app.add_middleware(ErrorHandlerMiddleware)  # 最外側
 3. この Response は内側の `RequestId` ミドルウェアを **通過しない**
 4. 結果: **500 エラーに `X-Request-Id` が付かない**
 
-同じ理由で `SecurityHeadersMiddleware` が内側にあると、
+同じ理由で `SecurityHeadersMiddleware` が `ErrorHandlerMiddleware` より内側にあると、
 エラーレスポンスにセキュリティヘッダーが付かない。
 
 ### 正しい順序のスタック図
@@ -126,14 +126,14 @@ app.add_middleware(RequestIdMiddleware)       # 外側
 
 ## よくある質問
 
-**Q: `RequestSizeLimitMiddleware` は ErrorHandler の内外どちらに置くべきか?**
+**Q: `RequestSizeLimitMiddleware` は ErrorHandler の内外どちらに置くべきか？**
 
 A: 内外どちらでも機能するが、`RequestIdMiddleware` より内側にすることで
 413 レスポンスにも `X-Request-Id` が付く。上記の推奨順序に従えばよい。
 
-**Q: カスタムミドルウェアはどこに追加するか?**
+**Q: カスタムミドルウェアはどこに追加するか？**
 
 A: そのミドルウェアの性質による:
-- 全レスポンスに何かを追加したい → `RequestIdMiddleware` の直前（外側）
-- ハンドラー例外をキャッチしたい → `ErrorHandlerMiddleware` の直後（内側）
+- 全レスポンスに何かを追加したい → `RequestIdMiddleware` のすぐ外側
+- ハンドラー例外をキャッチしたい → `ErrorHandlerMiddleware` のすぐ内側
 - リクエストを早期拒否したい → `RequestSizeLimitMiddleware` や `ThrottleMiddleware` の近く

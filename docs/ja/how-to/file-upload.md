@@ -22,7 +22,7 @@ async def upload_file(file: UploadFile) -> JSONResponse:
     }, status_code=201)
 ```
 
-**`await file.read()` は `async def` が必要**。`def`（同期）ハンドラーでは使えない。
+**`await file.read()` には `async def` が必要**。`def`（同期）ハンドラーでは使えない。
 
 ---
 
@@ -91,7 +91,7 @@ async def upload_image_secure(file: UploadFile) -> JSONResponse:
 setup_middlewares(app, max_request_bytes=10 * 1024 * 1024)  # 10 MB
 ```
 
-エンドポイントごとに制限したい場合は手動チェック:
+エンドポイントごとに制限したい場合は、手動でサイズをチェックする:
 
 ```python
 MAX_SIZE = 5 * 1024 * 1024  # 5 MB

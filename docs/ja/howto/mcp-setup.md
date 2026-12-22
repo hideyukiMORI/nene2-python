@@ -71,7 +71,7 @@ Claude Desktop は Windows で動作しますが、プロジェクトは WSL2 �
 > パスはすべて **WSL の Linux パス**（例: `/home/user/...`）で指定します。
 > `DB_NAME` も Linux パスにすることで、SQLite ファイルが WSL 内に作成されます。
 
-`uv add git+...` でインストールした外部プロジェクトの場合:
+`uv add git+...` でインストールした外部プロジェクト（nene2-python リポジトリ自体ではないもの）の場合:
 
 ```json
 {
@@ -113,7 +113,7 @@ Claude Desktop は Windows で動作しますが、プロジェクトは WSL2 �
 uv run python -m example.mcp
 ```
 
-サーバーは stdin/stdout（stdio トランスポート）でリッスンします — MCP の標準形式。
+サーバーは stdin/stdout（stdio トランスポート）で待ち受けます。これは MCP の標準的な方式です。
 
 ## カスタムトランスポート
 

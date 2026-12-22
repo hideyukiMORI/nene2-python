@@ -13,7 +13,7 @@ app = FastAPI()
 setup_middlewares(app, cors_allowed_origins=["https://example.com"])
 ```
 
-`cors_allowed_origins` を指定しない（デフォルト `None`）と CORS ミドルウェアは追加されない。
+`cors_allowed_origins` を省略すると（デフォルト `None`）、CORS ミドルウェアは追加されない。
 
 ---
 

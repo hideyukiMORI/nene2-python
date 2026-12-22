@@ -62,7 +62,7 @@ def get_app_state(request: Request) -> AppState:
 
 ## 3. TestClient と lifespan
 
-`TestClient` を通常の使い方（コンテキストマネージャーなし）で使うと、lifespan が実行されない。
+`TestClient` を通常どおり（コンテキストマネージャーなしで）使うと、lifespan は実行されない。
 
 ```python
 # ❌ lifespan が実行されない
@@ -74,7 +74,7 @@ with TestClient(app) as client:
     r = client.get("/")  # lifespan が起動・終了する
 ```
 
-ただし、別のテストが先に `with TestClient(app)` を実行していると `app.state` が持続し、`with` なしでも偶然動作することがある。これはテスト順依存のバグになりうるため、常に `with` ブロックを使う。
+ただし、別のテストが先に `with TestClient(app)` を実行していると `app.state` が残り、`with` なしでも偶然動作することがある。これはテストの実行順に依存するバグなので、常に `with` ブロックを使う。
 
 **pytest fixture パターン**:
 
@@ -96,7 +96,7 @@ def client() -> Generator[TestClient, None, None]:
 
 ## 4. TtlCache を app.state で管理する
 
-`nene2.cache.TtlCache` を `app.state` に格納すると、テスト時にグローバル変数を避けられる。
+`nene2.cache.TtlCache` を `app.state` に格納すると、テスト間でグローバル変数を共有せずに済む。
 
 ```python
 from contextlib import asynccontextmanager

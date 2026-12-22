@@ -123,10 +123,10 @@ cfg_test = AppSettings(throttle_enabled=False)        # テスト用オーバー
 | クラス | モジュール | 役割 |
 |---|---|---|
 | `SecurityHeadersMiddleware` | `nene2.middleware.security_headers` | セキュリティヘッダー付与 |
-| `RequestIdMiddleware` | `nene2.middleware.request_id` | X-Request-ID 付与 |
+| `RequestIdMiddleware` | `nene2.middleware.request_id` | X-Request-ID の生成・引き継ぎ |
 | `RequestLoggingMiddleware` | `nene2.middleware.request_logging` | structlog リクエストロギング |
 | `RequestSizeLimitMiddleware` | `nene2.middleware.request_size_limit` | ペイロードサイズ制限 |
-| `ThrottleMiddleware` | `nene2.middleware.throttle` | 固定ウィンドウ レートリミット |
+| `ThrottleMiddleware` | `nene2.middleware.throttle` | IP ごとの固定ウィンドウ方式のレートリミット |
 
 #### `add_middleware` 引数
 
@@ -139,7 +139,7 @@ cfg_test = AppSettings(throttle_enabled=False)        # テスト用オーバー
 | `RequestSizeLimitMiddleware` | `max_bytes: int` | `1_048_576` (1 MiB) |
 | `ThrottleMiddleware` | `limit: int`, `window: int` | `60`, `60` |
 
-`ThrottleMiddleware` には `enabled` フラグがありません。`if settings.throttle_enabled:` でラップして制御します。
+`ThrottleMiddleware` には `enabled` フラグがありません。有効・無効を切り替えるには、登録処理を `if settings.throttle_enabled:` で囲みます。
 
 > **注意 — `X-Forwarded-For` 偽装**: レートリミットのキーは `X-Forwarded-For` ヘッダーの最初のエントリから生成されますが、クライアントがこのヘッダーを偽装することで制限を回避できます。本番環境では、信頼できるリバースプロキシ（nginx、Caddy、AWS ALB 等）の背後にアプリを配置し、リバースプロキシが `X-Forwarded-For` を上書きするよう設定してください。詳細は [ADR-0006](../../adr/0006-rate-limiting.md) を参照してください。
 
@@ -198,7 +198,7 @@ verifier.verify("wrong")    # False
 
 ### `TokenVerificationException`
 
-トークンが無効な場合にverifier から raise します。
+トークンが無効な場合に verifier から raise します。
 `BearerTokenMiddleware` が自動的に `401 Unauthorized` に変換します。
 
 ---
@@ -222,17 +222,17 @@ executor.write("INSERT INTO notes (title, body) VALUES (:t, :b)", {"t": "t", "b"
 | 操作 | 返り値 |
 |---|---|
 | `AUTOINCREMENT` / `SERIAL` 付き `INSERT` | `lastrowid` — 新規行の主キー（常に > 0） |
-| auto-PK なし、またはマルチ行 `INSERT` | `rowcount` — 挿入行数 |
+| 自動採番の主キーがない `INSERT`、または複数行の `INSERT` | `rowcount` — 挿入行数 |
 | `UPDATE` / `DELETE` | `rowcount` — 影響行数（0 は該当なし） |
 
-INSERT 後にエンティティを再構築する場合：
+INSERT 後にエンティティを再構築する場合:
 
 ```python
 new_id = executor.write("INSERT INTO notes (title) VALUES (:title)", {"title": "Hello"})
 return Note(id=new_id, title="Hello")
 ```
 
-UPDATE / DELETE で存在しないリソースを検出する場合：
+UPDATE / DELETE で存在しないリソースを検出する場合:
 
 ```python
 affected = executor.write("UPDATE notes SET title=:title WHERE id=:id", {"title": t, "id": pk})
@@ -256,7 +256,7 @@ result = mgr.transactional(
 
 #### `transactional()` とリポジトリパターンの組み合わせ（`_in_tx` パターン）
 
-複数テーブルへの書き込みを原子的に行う UseCase では、リポジトリインターフェースに `_in_tx` サフィックスのメソッドを定義し、`transactional()` コールバックから渡された `executor` を受け取ります。
+UseCase で複数の書き込みを原子的に行う場合は、`executor` を引数で受け取る `_in_tx` サフィックス付きのメソッドをリポジトリインターフェースに定義します。UseCase は、`transactional()` のコールバックに渡された `executor` を各 `_in_tx` メソッドに渡します。
 
 **リポジトリインターフェース:**
 
@@ -360,7 +360,7 @@ response.request_id()      # str | None — X-Request-ID ヘッダーの値
 
 ### `McpHttpResponse`
 
-`HttpxMcpClient` メソッドの戻り値型。
+`HttpxMcpClient` メソッドの返り値の型。
 
 フィールド: `status_code: int`、`headers: dict[str, str]`、`body: str`（生のレスポンステキスト）。
 
@@ -393,7 +393,7 @@ setup_logging(app_env="local")       # Console レンダラー
 
 ### `ValidationException` / `ValidationError`
 
-HTTP 入力検証失敗時に `422 Unprocessable Entity` を返す例外。
+HTTP 境界で `ValidationException` を raise すると、`422 Unprocessable Entity` が返されます。
 
 ```python
 from nene2.validation.exceptions import ValidationError, ValidationException

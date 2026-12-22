@@ -1,6 +1,6 @@
 # はじめての nene2-python
 
-このチュートリアルでは、nene2-python を使って Note の CRUD API を 5 分で起動します。
+このチュートリアルでは、nene2-python を使って Note の CRUD API を 5 分以内に起動します。
 
 ## 前提条件
 

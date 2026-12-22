@@ -22,7 +22,7 @@ parseaddr("bad @ format")              # → ("", "")
 
 `parseaddr()` の戻り値が空かどうかで有効性を確認しても、
 **セキュリティ上の検証としては不十分**です。ユーザーが入力したアドレスは
-Pydantic の `EmailStr` や正規表現で検証した後に `parseaddr()` を使ってください。
+`parseaddr()` の結果を使う前に、Pydantic の `EmailStr` や正規表現で検証してください。
 
 ```python
 import re
@@ -40,7 +40,7 @@ def validate_and_parse(raw: str) -> tuple[str, str] | None:
 ## ヘッダーインジェクション対策
 
 `Subject` や `From` ヘッダーに CR/LF (`\r\n`) が含まれると
-**メールヘッダーインジェクション**が発生します。`email.message.EmailMessage` を使えば
+**メールヘッダーインジェクション**が発生するおそれがあります。`email.message.EmailMessage` を使えば
 自動的にエスケープされますが、`smtplib.sendmail()` に生文字列を渡す場合は
 事前に CR/LF を除去してください。
 

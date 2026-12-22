@@ -1,6 +1,6 @@
 # How-to: FastAPI Depends パターン
 
-FastAPI の `Depends()` の使い方と、`Annotated` スタイルへの統一パターンを説明する。
+FastAPI の `Depends()` の使い方と、`Annotated` スタイルに統一する方針を説明する。
 
 ---
 
@@ -26,7 +26,7 @@ def handler(
 
 ## 2. スタイル混在で起きる SyntaxError
 
-`= Depends(...)` と `Annotated[T, Depends()]` を同じ関数に混在させると **SyntaxError** が発生する。
+同じ関数で `= Depends(...)` の引数の後に `Annotated[T, Depends()]` の引数を置くと **SyntaxError** が発生する。
 
 ```python
 # ❌ SyntaxError: parameter without a default follows parameter with a default

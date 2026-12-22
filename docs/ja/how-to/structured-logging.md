@@ -47,7 +47,7 @@ def create_order(body: OrderRequest) -> JSONResponse:
 
 ## 3. pytest で structlog ログをキャプチャする
 
-`configure_for_testing()` を test ファイルまたは `conftest.py` の先頭で呼ぶ。
+`configure_for_testing()` をテストファイルまたは `conftest.py` の先頭で呼ぶ。
 
 ```python
 from nene2.log import configure_for_testing
@@ -65,8 +65,8 @@ def test_order_logs(caplog: pytest.LogCaptureFixture) -> None:
 
 ## 4. X-Request-Id は UUID v4 形式のみ転送される
 
-`RequestIdMiddleware` はクライアント提供の `X-Request-Id` を UUID v4 形式のみ受け付ける。
-非 UUID 値（`"test-id-001"` など）は黙って新規 UUID に置き換えられる。
+`RequestIdMiddleware` はクライアントが送った `X-Request-Id` を、UUID v4 形式の場合だけ受け付ける。
+非 UUID 値（`"test-id-001"` など）は警告なしに新しい UUID に置き換えられる。
 
 ```python
 # ❌ 非 UUID 形式 → 新規 UUID が生成される
@@ -78,4 +78,4 @@ headers = {"X-Request-Id": "550e8400-e29b-41d4-a716-446655440000"}
 
 テストでリクエスト ID を固定したい場合は `uuid.uuid4()` で生成するか、
 固定の UUID v4 文字列（第 3 グループが `4xxx`、第 4 グループが `[89ab]xxx`）を使う。
-この設計はログインジェクション対策のために意図的に行われている。
+UUID v4 形式に限定しているのは、ログへのインジェクションを防ぐための意図的な設計である。

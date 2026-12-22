@@ -6,7 +6,7 @@
 
 ## 1. AuthUser dataclass の定義
 
-認証済みユーザー情報を表す immutable dataclass を定義する。
+認証済みユーザー情報を表す不変の dataclass を定義する。
 
 ```python
 from dataclasses import dataclass
@@ -84,7 +84,7 @@ def get_current_user(request: Request) -> AuthUser:
 
 ## 4. ロールベースアクセス制御
 
-`require_admin()` のようなロール確認 Depends を定義して、エンドポイントに適用する。
+`require_admin()` のようにロールを確認する依存関数を定義し、エンドポイントに適用する。
 
 ```python
 from typing import Annotated
