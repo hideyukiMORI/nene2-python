@@ -40,7 +40,7 @@ MCP サーバー/クライアント・トランザクション・`AsyncUseCasePr
 
 コア API が安定した後、ループは **1 FT につき標準ライブラリ 1 モジュール**を薄い
 nene2 HTTP 層でラップする方向に転換した。各 FT が問うのは「フレームワークの
-parse → use-case → response の形が *このドメイン* で快適か、*このモジュール* の
+parse → use-case → response の形が _このドメイン_ で快適か、_このモジュール_ の
 安全な使い方の落とし穴は何か」。このフェーズが
 [FT INDEX](../../field-trials/INDEX.md) と how-to 群の大半を生んだ。
 
@@ -76,7 +76,7 @@ parse → use-case → response の形が *このドメイン* で快適か、*�
 ときに限る:
 
 1. **新しいフレームワーク機能**の検証が必要なとき（フェーズ0 型のフィードバックに戻る）
-2. **新しい依存**（標準/サードパーティ）を *フレームワークまたは example に採用* する
+2. **新しい依存**（標準/サードパーティ）を _フレームワークまたは example に採用_ する
    とき — 依存する前に検証する
 3. **未カバーのセキュリティカテゴリ**が見つかったとき（新種のインジェクション等）
 4. メンテナからの**明示的な依頼**
@@ -110,7 +110,7 @@ parse → use-case → response の形が *このドメイン* で快適か、*�
 | `process-gap` | API ではなくツール／ワークフロー（CI・チェック・足場）の摩擦。 |
 | `python-idiomatic-trade-off` | Python 固有の摩擦（Pydantic v2 の型強制・async/await・`uv lock`・mypy strict）で唯一解が無いもの。 |
 
-最後の種別は、NeNe の renovation 固有 `legacy-preserved` の置換である（新規構築の
+最後の種別は、NeNe の改修固有の `legacy-preserved` に代わるものである（新規構築の
 Python フレームワークには当てはまらないため）。
 
 **Decision kinds（決定の種別）** — 各摩擦は必ずひとつに収束する:

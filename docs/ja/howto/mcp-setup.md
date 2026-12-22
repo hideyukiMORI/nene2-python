@@ -152,6 +152,6 @@ DB_NAME=/absolute/path/to/shared.db
 ```
 
 両プロセスが SQLAlchemy 経由で同じ SQLite ファイルを開きます。
-SQLite の WAL モードは軽量な同時アクセスを安全に処理します。
+SQLite の WAL モードは、負荷が軽ければ同時読み取りを安全に処理します。
 
 > 高並列のプロダクション環境では MySQL や PostgreSQL を推奨します。

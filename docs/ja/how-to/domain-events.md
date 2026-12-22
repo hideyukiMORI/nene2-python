@@ -97,7 +97,7 @@ def create_user(
 
 ## 4. テストでのイベント確認
 
-テスト時は BackgroundTasks の実行を待たずに完了するため、TestClient では同期的にすぐ実行される。
+テストでは BackgroundTasks の完了を待つ必要はない。TestClient では同期的にすぐ実行されるためである。
 
 ```python
 # TestClient では BackgroundTasks がレスポンス返却前に同期実行される
@@ -116,7 +116,7 @@ assert executed[0].email == "alice@example.com"
 ## 注意点
 
 - `EventBus` はモジュールレベルのグローバル変数になりやすい。テスト間でハンドラーが蓄積する場合は `autouse` fixture でリセットする。
-- UseCase 内でイベントを発行する場合、UseCase の引数に `EventBus` を渡してコンストラクタインジェクションする（グローバル参照を避ける）。
+- UseCase 内でイベントを発行する場合、`EventBus` はコンストラクタ引数として UseCase に渡し（コンストラクタインジェクション）、グローバル参照を避ける。
 
 ---
 

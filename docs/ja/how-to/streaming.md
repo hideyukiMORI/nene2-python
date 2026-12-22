@@ -98,7 +98,7 @@ def export_users_csv() -> StreamingResponse:
 
 ## 4. `response_model` は使えない
 
-`StreamingResponse` は `response_model` パラメーターと互換がない。OpenAPI スキーマに含まれるが、バリデーションは行われない。
+`StreamingResponse` は `response_model` パラメーターと互換がない。指定したモデルは OpenAPI スキーマに現れるが、バリデーションは行われない。
 
 ```python
 # ❌ StreamingResponse に response_model は指定しない

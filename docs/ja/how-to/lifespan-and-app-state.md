@@ -62,7 +62,7 @@ def get_app_state(request: Request) -> AppState:
 
 ## 3. TestClient と lifespan
 
-`TestClient` を通常の使い方（コンテキストマネージャーなし）だと、lifespan が実行されない。
+`TestClient` を通常の使い方（コンテキストマネージャーなし）で使うと、lifespan が実行されない。
 
 ```python
 # ❌ lifespan が実行されない
