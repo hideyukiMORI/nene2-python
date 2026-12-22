@@ -143,7 +143,7 @@ def get_item(
 
 ---
 
-## 5. Auf app.state gesetzte Werte verschwinden nach Lifespan
+## 5. app.state-Werte innerhalb von Lifespan setzen
 
 Setzen Sie die Attribute von `app.state` innerhalb von `lifespan`. Das `startup`-Ereignis (alte API) ist in FastAPI 0.93+ veraltet.
 

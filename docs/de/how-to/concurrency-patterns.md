@@ -9,7 +9,7 @@ Ein Leitfaden, der die Erkenntnisse von FT188 (Threading) bis FT192 (asyncio) zu
 | Anwendungsfall | Empfehlung | FT |
 |---|---|---|
 | Auf I/O innerhalb eines FastAPI-Handlers warten | `async def` + `await` | FT192 |
-| Einen synchronen UseCase ausführen, ohne zu blockieren | `AsyncUseCaseProtocol` | FT6, FT14 |
+| Einen UseCase ausführen, ohne die Event-Loop zu blockieren | `AsyncUseCaseProtocol` | FT6, FT14 |
 | CPU-intensive Arbeit in einen Thread auslagern | `asyncio.to_thread()` oder `ThreadPoolExecutor` | FT188, FT191 |
 | CPU-intensive Arbeit in einen Prozess auslagern | `ProcessPoolExecutor` / `multiprocessing` | FT190, FT191 |
 | Externen Befehl im Hintergrund ausführen | `subprocess` (`shell=False` + Allowlist) | FT189 |
@@ -19,7 +19,7 @@ Ein Leitfaden, der die Erkenntnisse von FT188 (Threading) bis FT192 (asyncio) zu
 
 ## asyncio (FT192)
 
-FastAPI-Routen sind standardmäßig `async def`. Um mehrere I/O-Operationen zu parallelisieren:
+FastAPI-Routen können `async def` sein. Um mehrere I/O-Operationen zu parallelisieren:
 
 ```python
 import asyncio
@@ -31,7 +31,7 @@ async def execute(self, input_: ListNotesInput) -> ListNotesOutput:
     return ListNotesOutput(items=items, total=total, ...)
 ```
 
-**Hinweis**: Pydantic v2 schneidet bei der Umwandlung von `float` in `int` die Nachkommastellen ab. Machen Sie numerische Grenzen explizit mit `Field(ge=..., le=...)`.
+**Hinweis**: Bei einem `int`-Feld lehnt Pydantic v2 einen `float` mit Nachkommaanteil ab. Machen Sie numerische Grenzen explizit mit `Field(ge=..., le=...)`.
 
 ---
 
@@ -61,7 +61,7 @@ Unter dem GIL ist dies für CPU-Parallelismus ungeeignet, aber nützlich als Br�
 |---|---|
 | UseCase | `AsyncUseCaseProtocol` oder rein synchron (mit InMemory-Repositories testbar) |
 | HTTP | `async def`-Handler, `BackgroundTasks` ([background-tasks.md](background-tasks.md)) |
-| Middleware | Synchrones ASGI; keine blockierende Arbeit innerhalb der Middleware |
+| Middleware | Asynchrones ASGI; keine blockierende Arbeit innerhalb der Middleware |
 | MCP | UseCase direkt als Tool bereitstellen — Nebenläufigkeit bleibt innerhalb des UseCase |
 
 Detaillierte Berichte: [FT188](../field-trials/2026-05-field-trial-188.md) · [FT189](../field-trials/2026-05-field-trial-189.md) · [FT190](../field-trials/2026-05-field-trial-190.md) · [FT191](../field-trials/2026-05-field-trial-191.md) · [FT192](../field-trials/2026-05-field-trial-192.md)

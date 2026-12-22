@@ -1,6 +1,6 @@
 # REST API 参考
 
-nene2-python 示例应用提供的 endpoint。
+nene2-python 示例应用提供的 endpoint。下文中 Notes、Tags 和 Comments 的路径均相对于 `/examples` 前缀（例如 `GET /examples/notes`）；`/health` 没有前缀。
 
 > 机器可读 schema：运行 `uv run python src/scripts/export_openapi.py` 生成 `docs/openapi.yaml`。
 > 交互式文档：启动开发服务器后打开 `http://localhost:8080/docs`。
@@ -106,10 +106,10 @@ Comments 嵌套在 Note 下。
 **响应** `200 OK`
 
 ```json
-{"status": "ok", "db": "ok"}
+{"status": "ok", "service": "NENE2", "checks": {"database": "ok"}}
 ```
 
-数据库连接失败时 `db` 为 `"error"`。
+数据库连接失败时，响应为 `503`，`status` 为 `"degraded"`，`checks.database` 为 `"error"`。
 
 ---
 

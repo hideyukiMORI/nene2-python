@@ -33,12 +33,12 @@ uv run uvicorn src.example.app:app --reload --port 8080
 
 ```bash
 # Notiz erstellen
-curl -X POST http://localhost:8080/notes \
+curl -X POST http://localhost:8080/examples/notes \
   -H "Content-Type: application/json" \
   -d '{"title": "My first note", "body": "Created with nene2-python"}'
 
 # Notizen auflisten
-curl http://localhost:8080/notes
+curl http://localhost:8080/examples/notes
 ```
 
 ## 5. Tests ausführen
@@ -47,7 +47,7 @@ curl http://localhost:8080/notes
 uv run pytest
 ```
 
-Alle 167+ Tests sollten erfolgreich sein.
+Alle Tests sollten erfolgreich sein.
 
 ## Nächste Schritte
 

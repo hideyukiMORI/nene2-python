@@ -104,7 +104,7 @@ Die Funktion verwendet `hmac.compare_digest()` zum Schutz vor Timing-Angriffen. 
 
 ---
 
-## 5. Wann dieses Muster vs. BearerTokenMiddleware verwenden
+## 5. Wann dieses Muster und wann BearerTokenMiddleware?
 
 | Muster | Auth-Methode | nene2-Unterstützung |
 |---|---|---|
@@ -114,12 +114,12 @@ Die Funktion verwendet `hmac.compare_digest()` zum Schutz vor Timing-Angriffen. 
 Fügen Sie Webhook-Endpunkte zu `BearerTokenMiddleware`s `exclude_paths` hinzu und führen Sie Ihre eigene Signaturverifizierung durch. Da Webhooks über eine Signatur des rohen Bodys authentifiziert werden, kann `BearerTokenMiddleware` dafür nicht verwendet werden.
 
 ```python
-from nene2.middleware import BearerTokenMiddleware
+from nene2.auth import BearerTokenMiddleware
 
 app.add_middleware(
     BearerTokenMiddleware,
     verifier=token_verifier,
-    exclude_paths=["/webhooks/"],  # Webhook-Endpunkte ausschließen
+    exclude_paths=["/webhooks/github"],  # exakte Pfade der Webhook-Endpunkte
 )
 ```
 

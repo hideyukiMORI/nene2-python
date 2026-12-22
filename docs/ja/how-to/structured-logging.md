@@ -25,7 +25,7 @@ app.add_middleware(RequestIdMiddleware)
 
 ---
 
-## 2. エンドポイント内でログを発行する
+## 2. エンドポイント内でログを出力する
 
 ```python
 import structlog

@@ -57,14 +57,14 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 - Les requêtes sont exécutées via `SqlAlchemyQueryExecutor`
 - Schéma de table : l'application exemple utilise un `src/example/schema.py` centralisé ; pour les nouveaux projets, définissez `ensure_schema()` dans le `sqlalchemy_repository.py` de chaque domaine et appelez chacune de ces fonctions depuis `create_app()`
 
-## Pile middleware
+## Pile de middlewares
 
 Les requêtes traversent chaque middleware de l'extérieur vers l'intérieur :
 
 ```
-BearerTokenMiddleware        Authentification (Bearer Token)
-ApiKeyAuthMiddleware         Authentification (API Key)
 CORSMiddleware               CORS
+ApiKeyAuthMiddleware         Authentification (API Key)
+BearerTokenMiddleware        Authentification (Bearer Token)
 ThrottleMiddleware           Limitation de débit (fenêtre fixe)
 RequestSizeLimitMiddleware   Contrôle de la taille du payload
 RequestLoggingMiddleware     Journalisation structurée (structlog)

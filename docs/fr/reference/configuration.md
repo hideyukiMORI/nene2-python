@@ -46,8 +46,8 @@ Utilise un algorithme à fenêtre fixe indexé sur l'IP du client. Tout dépasse
 | `CORS_ENABLED` | `false` | Activer le middleware CORS |
 | `CORS_ORIGINS` | `[]` | Origines autorisées (tableau JSON) |
 | `CORS_ALLOW_CREDENTIALS` | `false` | Autoriser les credentials |
-| `CORS_ALLOW_METHODS` | `GET,POST,PUT,DELETE,OPTIONS` | Méthodes autorisées |
-| `CORS_ALLOW_HEADERS` | `*` | En-têtes autorisés |
+| `CORS_ALLOW_METHODS` | `["GET","POST","PUT","DELETE","OPTIONS"]` | Méthodes autorisées |
+| `CORS_ALLOW_HEADERS` | `["Content-Type","Authorization","X-Api-Key","X-Request-Id"]` | En-têtes autorisés |
 
 > `CORS_ORIGINS=*` est **interdit**. Spécifiez toujours des origines explicites.
 
@@ -63,7 +63,7 @@ Utilise un algorithme à fenêtre fixe indexé sur l'IP du client. Tout dépasse
 > **Les champs de liste nécessitent la syntaxe de tableau JSON dans `.env`.**
 > Écrire `BEARER_TOKENS=token-1` (chaîne brute) provoque un `JSONDecodeError` au démarrage.
 > Utilisez toujours `BEARER_TOKENS=["token-1","token-2"]`.
-> La même règle s'applique à `API_KEYS` et `CORS_ORIGINS`.
+> La même règle s'applique à `API_KEYS`, `CORS_ORIGINS`, `CORS_ALLOW_METHODS` et `CORS_ALLOW_HEADERS`.
 
 ## Base de données
 
@@ -72,7 +72,7 @@ Utilise un algorithme à fenêtre fixe indexé sur l'IP du client. Tout dépasse
 | `DB_ADAPTER` | `sqlite` | `sqlite` / `mysql` / `pgsql` |
 | `DB_NAME` | `:memory:` | Chemin du fichier SQLite ou nom de la DB |
 | `DB_HOST` | `localhost` | Hôte de la base de données (ignoré pour SQLite) |
-| `DB_PORT` | `3306` | Port de la base de données (ignoré pour SQLite) |
+| `DB_PORT` | `3306` | Port de la base de données (ignoré pour SQLite ; à définir sur `5432` pour `pgsql`) |
 | `DB_USER` | `""` | Utilisateur de la base de données (ignoré pour SQLite) |
 | `DB_PASSWORD` | `""` | Mot de passe de la base de données — stocké comme `SecretStr`, jamais journalisé |
 

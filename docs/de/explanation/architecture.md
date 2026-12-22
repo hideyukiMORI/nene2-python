@@ -62,9 +62,9 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 Anfragen durchlaufen jede Middleware von außen nach innen:
 
 ```
-BearerTokenMiddleware        Authentifizierung (Bearer Token)
-ApiKeyAuthMiddleware         Authentifizierung (API Key)
 CORSMiddleware               CORS
+ApiKeyAuthMiddleware         Authentifizierung (API Key)
+BearerTokenMiddleware        Authentifizierung (Bearer Token)
 ThrottleMiddleware           Rate-Limiting (Festfenster)
 RequestSizeLimitMiddleware   Payload-Größenbeschränkung
 RequestLoggingMiddleware     Strukturiertes Anfrage-Logging (structlog)

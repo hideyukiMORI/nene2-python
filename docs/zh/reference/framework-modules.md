@@ -96,7 +96,7 @@ tags = query_comma_separated(request, "tags", max_items=10)
 
 ### `RequestScopedContext[T]`
 
-用于依赖注入的请求作用域值容器（参见 [lifespan-and-app-state](../how-to/lifespan-and-app-state.md)）。
+用于依赖注入的请求作用域值容器（关于应用作用域的状态，参见 [lifespan-and-app-state](../how-to/lifespan-and-app-state.md)）。
 
 ### `PaginationDep`
 
@@ -452,10 +452,10 @@ class TransferUseCase:
 from nene2.database import DatabaseHealthCheck
 from nene2.http import HealthStatus
 
-health = DatabaseHealthCheck(engine)
+health = DatabaseHealthCheck(executor)
 status: HealthStatus = health.check()
 # status.status → "ok" 或 "error"
-# status.checks → {"db": "ok"} 或 {"db": "error: <message>"}
+# status.checks → {"database": "ok"} 或 {"database": "error"}
 ```
 
 ### `DatabaseConnectionException`
@@ -569,7 +569,7 @@ cache.get("key")  # str | None
 ```python
 from nene2.security import verify_hmac_signature
 
-if not verify_hmac_signature(body, signature_header, secret.get_secret_value()):
+if not verify_hmac_signature(body, secret.get_secret_value(), signature_header):
     return problem_details_response("unauthorized", "Unauthorized", 401, "Invalid signature.")
 ```
 

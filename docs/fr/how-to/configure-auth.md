@@ -51,7 +51,7 @@ curl -H "X-Api-Key: key1" http://localhost:8080/notes
 Quand les deux middlewares sont ajoutés via `add_middleware`, les requêtes doivent passer **les deux**
 vérifications (condition ET). Un Bearer token seul ou une clé API seule entraîne une réponse 401.
 
-## Authentification exclusive (Bearer Token OU clé API)
+## Authentification au choix (Bearer Token OU clé API)
 
 Si vous souhaitez accepter **soit** un Bearer token, **soit** une clé API — selon ce qui est présent
 — les middlewares intégrés ne le permettent pas. Implémentez un middleware personnalisé qui
@@ -134,7 +134,7 @@ Passez votre vérificateur directement à `BearerTokenMiddleware`.
 
 ## Charger les tokens depuis les variables d'environnement
 
-Utilisez `LocalTokenVerifier.from_env()` pour éviter d'écrire à chaque fois le même code de découpage et de nettoyage :
+Utilisez `LocalTokenVerifier.from_env()` pour éviter d'écrire à chaque fois le même code de découpage et de nettoyage. Il lit une liste séparée par des virgules, et non le tableau JSON attendu par `AppSettings` :
 
 ```dotenv
 # .env
@@ -166,7 +166,7 @@ app.add_middleware(
 
 `ApiKeyAuthMiddleware` prend en charge le même paramètre.
 
-## Serveur MCP — échec rapide sur token manquant
+## Serveur MCP — échec rapide en cas de token manquant
 
 Quand un serveur MCP appelle une API protégée par Bearer via `HttpxMcpClient`, vérifiez que le token est défini
 au démarrage plutôt que de découvrir un token manquant lors de l'appel :

@@ -90,7 +90,7 @@ ValidationError("items.0.quantity", "1 以上を入力してください", Valid
 
 ## 5. @model_validator エラーの field は "request" になる
 
-Pydantic の `@model_validator(mode="after")` で `raise ValueError(...)` すると、`loc` が空タプルになる。nene2 は `ValidationException` への変換時に、これを `field: "request"` に対応付ける。
+Pydantic の `@model_validator(mode="after")` で `raise ValueError(...)` すると、`loc` が空タプルになる。nene2 の `request_validation_error_handler` は、これを `field: "request"` に対応付ける。
 
 ```python
 class RegisterBody(BaseModel):
@@ -138,7 +138,7 @@ app.add_middleware(ErrorHandlerMiddleware)
 
 ## 7. 外部入力のデコード失敗を 400 で返す
 
-Pydantic の `Query()` / `Body()` では型変換に失敗すると 422 になるが、
+FastAPI の `Query()` / `Body()` では型変換に失敗すると 422 になるが、
 カーソル (Base64) やトークンなど「文字列として受け取ってから自前でデコードする」場合、
 デコード失敗の例外を捕捉しないと `ErrorHandlerMiddleware` が 500 として返す。
 

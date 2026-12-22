@@ -33,12 +33,12 @@ uv run uvicorn src.example.app:app --reload --port 8080
 
 ```bash
 # Note を作成する
-curl -X POST http://localhost:8080/notes \
+curl -X POST http://localhost:8080/examples/notes \
   -H "Content-Type: application/json" \
   -d '{"title": "はじめてのノート", "body": "nene2-python で作成しました"}'
 
 # Note 一覧を取得する
-curl http://localhost:8080/notes
+curl http://localhost:8080/examples/notes
 ```
 
 ## 5. テストを実行する
@@ -47,7 +47,7 @@ curl http://localhost:8080/notes
 uv run pytest
 ```
 
-167 件以上のテストがすべて通ることを確認してください。
+すべてのテストが通ることを確認してください。
 
 ## 次のステップ
 

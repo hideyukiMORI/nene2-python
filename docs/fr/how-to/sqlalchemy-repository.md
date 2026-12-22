@@ -204,7 +204,7 @@ if affected == 0:
 ```
 
 > `lastrowid` est toujours un `int` positif pour les INSERTs d'une seule ligne sur SQLite,
-> MySQL et PostgreSQL. Il vaut `0` pour les INSERTs multi-lignes ou quand la table n'a pas de
+> MySQL et PostgreSQL. Ce n'est pas un ID de ligne fiable pour les INSERTs multi-lignes ou quand la table n'a pas de
 > colonne `AUTOINCREMENT` / `SERIAL` — évitez ces cas si vous avez besoin de l'ID en retour.
 
 ---
@@ -234,7 +234,7 @@ un datetime **naïf** (sans fuseau horaire), donc la réponse JSON expose un tim
 "created_at DATETIME DEFAULT CURRENT_TIMESTAMP"
 ```
 
-### Schéma SELECT-après-INSERT
+### Technique SELECT après INSERT
 
 Après `write()` vous n'obtenez que le `lastrowid`, pas le `created_at` généré par la DB.
 Faites un second `fetch_one()` pour récupérer la ligne complète :
@@ -307,7 +307,7 @@ def _post_dict(post: Post) -> dict[str, object]:
 
 ---
 
-## 5. Ressources imbriquées — validation de propriété dans DELETE
+## 5. Ressources imbriquées — validation de l'appartenance dans DELETE
 
 Quand une ressource est imbriquée sous un parent (p. ex. `DELETE /posts/{post_id}/comments/{comment_id}`),
 validez toujours que l'enfant appartient au parent dans le UseCase, pas seulement dans la base de données.
@@ -324,7 +324,7 @@ async def delete_comment(post_id: int, comment_id: int) -> None:
 Cela permet à `DELETE /posts/1/comments/5` de supprimer le commentaire 5 même s'il appartient
 au post 2.
 
-### Correct — valider la propriété dans le UseCase
+### Correct — valider l'appartenance dans le UseCase
 
 ```python
 # use_case.py
@@ -513,7 +513,7 @@ class InMemoryTransactionManager(DatabaseTransactionManagerInterface):
 
 ---
 
-## 6. Utiliser MySQL 8
+## 8. Utiliser MySQL 8
 
 ### Packages requis
 

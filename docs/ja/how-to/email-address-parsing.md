@@ -3,7 +3,7 @@
 ## parseaddr() は寛容なパーサー
 
 `email.utils.parseaddr()` は RFC 2822 準拠のフォーマット（`"Name <addr@example.com>"` 形式）を解析しますが、
-**不正なアドレスを渡してもエラーを送出せず、空文字列のペアを返します**。
+**不正なアドレスを渡してもエラーを送出せず、アドレス部分が空または不正な形式のままのペアを返すことがあります**。
 
 ```python
 from email.utils import parseaddr
@@ -12,10 +12,10 @@ from email.utils import parseaddr
 parseaddr("Alice <alice@example.com>")  # → ("Alice", "alice@example.com")
 parseaddr("alice@example.com")          # → ("", "alice@example.com")
 
-# 不正なアドレス — エラーにならず ("", "") を返す
-parseaddr("not-an-email")               # → ("", "")
+# 不正なアドレス — エラーにならない
+parseaddr("not-an-email")               # → ("", "not-an-email")
 parseaddr("")                           # → ("", "")
-parseaddr("bad @ format")              # → ("", "")
+parseaddr("bad @ format")              # → ("", "bad@format")
 ```
 
 ## HTTP 境界での検証は別途行うこと
@@ -40,8 +40,8 @@ def validate_and_parse(raw: str) -> tuple[str, str] | None:
 ## ヘッダーインジェクション対策
 
 `Subject` や `From` ヘッダーに CR/LF (`\r\n`) が含まれると
-**メールヘッダーインジェクション**が発生するおそれがあります。`email.message.EmailMessage` を使えば
-自動的にエスケープされますが、`smtplib.sendmail()` に生文字列を渡す場合は
+**メールヘッダーインジェクション**が発生するおそれがあります。`email.message.EmailMessage` は
+こうした値を `ValueError` で拒否しますが、`smtplib.sendmail()` に生文字列を渡す場合は
 事前に CR/LF を除去してください。
 
 ```python

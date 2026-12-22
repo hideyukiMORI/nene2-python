@@ -14,9 +14,9 @@ mkdir my-api && cd my-api
 uv init --name my-api --no-workspace
 ```
 
-## 2. 添加 nene2 为依赖
+## 2. 将 nene2 添加为依赖
 
-从 GitHub 安装（稳定版，最新发布）：
+从 GitHub 安装（默认分支的最新提交）：
 
 ```bash
 uv add "nene2-python @ git+https://github.com/hideyukiMORI/nene2-python.git"

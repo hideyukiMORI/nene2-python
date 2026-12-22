@@ -116,12 +116,12 @@ Webhook エンドポイントは `BearerTokenMiddleware` の `exclude_paths` に
 自前の署名検証を行う。Webhook は生のボディに対する署名で認証するため、`BearerTokenMiddleware` は使用できない。
 
 ```python
-from nene2.middleware import BearerTokenMiddleware
+from nene2.auth import BearerTokenMiddleware
 
 app.add_middleware(
     BearerTokenMiddleware,
     verifier=token_verifier,
-    exclude_paths=["/webhooks/"],  # Webhook エンドポイントを除外
+    exclude_paths=["/webhooks/github"],  # Webhook エンドポイントの正確なパス
 )
 ```
 

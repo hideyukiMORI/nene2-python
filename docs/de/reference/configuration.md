@@ -44,8 +44,8 @@ Verwendet einen Festfenster-Algorithmus mit der Client-IP als Schlüssel. Bei Ü
 | `CORS_ENABLED` | `false` | CORS-Middleware aktivieren |
 | `CORS_ORIGINS` | `[]` | Erlaubte Origins (JSON-Array) |
 | `CORS_ALLOW_CREDENTIALS` | `false` | Credentials erlauben |
-| `CORS_ALLOW_METHODS` | `GET,POST,PUT,DELETE,OPTIONS` | Erlaubte Methoden |
-| `CORS_ALLOW_HEADERS` | `*` | Erlaubte Header |
+| `CORS_ALLOW_METHODS` | `["GET","POST","PUT","DELETE","OPTIONS"]` | Erlaubte Methoden |
+| `CORS_ALLOW_HEADERS` | `["Content-Type","Authorization","X-Api-Key","X-Request-Id"]` | Erlaubte Header |
 
 > `CORS_ORIGINS=*` ist **verboten**. Geben Sie immer explizite Origins an.
 
@@ -59,7 +59,7 @@ Verwendet einen Festfenster-Algorithmus mit der Client-IP als Schlüssel. Bei Ü
 | `API_KEYS` | `[]` | Gültige API-Keys — JSON-Array-Format: `["key-1","key-2"]` |
 
 > **Listenfelder erfordern JSON-Array-Syntax in `.env`.**
-> Die Angabe `BEARER_TOKENS=token-1` (einfacher String) führt beim Start zu einem `JSONDecodeError`. Verwenden Sie immer `BEARER_TOKENS=["token-1","token-2"]`. Dasselbe gilt für `API_KEYS` und `CORS_ORIGINS`.
+> Die Angabe `BEARER_TOKENS=token-1` (einfacher String) führt beim Start zu einem `JSONDecodeError`. Verwenden Sie immer `BEARER_TOKENS=["token-1","token-2"]`. Dasselbe gilt für `API_KEYS`, `CORS_ORIGINS`, `CORS_ALLOW_METHODS` und `CORS_ALLOW_HEADERS`.
 
 ## Datenbank
 
@@ -68,7 +68,7 @@ Verwendet einen Festfenster-Algorithmus mit der Client-IP als Schlüssel. Bei Ü
 | `DB_ADAPTER` | `sqlite` | `sqlite` / `mysql` / `pgsql` |
 | `DB_NAME` | `:memory:` | SQLite-Dateipfad oder DB-Name |
 | `DB_HOST` | `localhost` | Datenbank-Host (für SQLite ignoriert) |
-| `DB_PORT` | `3306` | Datenbank-Port (für SQLite ignoriert) |
+| `DB_PORT` | `3306` | Datenbank-Port (für SQLite ignoriert; für `pgsql` auf `5432` setzen) |
 | `DB_USER` | `""` | Datenbankbenutzer (für SQLite ignoriert) |
 | `DB_PASSWORD` | `""` | Datenbankkennwort — als `SecretStr` gespeichert, nie geloggt |
 

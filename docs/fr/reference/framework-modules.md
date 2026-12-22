@@ -97,7 +97,7 @@ tags = query_comma_separated(request, "tags", max_items=10)
 
 ### `RequestScopedContext[T]`
 
-Conteneur de valeurs à portée de requête pour l'injection de dépendances (voir [lifespan-and-app-state](../how-to/lifespan-and-app-state.md)).
+Conteneur de valeurs à portée de requête pour l'injection de dépendances (pour l'état à portée d'application, voir [lifespan-and-app-state](../how-to/lifespan-and-app-state.md)).
 
 ### `PaginationDep`
 
@@ -191,7 +191,7 @@ app.add_middleware(
 | `handles` | `(exc: Exception) -> bool` | Retourner `True` si ce handler prend en charge l'exception |
 | `handle` | `(exc: Exception) -> Response` | Convertir l'exception en réponse HTTP |
 
-### Autres middleware
+### Autres middlewares
 
 | Classe | Module | Rôle |
 |---|---|---|
@@ -471,10 +471,10 @@ Implémente `HealthCheckProtocol` — vérifie la connexion à la base de donné
 from nene2.database import DatabaseHealthCheck
 from nene2.http import HealthStatus
 
-health = DatabaseHealthCheck(engine)
+health = DatabaseHealthCheck(executor)
 status: HealthStatus = health.check()
 # status.status → "ok" ou "error"
-# status.checks → {"db": "ok"} ou {"db": "error: <message>"}
+# status.checks → {"database": "ok"} ou {"database": "error"}
 ```
 
 ### `DatabaseConnectionException`
@@ -590,7 +590,7 @@ Vérification HMAC protégée contre les attaques temporelles pour les endpoints
 ```python
 from nene2.security import verify_hmac_signature
 
-if not verify_hmac_signature(body, signature_header, secret.get_secret_value()):
+if not verify_hmac_signature(body, secret.get_secret_value(), signature_header):
     return problem_details_response("unauthorized", "Unauthorized", 401, "Invalid signature.")
 ```
 

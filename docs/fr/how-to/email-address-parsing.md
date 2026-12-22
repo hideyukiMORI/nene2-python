@@ -3,7 +3,7 @@
 ## parseaddr() est un analyseur permissif
 
 `email.utils.parseaddr()` analyse les formats RFC 2822 (`"Name <addr@example.com>"`),
-mais **il ne lève pas d'erreur sur une adresse malformée — il retourne une paire de chaînes vides**.
+mais **il ne lève pas d'erreur sur une adresse malformée — il retourne une paire dont la partie adresse peut être vide ou rester malformée**.
 
 ```python
 from email.utils import parseaddr
@@ -12,10 +12,10 @@ from email.utils import parseaddr
 parseaddr("Alice <alice@example.com>")  # → ("Alice", "alice@example.com")
 parseaddr("alice@example.com")          # → ("", "alice@example.com")
 
-# Adresses malformées — pas d'erreur, retourne ("", "")
-parseaddr("not-an-email")               # → ("", "")
+# Adresses malformées — pas d'erreur
+parseaddr("not-an-email")               # → ("", "not-an-email")
 parseaddr("")                           # → ("", "")
-parseaddr("bad @ format")              # → ("", "")
+parseaddr("bad @ format")              # → ("", "bad@format")
 ```
 
 ## Valider séparément à la frontière HTTP
@@ -40,7 +40,7 @@ def validate_and_parse(raw: str) -> tuple[str, str] | None:
 ## Se protéger contre l'injection d'en-têtes
 
 Si un en-tête `Subject` ou `From` contient CR/LF (`\r\n`), une **injection d'en-tête email**
-peut se produire. `email.message.EmailMessage` l'échappe automatiquement, mais si vous passez
+peut se produire. `email.message.EmailMessage` rejette ces valeurs avec une `ValueError`, mais si vous passez
 une chaîne brute à `smtplib.sendmail()`, supprimez CR/LF au préalable.
 
 ```python

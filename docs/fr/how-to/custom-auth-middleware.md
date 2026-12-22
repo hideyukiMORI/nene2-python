@@ -5,7 +5,7 @@ depuis un middleware personnalisé et les récupérer dans les handlers via `Dep
 
 ---
 
-## 1. Définir un dataclass AuthUser
+## 1. Définir une dataclass AuthUser
 
 Définissez une dataclass immuable représentant l'utilisateur authentifié.
 
@@ -108,7 +108,7 @@ def admin_list_users(
 
 ---
 
-## 5. Quand utiliser ceci vs. BearerTokenMiddleware
+## 5. Quand utiliser cette approche plutôt que BearerTokenMiddleware
 
 | Schéma | Utilisation | Stocke dans `request.state` |
 |---|---|---|

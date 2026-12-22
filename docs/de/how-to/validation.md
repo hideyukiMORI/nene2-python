@@ -89,7 +89,7 @@ ValidationError("items.0.quantity", "Enter 1 or more", ValidationCode.OUT_OF_RAN
 
 ## 5. Ein @model_validator-Fehler hat das Feld "request"
 
-Wenn Sie `raise ValueError(...)` in einem Pydantic-`@model_validator(mode="after")` verwenden, ist `loc` ein leeres Tupel. nene2s `ValidationException`-Konvertierung ordnet dies `field: "request"` zu.
+Wenn Sie `raise ValueError(...)` in einem Pydantic-`@model_validator(mode="after")` verwenden, ist `loc` ein leeres Tupel. nene2s `request_validation_error_handler` ordnet dies `field: "request"` zu.
 
 ```python
 class RegisterBody(BaseModel):
@@ -136,7 +136,7 @@ app.add_middleware(ErrorHandlerMiddleware)
 
 ## 7. 400 bei Fehlern beim Dekodieren externer Eingaben zurückgeben
 
-Mit Pydantics `Query()` / `Body()` wird ein Typkonvertierungsfehler zu 422. Bei Werten, die Sie als String empfangen und selbst dekodieren — Cursor (Base64), Tokens usw. —, gibt `ErrorHandlerMiddleware` dagegen einen 500-Fehler zurück, wenn Sie die Dekodierungsausnahme nicht abfangen.
+Mit FastAPIs `Query()` / `Body()` wird ein Typkonvertierungsfehler zu 422. Bei Werten, die Sie als String empfangen und selbst dekodieren — Cursor (Base64), Tokens usw. —, gibt `ErrorHandlerMiddleware` dagegen einen 500-Fehler zurück, wenn Sie die Dekodierungsausnahme nicht abfangen.
 
 ```python
 from fastapi.responses import JSONResponse

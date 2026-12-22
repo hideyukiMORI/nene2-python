@@ -33,12 +33,12 @@ uv run uvicorn src.example.app:app --reload --port 8080
 
 ```bash
 # 创建笔记
-curl -X POST http://localhost:8080/notes \
+curl -X POST http://localhost:8080/examples/notes \
   -H "Content-Type: application/json" \
   -d '{"title": "My first note", "body": "Created with nene2-python"}'
 
 # 获取笔记列表
-curl http://localhost:8080/notes
+curl http://localhost:8080/examples/notes
 ```
 
 ## 5. 运行测试
@@ -47,7 +47,7 @@ curl http://localhost:8080/notes
 uv run pytest
 ```
 
-167 个以上的测试应全部通过。
+所有测试应全部通过。
 
 ## 下一步
 

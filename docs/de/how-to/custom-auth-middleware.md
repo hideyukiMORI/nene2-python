@@ -104,7 +104,7 @@ def admin_list_users(
 
 ---
 
-## 5. Wann dieses Muster vs. BearerTokenMiddleware verwenden
+## 5. Wann dieses Muster und wann BearerTokenMiddleware?
 
 | Muster | Verwendung | Speichert in `request.state` |
 |---|---|---|

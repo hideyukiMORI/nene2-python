@@ -61,9 +61,9 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 请求从最外层到最内层依次经过各 middleware：
 
 ```
-BearerTokenMiddleware        身份验证（Bearer Token）
-ApiKeyAuthMiddleware         身份验证（API Key）
 CORSMiddleware               跨域资源共享
+ApiKeyAuthMiddleware         身份验证（API Key）
+BearerTokenMiddleware        身份验证（Bearer Token）
 ThrottleMiddleware           限流（固定窗口）
 RequestSizeLimitMiddleware   请求体大小限制
 RequestLoggingMiddleware     结构化请求日志（structlog）

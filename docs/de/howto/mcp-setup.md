@@ -59,7 +59,8 @@ Claude Desktop läuft unter Windows, aber das Projekt befindet sich innerhalb vo
       ],
       "env": {
         "DB_ADAPTER": "sqlite",
-        "DB_NAME": "/home/<user>/nene2-python/data/nene2.db"
+        "DB_NAME": "/home/<user>/nene2-python/data/nene2.db",
+        "WSLENV": "DB_ADAPTER:DB_NAME"
       }
     }
   }
@@ -67,6 +68,7 @@ Claude Desktop läuft unter Windows, aber das Projekt befindet sich innerhalb vo
 ```
 
 > Alle Pfade müssen **WSL-Linux-Pfade** sein (z. B. `/home/user/...`), keine Windows-Pfade. `DB_NAME` muss ebenfalls ein Linux-Pfad sein, damit SQLite die Datei innerhalb von WSL erstellt.
+> `WSLENV` listet die Variablen auf, die `wsl` an WSL weitergibt; ohne diesen Eintrag erreichen `DB_ADAPTER` und `DB_NAME` den Server nicht.
 
 Für ein Projekt, das über `uv add git+...` installiert wurde (nicht das nene2-python-Repository selbst):
 

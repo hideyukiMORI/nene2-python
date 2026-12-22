@@ -187,7 +187,7 @@ if affected == 0:
     raise BookNotFoundException(book_id)
 ```
 
-> `lastrowid` ist bei einzeiligen INSERTs unter SQLite, MySQL und PostgreSQL garantiert ein positives `int`. Bei mehrzeiligen INSERTs oder wenn die Tabelle keine `AUTOINCREMENT`- / `SERIAL`-Spalte hat, ist der Wert `0` — vermeiden Sie diese Muster, wenn Sie die ID zurückbekommen müssen.
+> `lastrowid` ist bei einzeiligen INSERTs unter SQLite, MySQL und PostgreSQL garantiert ein positives `int`. Bei mehrzeiligen INSERTs oder wenn die Tabelle keine `AUTOINCREMENT`- / `SERIAL`-Spalte hat, ist der Wert keine verlässliche Zeilen-ID — vermeiden Sie diese Muster, wenn Sie die ID zurückbekommen müssen.
 
 ---
 

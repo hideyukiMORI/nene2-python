@@ -47,8 +47,8 @@ une origine wildcard ne doit pas être utilisée — même en développement.
 
 ## 4. Autoriser les credentials (cookies, en-tête Authorization)
 
-`setup_middlewares()` ne définit pas `allow_credentials=True` en interne. Si vous avez besoin
-de credentials, ajoutez `CORSMiddleware` directement.
+`setup_middlewares()` n'autorise pas les credentials par défaut. Si vous avez besoin
+de credentials, passez `cors_allow_credentials=True`, ou ajoutez `CORSMiddleware` directement.
 
 ```python
 from starlette.middleware.cors import CORSMiddleware

@@ -130,7 +130,7 @@ class JwtTokenVerifier:
 
 ## 从环境变量加载 Token
 
-使用 `LocalTokenVerifier.from_env()` 避免每次手写拆分和去空格的样板代码：
+使用 `LocalTokenVerifier.from_env()` 避免每次手写拆分和去空格的样板代码。它读取以逗号分隔的列表，而不是 `AppSettings` 所要求的 JSON 数组：
 
 ```dotenv
 # .env

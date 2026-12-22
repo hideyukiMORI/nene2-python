@@ -389,7 +389,7 @@ def _make_repo() -> SqlAlchemyBookRepository:
 
 ---
 
-## 7. `transactional()` を使った原子的マルチライト
+## 7. `transactional()` を使った複数書き込みのアトミックな実行
 
 複数テーブルへの書き込みを原子的に行う UseCase では、`SqlAlchemyTransactionManager.transactional()` と `_in_tx` リポジトリメソッドを組み合わせます。
 

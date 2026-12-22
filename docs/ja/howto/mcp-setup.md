@@ -61,7 +61,8 @@ Claude Desktop は Windows で動作しますが、プロジェクトは WSL2 �
       ],
       "env": {
         "DB_ADAPTER": "sqlite",
-        "DB_NAME": "/home/<user>/nene2-python/data/nene2.db"
+        "DB_NAME": "/home/<user>/nene2-python/data/nene2.db",
+        "WSLENV": "DB_ADAPTER:DB_NAME"
       }
     }
   }
@@ -70,6 +71,7 @@ Claude Desktop は Windows で動作しますが、プロジェクトは WSL2 �
 
 > パスはすべて **WSL の Linux パス**（例: `/home/user/...`）で指定します。
 > `DB_NAME` も Linux パスにすることで、SQLite ファイルが WSL 内に作成されます。
+> `WSLENV` は、`wsl` が WSL 内に渡す変数の一覧です。これがないと、`DB_ADAPTER` と `DB_NAME` はサーバーに届きません。
 
 `uv add git+...` でインストールした外部プロジェクト（nene2-python リポジトリ自体ではないもの）の場合:
 

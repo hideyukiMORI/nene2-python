@@ -1,4 +1,4 @@
-# 字段试验方法论 — 目的、阶段与终点
+# 现场试验方法论 — 目的、阶段与终点
 
 本文档说明现场试验（Field Trial，FT）循环**为何**存在、**其目的如何随时间演变**，以及**何为"完成"**。关于操作流程（节奏、报告模板、DX 审查角色）请参阅 CLAUDE.md §12 以及 [`docs/templates/field-trial-report.md`](../templates/field-trial-report.md)。
 

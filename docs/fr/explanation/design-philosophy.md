@@ -24,7 +24,7 @@ La sécurité est une contrainte de conception, et non un ajout après coup :
 - `secrets.compare_digest` pour une comparaison de tokens protégée contre les attaques temporelles
 - En-têtes de sécurité appliqués par le middleware à chaque réponse
 
-### Prêt pour la livraison LLM
+### Prêt à être exposé aux LLM
 
 Comme les UseCases sont indépendants de HTTP et de la base de données, ils peuvent être enregistrés directement comme outils MCP. `src/example/mcp.py` le démontre — 15 outils, sans plomberie supplémentaire. Voir [Un UseCase, deux surfaces (HTTP + MCP)](one-usecase-two-surfaces.md) pour le code côte à côte et le test de parité qui le protège.
 

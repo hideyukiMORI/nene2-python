@@ -114,12 +114,12 @@ verify_hmac_signature(
 将 Webhook endpoint 添加到 `BearerTokenMiddleware` 的 `exclude_paths` 中，并自行进行签名验证。因为 Webhook 是通过对原始请求体的签名来认证的，`BearerTokenMiddleware` 无法用于 Webhook endpoint。
 
 ```python
-from nene2.middleware import BearerTokenMiddleware
+from nene2.auth import BearerTokenMiddleware
 
 app.add_middleware(
     BearerTokenMiddleware,
     verifier=token_verifier,
-    exclude_paths=["/webhooks/"],  # 排除 Webhook endpoint
+    exclude_paths=["/webhooks/github"],  # Webhook endpoint 的精确路径
 )
 ```
 

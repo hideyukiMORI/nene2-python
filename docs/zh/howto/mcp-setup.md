@@ -59,7 +59,8 @@ Claude Desktop 运行在 Windows 上，但项目位于 WSL2 内。使用 `wsl` �
       ],
       "env": {
         "DB_ADAPTER": "sqlite",
-        "DB_NAME": "/home/<user>/nene2-python/data/nene2.db"
+        "DB_NAME": "/home/<user>/nene2-python/data/nene2.db",
+        "WSLENV": "DB_ADAPTER:DB_NAME"
       }
     }
   }
@@ -67,6 +68,7 @@ Claude Desktop 运行在 Windows 上，但项目位于 WSL2 内。使用 `wsl` �
 ```
 
 > 所有路径必须使用 **WSL Linux 路径**（如 `/home/user/...`），而非 Windows 路径。`DB_NAME` 也必须是 Linux 路径，以便 SQLite 在 WSL 内创建文件。
+> `WSLENV` 列出 `wsl` 传入 WSL 的变量；没有它，`DB_ADAPTER` 和 `DB_NAME` 就不会传到服务器。
 
 对于通过 `uv add git+...` 安装的项目（而非 nene2-python 仓库本身）：
 

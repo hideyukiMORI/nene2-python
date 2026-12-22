@@ -143,7 +143,7 @@ def get_item(
 
 ---
 
-## 5. app.state 上设置的值在 lifespan 之外消失
+## 5. 在 lifespan 内设置 app.state 的值
 
 在 `lifespan` 内设置 `app.state` 的值。旧的 `startup` 事件 API 在 FastAPI 0.93+ 中已废弃。
 

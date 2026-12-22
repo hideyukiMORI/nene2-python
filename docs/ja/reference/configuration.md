@@ -44,8 +44,8 @@
 | `CORS_ENABLED` | `false` | CORS ミドルウェアを有効化 |
 | `CORS_ORIGINS` | `[]` | 許可オリジンのリスト — JSON 配列形式: `["https://a.com","https://b.com"]` |
 | `CORS_ALLOW_CREDENTIALS` | `false` | クレデンシャルを許可するか |
-| `CORS_ALLOW_METHODS` | `GET,POST,PUT,DELETE,OPTIONS` | 許可メソッド |
-| `CORS_ALLOW_HEADERS` | `*` | 許可ヘッダー |
+| `CORS_ALLOW_METHODS` | `["GET","POST","PUT","DELETE","OPTIONS"]` | 許可メソッド |
+| `CORS_ALLOW_HEADERS` | `["Content-Type","Authorization","X-Api-Key","X-Request-Id"]` | 許可ヘッダー |
 
 > `CORS_ORIGINS=*` は禁止です。許可オリジンを明示してください。
 
@@ -61,7 +61,7 @@
 > **リスト型フィールドは、`.env` では JSON 配列形式で書く必要があります。**
 > `BEARER_TOKENS=token-1`（プレーン文字列）と書くと起動時に `JSONDecodeError` になります。
 > `BEARER_TOKENS=["token-1","token-2"]` のように書いてください。
-> `API_KEYS` / `CORS_ORIGINS` も同様です。
+> `API_KEYS` / `CORS_ORIGINS` / `CORS_ALLOW_METHODS` / `CORS_ALLOW_HEADERS` も同様です。
 
 ## データベース設定
 
@@ -70,7 +70,7 @@
 | `DB_ADAPTER` | `sqlite` | `sqlite` / `mysql` / `pgsql` |
 | `DB_NAME` | `:memory:` | SQLite のファイルパスまたは DB 名 |
 | `DB_HOST` | `localhost` | DB ホスト（SQLite では無視） |
-| `DB_PORT` | `3306` | DB ポート（SQLite では無視） |
+| `DB_PORT` | `3306` | DB ポート（SQLite では無視。`pgsql` では `5432` に設定する） |
 | `DB_USER` | `""` | DB ユーザー名（SQLite では無視） |
 | `DB_PASSWORD` | `""` | DB パスワード — `SecretStr` 型（ログに出力されない） |
 

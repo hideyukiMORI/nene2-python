@@ -31,7 +31,7 @@ sable lui-même est jetable (son `.venv` est régénérable avec `uv sync`, et l
 La boucle FT n'a pas été une activité unique. Son objectif a évolué, et l'issue #540 existe
 précisément parce que cette évolution n'avait jamais été consignée.
 
-### Phase 0 — Boucle de retour du framework (FT1–FT6)
+### Phase 0 — Boucle de retours sur le framework (FT1–FT6)
 
 Des applications exemples réelles (lunchlog, bookshelf, tasklist, wallet, weather, …) ont
 mis à l'épreuve les **fonctionnalités du framework** : auth (Bearer/ApiKey), pile middleware, serveur/client
@@ -63,7 +63,7 @@ Ces FT ont la valeur la plus durable car ils servent également de **liste de co
 
 ---
 
-## Terminus — ce que "terminé" signifie
+## Point d'arrivée — ce que "terminé" signifie
 
 Le balayage exhaustif de la stdlib n'était pas censé s'exécuter indéfiniment, et dès la Phase 2 la
 **surface de la bibliothèque standard pertinente pour la sécurité est couverte** (sérialisation,

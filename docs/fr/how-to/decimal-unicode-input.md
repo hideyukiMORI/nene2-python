@@ -1,6 +1,6 @@
 # Guide pratique : le module decimal et les entrées Unicode
 
-## Python's Decimal accepte les chiffres Unicode pleine largeur
+## Le Decimal de Python accepte les chiffres Unicode pleine largeur
 
 `decimal.Decimal()` interprète les chiffres Unicode pleine largeur (U+FF10–U+FF19 :
 ０１２３４５６７８９) directement comme des nombres. Quand un utilisateur soumet des chiffres

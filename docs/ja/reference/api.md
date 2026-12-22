@@ -1,6 +1,6 @@
 # REST API リファレンス
 
-nene2-python example アプリが提供するエンドポイントの一覧です。
+nene2-python example アプリが提供するエンドポイントの一覧です。以下の Notes、Tags、Comments のパスは、`/examples` プレフィックスからの相対パスです（例: `GET /examples/notes`）。`/health` にはプレフィックスがありません。
 
 > OpenAPI スキーマ（機械可読）は `uv run python src/scripts/export_openapi.py` で `docs/openapi.yaml` に生成できます。
 > 開発サーバー起動後は `http://localhost:8080/docs` で Swagger UI を参照できます。
@@ -106,10 +106,10 @@ nene2-python example アプリが提供するエンドポイントの一覧で�
 **レスポンス** `200 OK`
 
 ```json
-{"status": "ok", "db": "ok"}
+{"status": "ok", "service": "NENE2", "checks": {"database": "ok"}}
 ```
 
-DB 接続失敗時は `db` フィールドが `"error"` になります。
+DB 接続失敗時は、レスポンスが `503`、`status` が `"degraded"`、`checks.database` が `"error"` になります。
 
 ---
 
