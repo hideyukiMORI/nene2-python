@@ -77,7 +77,7 @@ Uses a fixed-window algorithm keyed on client IP. Exceeding the limit returns `4
 ### Generated `db_url`
 
 `AppSettings.db_url` is a computed property built from the variables above.
-The table below shows what URL is generated for each adapter + common `DB_NAME` values:
+The table below shows the URL generated for each adapter with common `DB_NAME` values:
 
 | `DB_ADAPTER` | `DB_NAME` | Generated `db_url` |
 |---|---|---|

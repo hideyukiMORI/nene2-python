@@ -94,7 +94,7 @@ requests.
 setup_middlewares(app, max_request_bytes=10 * 1024 * 1024)  # 10 MB
 ```
 
-To limit per endpoint, check manually:
+To set a per-endpoint limit, check the size manually:
 
 ```python
 MAX_SIZE = 5 * 1024 * 1024  # 5 MB

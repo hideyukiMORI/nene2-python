@@ -32,7 +32,7 @@ app = FastAPI(lifespan=lifespan)
 
 `app.state` is a `starlette.datastructures.State` object to which arbitrary
 attributes can be added dynamically. Since these attributes have no type annotations, type
-checking doesn't apply when accessing it.
+checking doesn't apply when you access them.
 
 **Recommended: define typed accessor functions**
 
@@ -80,7 +80,7 @@ with TestClient(app) as client:
 ```
 
 Note that if another test ran `with TestClient(app)` first, `app.state` may
-persist and it might happen to work even without `with`. That is a test-order
+persist, and the test might happen to pass even without `with`. That is a test-order
 dependent bug, so always use a `with`-block.
 
 **pytest fixture pattern**:
@@ -97,14 +97,14 @@ def client() -> Generator[TestClient, None, None]:
         yield c
 ```
 
-Make the return type `Generator[TestClient, None, None]` (just `TestClient` is a
+Make the return type `Generator[TestClient, None, None]` (annotating it as just `TestClient` is a
 type error).
 
 ---
 
 ## 4. Managing a TtlCache via app.state
 
-Storing `nene2.cache.TtlCache` on `app.state` avoids a global variable in tests.
+Storing `nene2.cache.TtlCache` on `app.state` avoids sharing a global variable across tests.
 
 ```python
 from contextlib import asynccontextmanager

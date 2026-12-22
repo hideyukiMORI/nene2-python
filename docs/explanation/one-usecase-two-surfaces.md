@@ -22,7 +22,7 @@ async def create_note(body: CreateNoteBody) -> NoteResponse:
 
 The handler is pure *parse → use-case → response*: it carries no domain rules. The
 length and non-empty checks live in `CreateNoteInput` (below), so they hold no
-matter which surface called.
+matter which surface makes the call.
 
 **MCP** — [`src/example/mcp.py`](https://github.com/hideyukiMORI/nene2-python/blob/main/src/example/mcp.py):
 
@@ -42,7 +42,7 @@ derives the OpenAPI schema from the Pydantic body and `response_model`.
 - Write and test the domain **once**; deliver it to apps (HTTP) and to agents
   (MCP) from the same code path.
 - A bug fixed in the UseCase is fixed on **both** surfaces simultaneously.
-- New domains are reachable by agents the moment their UseCases exist — `mcp.py`
+- New domains are reachable by agents the moment their UseCases are registered as tools — `mcp.py`
   wires 15 tools (Note / Tag / Comment) with no extra plumbing.
 
 ## Proof (a test, not a claim)
@@ -55,7 +55,7 @@ surfaces are interchangeable:
 - a note created through HTTP `POST /examples/notes` is readable through the MCP `get_note` tool,
 - both writes land in one store.
 
-This guards the differentiator as a regression test — if the two surfaces ever
+This regression test protects that guarantee — if the two surfaces ever
 drift apart, CI fails.
 
 ## What is shared, and what is not
@@ -77,7 +77,7 @@ The HTTP `CreateNoteBody` mirrors `max_length` via the same
 OpenAPI, *and* enforced in the domain for the MCP path.
 
 This is the **API-first / thin-HTTP-layer** principle in action: the edge adapts
-each protocol, the center holds the domain. The practical rule for implementers:
+each protocol, while the center holds the domain. The practical rule for implementers:
 
 > If a rule must hold for **both** surfaces, put it in the UseCase or the entity —
 > not in the handler. A check that lives only in the HTTP handler does **not**

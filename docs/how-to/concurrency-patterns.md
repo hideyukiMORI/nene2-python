@@ -10,11 +10,11 @@ concurrency is made in the UseCase or the HTTP handler layer.
 
 | Use case | Recommended | FT |
 |---|---|---|
-| Waiting on I/O inside a FastAPI handler | `async def` + `await` | FT192 |
+| Wait on I/O inside a FastAPI handler | `async def` + `await` | FT192 |
 | Run a sync UseCase non-blockingly | `AsyncUseCaseProtocol` | FT6, FT14 |
 | Offload CPU-bound work to a thread | `asyncio.to_thread()` or `ThreadPoolExecutor` | FT188, FT191 |
 | Offload CPU-bound work to a process | `ProcessPoolExecutor` / `multiprocessing` | FT190, FT191 |
-| External command in the background | `subprocess` (`shell=False` + allowlist) | FT189 |
+| Run an external command in the background | `subprocess` (`shell=False` + allowlist) | FT189 |
 | Shared in-memory cache | `TtlCache[V]` (thread-safe) | FT119, FT171 |
 
 ---
@@ -63,7 +63,7 @@ Under the GIL, threading is unsuited to CPU parallelism, but it is useful as a b
 
 | Layer | Concurrency |
 |---|---|
-| UseCase | `AsyncUseCaseProtocol` or pure-sync (InMemory testable) |
+| UseCase | `AsyncUseCaseProtocol` or purely synchronous (testable with InMemory repositories) |
 | HTTP | `async def` handlers, `BackgroundTasks` ([background-tasks.md](background-tasks.md)) |
 | Middleware | sync ASGI; don't put blocking work inside middleware |
 | MCP | expose the UseCase as a tool directly — concurrency stays inside the UseCase |

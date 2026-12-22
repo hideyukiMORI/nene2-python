@@ -65,7 +65,7 @@ app.add_middleware(
 ```
 
 **Note**: `add_middleware` is LIFO, so adding `CORSMiddleware` last places it
-outermost. Calling it after `setup_middlewares()` makes CORS run on the outside.
+outermost. Adding it after `setup_middlewares()` makes CORS the outermost layer.
 
 ---
 

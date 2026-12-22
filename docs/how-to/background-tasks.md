@@ -1,6 +1,6 @@
 # How-to: BackgroundTasks
 
-How to run work after the response using FastAPI's `BackgroundTasks`.
+How to run work after the response is sent, using FastAPI's `BackgroundTasks`.
 
 ---
 
@@ -79,7 +79,7 @@ synchronously in tests.
 ## 4. A failure does not cause a 500
 
 If an exception is raised inside a `BackgroundTasks` task, the response has
-already been sent, so it does not become a 500. The error is logged.
+already been sent, so the exception does not become a 500. The error is logged.
 
 ```python
 def risky_task() -> None:

@@ -115,7 +115,7 @@ Returns application health status.
 
 ## Error responses
 
-All errors use [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457) format.
+All errors use the [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457) format.
 
 ```json
 {

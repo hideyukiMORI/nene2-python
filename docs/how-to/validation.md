@@ -25,7 +25,7 @@ class ValidationCode(StrEnum):
 A `StrEnum` member:
 - can be passed directly to the `ValidationError` constructor (type-safe)
 - serializes to its string value in JSON
-- gets IDE completion and static analysis
+- supports IDE completion and static analysis
 
 ---
 
@@ -68,7 +68,7 @@ Example response (422):
 
 ## 3. Validating a single field
 
-`ValidationException.single()` raises in one line.
+`ValidationException.single()` lets you raise a single-field error in one line.
 
 ```python
 from nene2.validation import ValidationException
@@ -122,7 +122,7 @@ Example response (422):
 }
 ```
 
-On the frontend, treat `field: "request"` as an error for the whole form, and
+On the frontend, treat `field: "request"` as an error for the whole form. In the validator,
 include the relevant field name in the error message text.
 
 ---
@@ -144,7 +144,7 @@ app.add_middleware(ErrorHandlerMiddleware)
 ## 7. Return 400 for failures decoding external input
 
 With Pydantic's `Query()` / `Body()`, a type-conversion failure becomes a 422. But
-for things you "receive as a string and decode yourself" — cursors (Base64),
+for values you receive as strings and decode yourself — cursors (Base64),
 tokens, etc. — if you don't catch the decode exception, `ErrorHandlerMiddleware`
 returns it as a 500.
 
@@ -162,5 +162,5 @@ def list_posts(after: str | None = Query(None)) -> JSONResponse:
 ```
 
 Catch decode failures such as `binascii.Error` through a base class such as `ValueError` /
-`Exception` and return `400 Bad Request` — this is user input error, not a server
+`Exception` and return `400 Bad Request` — this is a user input error, not a server
 error.

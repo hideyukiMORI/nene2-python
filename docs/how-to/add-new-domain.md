@@ -1,6 +1,6 @@
 # Add a new domain
 
-A checklist for adding a new domain following the same pattern as Note, Tag, and Comment.
+A checklist for adding a new domain that follows the same pattern as Note, Tag, and Comment.
 
 ## Checklist
 
@@ -24,7 +24,7 @@ touch src/example/<domain>/__init__.py
 
 ### 3. Add the table to schema.py
 
-Add a `CREATE TABLE` call to `ensure_schema()` in `src/example/schema.py`.
+Add a `CREATE TABLE` statement to `ensure_schema()` in `src/example/schema.py`.
 
 ```python
 executor.write(

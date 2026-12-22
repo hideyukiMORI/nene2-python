@@ -36,7 +36,7 @@ def ensure_schema(executor: DatabaseQueryExecutorInterface) -> None:
 
 > Put `ensure_schema()` in `sqlalchemy_repository.py` (not a separate `schema.py`),
 > so the schema definition lives next to the repository that owns the table.
-> For multi-domain apps with a shared schema file, keep one `ensure_schema()` per domain
+> For multi-domain apps, instead of a shared schema file, keep one `ensure_schema()` per domain
 > and call them all from `create_app()`.
 
 ### Row-to-entity helper
@@ -65,7 +65,7 @@ class SqlAlchemyBookRepository(BookRepositoryInterface):
 ```
 
 > Use `dict[str, Any]` — not `dict[str, object]`.
-> `fetch_one()` / `fetch_all()` return `dict[str, Any]`, so `row["id"]` is `Any`
+> `fetch_one()` / `fetch_all()` return `dict[str, Any]`, so `row["id"]` is `Any`,
 > which is assignable to `int` under `mypy --strict` without any casts.
 > Using `dict[str, object]` instead requires `# type: ignore[call-overload]`
 > and triggers follow-up `unused-ignore` errors.
@@ -523,7 +523,7 @@ engine = create_engine(url, pool_pre_ping=True)
 ```
 
 `pool_pre_ping=True` is recommended for MySQL — it tests the connection before use to handle
-stale connections after the server's `wait_timeout`.
+connections that have gone stale after the server's `wait_timeout` expires.
 
 ### Health check
 

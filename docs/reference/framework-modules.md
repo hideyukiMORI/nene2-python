@@ -274,7 +274,7 @@ See [middleware-stack how-to](../how-to/middleware-stack.md).
 
 ### `SimpleDomainHandler`
 
-Helper to build `DomainExceptionHandlerProtocol` from an exception type and status code.
+Helper for building a `DomainExceptionHandlerProtocol` implementation from an exception type and a status code.
 
 ### Rate limit storage
 
@@ -327,7 +327,7 @@ app.add_middleware(
 
 ### `LocalTokenIssuer` / `LocalBearerJwtVerifier`
 
-Development helpers for HMAC-signed bearer tokens (see `src/example/` protected routes).
+Development helpers for HMAC-signed bearer tokens (see the protected routes in `src/example/`).
 
 ### `make_require_auth()`
 
@@ -514,7 +514,7 @@ Methods:
 
 ### `McpHttpClientProtocol`
 
-Structural contract for custom MCP HTTP clients. Implement `get()`, `post()`, `put()`, `delete()` returning `McpHttpResponse`, and `has_authentication() -> bool`.
+Structural contract for custom MCP HTTP clients. Implement `get()`, `post()`, `put()`, and `delete()`, each returning `McpHttpResponse`, and `has_authentication() -> bool`.
 
 ---
 
@@ -552,7 +552,7 @@ raise ValidationException(errors)
 
 ### `TtlCache[V]`
 
-Thread-safe in-memory cache with per-key TTL expiry. Use for idempotency keys, short-lived lookups, or rate-limit adjuncts.
+Thread-safe in-memory cache with per-key TTL expiry. Use for idempotency keys, short-lived lookups, or auxiliary rate-limit data.
 
 ```python
 from nene2.cache import TtlCache

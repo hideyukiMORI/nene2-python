@@ -27,7 +27,7 @@ def handler(
 
 ## 2. SyntaxError from mixing styles
 
-Mixing `= Depends(...)` and `Annotated[T, Depends()]` in the same function raises a
+Placing an `Annotated[T, Depends()]` parameter after a `= Depends(...)` parameter in the same function raises a
 **SyntaxError**.
 
 ```python
@@ -44,7 +44,7 @@ def list_articles(
 ) -> JSONResponse: ...
 ```
 
-As a Python rule, a parameter without a default cannot follow one with a default.
+In Python, a parameter without a default cannot follow one with a default.
 `Annotated[T, Depends()]` has no default, so it cannot come after `= Depends(...)`.
 
 ---

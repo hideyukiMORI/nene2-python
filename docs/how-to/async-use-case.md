@@ -3,7 +3,7 @@
 ## Basic AsyncUseCaseProtocol implementation
 
 `AsyncUseCaseProtocol` is a Protocol (structural subtyping), so no inheritance is
-needed. Simply implementing `async def execute(self, input_: I) -> O` is enough to conform.
+needed. Implementing `async def execute(self, input_: I) -> O` is enough to conform.
 
 ```python
 from dataclasses import dataclass
@@ -57,7 +57,7 @@ async def get_user(
 
 ## DI for a UseCase with external dependencies
 
-A UseCase that takes a repository or external client has them injected via
+If a UseCase takes a repository or an external client, inject it via
 Depends too.
 
 ```python
@@ -149,7 +149,7 @@ async def list_notes() -> JSONResponse:
 
 **Solution 2: use a `def` (sync) handler**
 
-If you use a sync DB, don't make the handler `async def`. FastAPI runs it in a
+If you use a sync DB, don't make the handler `async def`. FastAPI runs a `def` handler in a
 thread pool automatically.
 
 ```python
