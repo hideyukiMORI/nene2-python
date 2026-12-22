@@ -12,8 +12,5 @@ dist/
 .coverage
 data/
 docs/openapi.yaml
-# VitePress
 node_modules/
-.vitepress/cache/
-.vitepress/dist/
 .claude/worktrees/

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail if any Diátaxis docs page is missing from the VitePress sidebar.
+"""Fail if any Diátaxis docs page is missing from the docs sidebar.
 
 The sidebar in ``.vitepress/config.mts`` is hand-maintained, so a newly added
 tutorial / how-to / explanation / reference page is easy to forget — it then
