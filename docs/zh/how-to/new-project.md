@@ -135,7 +135,7 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
 app = create_app()
 ```
 
-> **Middleware 顺序注意：** Starlette 的 `add_middleware` 以注册顺序的逆序应用 middleware — 最后注册的成为最外层。先注册 `ErrorHandlerMiddleware`，使其包裹所有其他层并捕获所有未处理异常。
+> **Middleware 顺序注意：** Starlette 的 `add_middleware` 以注册顺序的逆序应用 middleware — 最后注册的成为最外层。先注册 `ErrorHandlerMiddleware`，使其成为最内层，捕获路由 handler 抛出的未处理异常。
 
 > **CORS + Auth 规则**：始终在 auth middleware *之后*注册 `CORSMiddleware`。在 Starlette 的逆序中，"最后注册 = 最外层"意味着 CORS 包裹 auth，浏览器预检（`OPTIONS`）请求在认证之前得到处理。
 

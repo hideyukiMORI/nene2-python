@@ -151,4 +151,4 @@ def list_posts(after: str | None = Query(None)) -> JSONResponse:
         # 继续使用 cursor_id
 ```
 
-将 `binascii.Error` 等解码失败通过 `ValueError` / `Exception` 一起捕获，返回 `400 Bad Request` — 这是用户输入错误，而非服务器错误。
+通过 `ValueError` / `Exception` 等基类捕获 `binascii.Error` 之类的解码失败，返回 `400 Bad Request` — 这是用户输入错误，而非服务器错误。

@@ -55,7 +55,7 @@ def create_note(title: str, body: str) -> dict:
 | 身份验证、CORS、限流 | `app.py` 中的 middleware | 否 |
 | 分页解析、RFC 9457 错误格式化 | HTTP 层 | 否 |
 
-HTTP 的 `CreateNoteBody` 通过同一个 `MAX_NOTE_TITLE_LENGTH` 常量镜像 `max_length` — 限制只声明一次，在 OpenAPI 中有文档，*并且*在领域中对 MCP 路径执行。
+HTTP 的 `CreateNoteBody` 通过同一个 `MAX_NOTE_TITLE_LENGTH` 常量镜像 `max_length` — 限制只声明一次，在 OpenAPI 中有记录，*并且*在领域层对 MCP 路径强制执行。
 
 这正是**API 优先 / 薄 HTTP 层**原则的体现：边缘适配各自的协议，中心保持领域不变。对实现者而言，实用规则是：
 

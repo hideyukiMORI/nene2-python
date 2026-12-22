@@ -42,7 +42,7 @@
 | 变量 | 默认值 | 描述 |
 |---|---|---|
 | `CORS_ENABLED` | `false` | 启用 CORS middleware |
-| `CORS_ORIGINS` | `[]` | 允许的来源（逗号分隔） |
+| `CORS_ORIGINS` | `[]` | 允许的来源（JSON 数组） |
 | `CORS_ALLOW_CREDENTIALS` | `false` | 允许凭据 |
 | `CORS_ALLOW_METHODS` | `GET,POST,PUT,DELETE,OPTIONS` | 允许的方法 |
 | `CORS_ALLOW_HEADERS` | `*` | 允许的头部 |

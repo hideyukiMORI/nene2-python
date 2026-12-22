@@ -200,7 +200,7 @@ app.add_middleware(
 
 #### `add_middleware` 参数
 
-Starlette 以**注册顺序的逆序**应用 middleware — 最后注册的成为最外层。先注册 `ErrorHandlerMiddleware`，使其捕获所有其他 middleware 的异常。
+Starlette 以**注册顺序的逆序**应用 middleware — 最后注册的成为最外层。先注册 `ErrorHandlerMiddleware`，使其成为最内层，捕获路由 handler 抛出的所有未处理异常。
 
 | Middleware | 关键字参数 | 默认值 |
 |---|---|---|
@@ -211,9 +211,9 @@ Starlette 以**注册顺序的逆序**应用 middleware — 最后注册的成�
 | `RequestSizeLimitMiddleware` | `max_bytes: int` | `1_048_576`（1 MiB） |
 | `ThrottleMiddleware` | `limit: int`, `window: int` | `60`, `60` |
 
-`ThrottleMiddleware` 没有 `enabled` 标志 — 通过 `if settings.throttle_enabled:` 来禁用它。
+`ThrottleMiddleware` 没有 `enabled` 标志 — 如需使其可选，请将其注册代码包在 `if settings.throttle_enabled:` 中。
 
-> **注意 — `X-Forwarded-For` 欺骗**：限流键来自 `X-Forwarded-For` 头的第一个条目，客户端可以伪造。在生产环境中，请始终将应用置于可信任的反向代理（nginx、Caddy、AWS ALB 等）之后，在请求到达应用前重写 `X-Forwarded-For`。详见 [ADR-0006](../adr/0006-rate-limiting.md)。
+> **注意 — `X-Forwarded-For` 欺骗**：限流键来自 `X-Forwarded-For` 头的第一个条目，客户端可以伪造。在生产环境中，请始终将应用置于可信任的反向代理（nginx、Caddy、AWS ALB 等）之后，由代理在请求到达应用前重写 `X-Forwarded-For`。详见 [ADR-0006](../adr/0006-rate-limiting.md)。
 
 #### 含可选 middleware 的完整注册顺序
 
