@@ -1,4 +1,6 @@
-import { defineConfig } from 'vitepress'
+// Describes the docs' navigation, sidebar and locales. The ayane.co.jp docs build
+// reads this file; VitePress itself is no longer used (hence the local defineConfig).
+const defineConfig = <T>(config: T): T => config
 
 function navFr() {
   return [
