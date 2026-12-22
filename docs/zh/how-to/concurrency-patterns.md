@@ -1,6 +1,6 @@
 # 操作指南：选择并发模式
 
-本指南整合了 FT188（threading）到 FT192（asyncio）的发现。在 nene2-python 中，**UseCase 层与 HTTP 无关**，因此并发模式的选择在 UseCase 或 HTTP handler 层做出。
+本指南整合了 FT188（threading）到 FT192（asyncio）的发现。在 nene2-python 中，**UseCase 层与 HTTP 无关**，因此应在 UseCase 层或 HTTP handler 层选择并发模式。
 
 ---
 
@@ -49,9 +49,9 @@ async def execute(self, input_: ListNotesInput) -> ListNotesOutput:
 **强制规则**（CLAUDE.md / FT189 安全诊断）：
 
 1. 仅使用 `shell=False`
-2. 将命令名称与允许列表进行校验
+2. 用允许列表校验命令名称
 3. 设置超时和 stdout 大小限制
-4. 仅在允许列表校验后对 ruff 使用 `# noqa: S603`（在文档字符串中说明原因）
+4. 仅在完成允许列表校验后，才为 ruff 添加 `# noqa: S603`（并在文档字符串中说明原因）
 
 ---
 
@@ -59,7 +59,7 @@ async def execute(self, input_: ListNotesInput) -> ListNotesOutput:
 
 | 层 | 并发方式 |
 |---|---|
-| UseCase | `AsyncUseCaseProtocol` 或纯同步（InMemory 可测试） |
+| UseCase | `AsyncUseCaseProtocol` 或纯同步（可用 InMemory repository 测试） |
 | HTTP | `async def` handler、`BackgroundTasks`（[background-tasks.md](background-tasks.md)） |
 | Middleware | 同步 ASGI；不要在 middleware 中放置阻塞操作 |
 | MCP | 直接将 UseCase 作为工具暴露 — 并发保留在 UseCase 内部 |

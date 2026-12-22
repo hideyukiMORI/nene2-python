@@ -32,7 +32,7 @@ def ensure_schema(executor: DatabaseQueryExecutorInterface) -> None:
     )
 ```
 
-> 将 `ensure_schema()` 放在 `sqlalchemy_repository.py` 中（而非单独的 `schema.py`），使 schema 定义与拥有该表的 repository 在一起。对于有共享 schema 文件的多领域应用，每个领域保留一个 `ensure_schema()`，并在 `create_app()` 中逐一调用。
+> 将 `ensure_schema()` 放在 `sqlalchemy_repository.py` 中（而非单独的 `schema.py`），使 schema 定义与拥有该表的 repository 放在一起。对于多领域应用，不要使用共享的 schema 文件，而是让每个领域各自保留一个 `ensure_schema()`，并在 `create_app()` 中逐一调用。
 
 ### 行到实体的转换辅助方法
 
@@ -148,7 +148,7 @@ def _build_repository(cfg: AppSettings) -> BookRepositoryInterface:
     return InMemoryBookRepository()      # 测试/本地开发时的回退
 ```
 
-> 将 if/else 分支封装在返回接口类型的辅助函数（如 `_build_repository()`）中。这比在 `create_app()` 中先声明 `repo: BookRepositoryInterface` 再 if/else 更清晰 — 两种方式都满足 `mypy --strict`，但辅助函数让 `create_app()` 更易读。
+> 将 if/else 分支封装在返回接口类型的辅助函数（如 `_build_repository()`）中。这比在 `create_app()` 中先声明 `repo: BookRepositoryInterface` 再 if/else 更清晰 — 两种方式都满足 `mypy --strict`，但辅助函数让 `create_app()` 更易读。如果更倾向于内联分支，请先声明 `repo: BookRepositoryInterface`，再在各分支中赋值。
 
 > 内存 SQLite（`DB_NAME=:memory:`）必须使用 `StaticPool`，防止 SQLAlchemy 打开多个连接（每个连接都会看到空数据库）。基于文件的 SQLite 和其他适配器不需要。
 
@@ -170,7 +170,7 @@ new_id = self._executor.write("INSERT INTO ...", {...})
 return Book(id=new_id, ...)
 ```
 
-使用 `rowcount` 检测 UPDATE / DELETE 时的缺失行：
+使用 `rowcount` 判断 UPDATE / DELETE 的目标行是否存在：
 
 ```python
 affected = self._executor.write("UPDATE books SET ... WHERE id = :id", {"id": book_id})
@@ -188,13 +188,13 @@ if affected == 0:
 
 ### 为何需要它
 
-SQLite 将 `CURRENT_TIMESTAMP` 存储为**纯字符串**（`"2026-05-20 12:34:56"`），而非 Python `datetime` 对象。`datetime.fromisoformat()` 可以解析字符串，但返回**朴素** datetime（无时区），导致 JSON 响应泄露模糊时间戳。`parse_db_datetime()` 透明地处理三种情况：
+SQLite 将 `CURRENT_TIMESTAMP` 存储为**纯字符串**（`"2026-05-20 12:34:56"`），而非 Python `datetime` 对象。`datetime.fromisoformat()` 可以解析字符串，但返回**朴素** datetime（无时区），导致 JSON 响应中出现含义不明确的时间戳。`parse_db_datetime()` 透明地处理三种情况：
 
 | 驱动 | 原始值 | `parse_db_datetime()` 后 |
 |---|---|---|
 | SQLite | `"2026-05-20 12:34:56"`（str） | `datetime(…, tzinfo=UTC)` |
 | MySQL/PostgreSQL | 朴素 `datetime` 对象 | `datetime(…, tzinfo=UTC)` |
-| MySQL/PostgreSQL | 有时区 `datetime` 对象 | 不变 |
+| MySQL/PostgreSQL | 带时区的 `datetime` 对象 | 不变 |
 
 ### Schema
 
@@ -204,7 +204,7 @@ SQLite 将 `CURRENT_TIMESTAMP` 存储为**纯字符串**（`"2026-05-20 12:34:56
 
 ### INSERT 后查询模式
 
-`write()` 只返回 `lastrowid`，不返回数据库生成的 `created_at`。使用第二次 `fetch_one()` 获取完整行：
+`write()` 只返回 `lastrowid`，不返回数据库生成的 `created_at`。再调用一次 `fetch_one()` 来获取完整的行：
 
 ```python
 from datetime import datetime
@@ -237,7 +237,7 @@ class SqlAlchemyPostRepository(PostRepositoryInterface):
         return _to_post(row)
 ```
 
-> `if row is None: raise RuntimeError(...)` 保护是必要的，因为 `fetch_one()` 返回 `dict | None`。INSERT 后的行实际上不可能为 `None` — 这个保护是为了满足类型检查器。优先使用 `RuntimeError` 而非 `assert`：`assert` 在 `python -O` 下会被剥离，并被 ruff 的 S101 规则在非测试代码中标记。
+> `if row is None: raise RuntimeError(...)` 这一检查是必要的，因为 `fetch_one()` 返回 `dict | None`。INSERT 后的行实际上不可能为 `None` — 这个检查是为了满足类型检查器。优先使用 `RuntimeError` 而非 `assert`：`assert` 在 `python -O` 下会被移除，而且在非测试代码中会被 ruff 的 S101 规则报告。
 
 ### InMemory repository 中的 datetime
 
@@ -283,7 +283,7 @@ async def delete_comment(post_id: int, comment_id: int) -> None:
     delete_use_case.execute(DeleteCommentInput(comment_id))  # post_id 未使用！
 ```
 
-这允许 `DELETE /posts/1/comments/5` 删除属于 post 2 的 comment 5。
+这样一来，即使 comment 5 属于 post 2，`DELETE /posts/1/comments/5` 也会将其删除。
 
 ### 正确 — 在 UseCase 中验证归属
 
@@ -426,7 +426,7 @@ transfer_use_case = TransferUseCase(transaction_manager, account_repo, transfer_
 
 ### 为单元测试实现 InMemory `_in_tx`
 
-InMemory 实现忽略 executor — 操作直接对内存存储进行。`InMemoryTransactionManager` 使用无操作 executor 立即调用回调。
+InMemory 实现忽略 executor — 操作直接对内存存储进行。`InMemoryTransactionManager` 会传入一个空操作（no-op）executor，并立即调用回调。
 
 ```python
 from nene2.database import DatabaseQueryExecutorInterface, DatabaseTransactionManagerInterface
@@ -483,7 +483,7 @@ url = f"mysql+pymysql://{user}:{password}@{host}:{port}/{name}"
 engine = create_engine(url, pool_pre_ping=True)
 ```
 
-推荐 MySQL 使用 `pool_pre_ping=True` — 在使用前测试连接，处理服务器 `wait_timeout` 后的陈旧连接。
+推荐 MySQL 使用 `pool_pre_ping=True` — 在使用前测试连接，以应对因服务器 `wait_timeout` 到期而失效的连接。
 
 ### 健康检查
 
@@ -500,7 +500,7 @@ app.add_api_route("/health", health.check, methods=["GET"])
 
 ### `CURRENT_TIMESTAMP` 类型差异
 
-SQLite 将 `CURRENT_TIMESTAMP` 返回为 `str`；MySQL 返回朴素 `datetime` 对象。在 `_to_entity()` 中使用 `parse_db_datetime()` 透明地处理两者：
+SQLite 以 `str` 形式返回 `CURRENT_TIMESTAMP`；MySQL 返回朴素 `datetime` 对象。在 `_to_entity()` 中使用 `parse_db_datetime()` 透明地处理两者：
 
 ```python
 from nene2.database import parse_db_datetime

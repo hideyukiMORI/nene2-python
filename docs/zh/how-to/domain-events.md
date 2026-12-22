@@ -1,12 +1,12 @@
 # 操作指南：领域事件模式
 
-使用领域事件和 BackgroundTasks，将 UseCase 运行后的副作用（发送邮件、日志记录、通知）分离出来的模式。
+使用领域事件和 BackgroundTasks，将 UseCase 执行后的副作用（发送邮件、记录日志、发送通知）分离出来的模式。
 
 ---
 
 ## 1. 基本模式：使用 BackgroundTasks 异步运行事件
 
-使用 FastAPI 的 `BackgroundTasks` 在响应后运行工作。
+使用 FastAPI 的 `BackgroundTasks` 在响应发送后执行任务。
 
 ```python
 from fastapi import BackgroundTasks, FastAPI
@@ -115,14 +115,14 @@ assert executed[0].email == "alice@example.com"
 
 ## 注意事项
 
-- `EventBus` 容易成为模块级全局变量。如果 handler 在测试间积累，请用 `autouse` fixture 重置它。
+- `EventBus` 容易成为模块级全局变量。如果 handler 在多个测试之间不断累积，请用 `autouse` fixture 重置它。
 - 在 UseCase 内部发布事件时，通过构造函数参数传入 `EventBus`（构造函数注入）— 避免直接引用全局变量。
 
 ---
 
 ## 5. dataclass 继承：有默认值的字段之后出现必填字段
 
-如果基类有一个带 `default_factory` 的字段，在子类中添加必填字段会违反 Python dataclass 的规则。`kw_only=True`（Python 3.10+）可以解决这个问题。
+如果基类有一个带 `default_factory` 的字段，在子类中添加必填字段时，会因 Python dataclass 的规则而引发 `TypeError`。`kw_only=True`（Python 3.10+）可以解决这个问题。
 
 ```python
 # ❌ 错误：'order_id' 是必填字段，出现在有默认值的 'occurred_at' 之后

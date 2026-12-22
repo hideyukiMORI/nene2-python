@@ -112,7 +112,7 @@ with engine.begin() as conn:
     conn.execute(text("PRAGMA foreign_keys=ON"))
 ```
 
-使用 `StaticPool` 时，一次调用即可应用于单个共享连接，后续所有操作都会强制执行外键约束。
+使用 `StaticPool` 时，只需调用一次即可对唯一的共享连接生效，后续所有操作都会强制执行外键约束。
 
 ## 使用 caplog 捕获 structlog 输出
 
@@ -133,7 +133,7 @@ def test_handler_logs(caplog: pytest.LogCaptureFixture) -> None:
     assert any("processing echo" in r.message for r in caplog.records)
 ```
 
-**注意**：`caplog.records` 返回标准库的 `LogRecord` 对象。通过 `structlog.contextvars.bind_contextvars()` 绑定的字段（如 `request_id`）不能直接通过 `record.request_id` 访问 — 它们以格式化消息字符串的形式出现。
+**注意**：`caplog.records` 返回标准库的 `LogRecord` 对象。通过 `structlog.contextvars.bind_contextvars()` 绑定的字段（如 `request_id`）不能直接通过 `record.request_id` 访问 — 它们会作为格式化后的消息字符串的一部分出现。
 
 ## TestClient HTTP 方法与 json 参数
 
@@ -151,7 +151,7 @@ r = client.delete("/items/bulk", json={"ids": [1, 2]})  # TypeError
 r = client.request("DELETE", "/items/bulk", json={"ids": [1, 2]})
 ```
 
-**设计注意事项**：RFC 9110 中不推荐 DELETE 携带请求体（某些服务器可能会忽略）。批量删除的替代方案是 `POST /items/bulk-delete` 模式。
+**设计注意事项**：RFC 9110 中不推荐 DELETE 携带请求体（某些服务器可能会忽略）。作为批量删除的替代方案，也可以考虑 `POST /items/bulk-delete` 模式。
 
 ---
 

@@ -62,7 +62,7 @@ app.add_middleware(
 )
 ```
 
-**注意**：`add_middleware` 遵循 LIFO 顺序，最后添加的 `CORSMiddleware` 位于最外层。在 `setup_middlewares()` 之后调用，使 CORS 运行在外层。
+**注意**：`add_middleware` 遵循 LIFO 顺序，最后添加的 `CORSMiddleware` 位于最外层。在 `setup_middlewares()` 之后添加它，可使 CORS 成为最外层。
 
 ---
 

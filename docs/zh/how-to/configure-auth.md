@@ -47,11 +47,11 @@ curl -H "X-Api-Key: key1" http://localhost:8080/notes
 
 ## 同时使用两种方式（AND 条件）
 
-当两个 middleware 都通过 `add_middleware` 添加时，请求必须同时通过**两项**检查（AND 条件）。单独的 Bearer token 或单独的 API key 都会返回 401。
+当两个 middleware 都通过 `add_middleware` 添加时，请求必须同时通过**两项**检查（AND 条件）。只发送 Bearer Token 或只发送 API Key 都会返回 401。
 
 ## 二选一认证（Bearer Token 或 API Key）
 
-如果您希望接受 Bearer token **或** API key 之一，内置 middleware 无法表达这种逻辑。请实现一个自定义 middleware，复用现有的验证器：
+如果您希望 Bearer Token 和 API Key 中**任意一种**通过即可，内置 middleware 无法通过组合实现这种逻辑。请实现一个自定义 middleware，复用现有的验证器：
 
 ```python
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
@@ -146,7 +146,7 @@ app.add_middleware(
 )
 ```
 
-未设置或为空的变量会产生空允许列表 — 所有请求将被拒绝。
+如果变量未设置或为空，允许列表就是空的 — 所有请求都会被拒绝。
 
 ## 从认证中排除路径
 
@@ -164,7 +164,7 @@ app.add_middleware(
 
 ## MCP 服务器 — 在缺少 Token 时快速失败
 
-当 MCP 服务器通过 `HttpxMcpClient` 调用 Bearer 保护的 API 时，应在启动时验证 Token，而不是在调用时才发现 Token 缺失：
+当 MCP 服务器通过 `HttpxMcpClient` 调用受 Bearer Token 保护的 API 时，应在启动时检查 Token 是否已设置，而不是等到调用时才发现 Token 缺失：
 
 ```python
 import os

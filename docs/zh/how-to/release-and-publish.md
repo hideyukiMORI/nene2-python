@@ -1,17 +1,17 @@
 # 如何发布到 PyPI
 
-本指南描述经过验证的发布流程：**更新 CHANGELOG → 版本号更新 → 打 tag → 自动发布（TestPyPI → PyPI → GitHub Release）**。自动化流程位于 [`.github/workflows/publish.yml`](../../.github/workflows/publish.yml)，通过 **PyPI Trusted Publishing**（OIDC — 无需长期 Token）在 `v*` tag 上触发。
+本指南描述经过验证的发布流程：**更新 CHANGELOG → 更新版本号 → 打 tag → 自动发布（TestPyPI → PyPI → GitHub Release）**。自动化流程位于 [`.github/workflows/publish.yml`](../../.github/workflows/publish.yml)，由 `v*` tag 触发，并使用 **PyPI Trusted Publishing**（OIDC — 无需长期有效的 Token）。
 
 ## 一次性设置（维护者 — 已完成）
 
-发布工作流使用 Trusted Publishing 和 GitHub Environments。**已配置完毕**并可正常运行；此处记录仅供参考和恢复：
+发布工作流使用 Trusted Publishing 和 GitHub Environments。**已配置完毕**并可正常运行；此处记录下来，供参考和恢复时使用：
 
-1. **PyPI / TestPyPI — Trusted Publisher** 配置 `nene2-python`：
+1. `nene2-python` 的 **PyPI / TestPyPI — Trusted Publisher** 配置：
    - Owner：`hideyukiMORI`，Repository：`nene2-python`
    - Workflow：`publish.yml`
    - Environment：`pypi`（pypi.org）和 `testpypi`（test.pypi.org）
    - 注册于 https://pypi.org/manage/account/publishing/ 及 TestPyPI 的对应页面。
-2. **GitHub repo → Settings → Environments**：`testpypi` 和 `pypi` 已创建（如需手动审批关卡，可在 `pypi` 上添加必要的审批人）。
+2. **GitHub repo → Settings → Environments**：`testpypi` 和 `pypi` 已创建（如需手动审批关卡，可在 `pypi` 上添加必需的审批人，即 required reviewers）。
 
 该包**已发布** — `pip install nene2-python` 可直接从 PyPI 安装最新版本（v1.8.163+）。
 
@@ -43,10 +43,10 @@ uv pip install --python /tmp/verify/bin/python dist/*.whl
 /tmp/verify/bin/python -c "import nene2; print('OK')"   # 干净导入；example/tests 不应可导入
 ```
 
-从 v1.8.163 起此验证通过：`twine check` 报告 `PASSED`，wheel 在全新 venv 中干净导入，且只包含 `src/nene2`（`example`/`tests` 由 `[tool.hatch.build.targets.wheel] packages = ["src/nene2"]` 排除）。
+从 v1.8.163 起此验证通过：`twine check` 报告 `PASSED`，wheel 可在全新 venv 中正常导入，且只包含 `src/nene2`（`example`/`tests` 由 `[tool.hatch.build.targets.wheel] packages = ["src/nene2"]` 排除）。
 
 ## 说明
 
-- **版本管理**：`pyproject.toml` 中的 `version` 是权威来源，每次 FT / 功能 / 修复 PR 都会更新。Git 的 `v*` tag 在发布时选择性创建（发布工作流仅在 tag 上触发），因此 `pyproject.toml` 版本会超前于 tag。
-- **CHANGELOG 粒度**：每个版本的单行条目记录在 [`docs/todo/current.md`](../todo/current.md) 的里程碑表中；`CHANGELOG.md` 按发布粒度记录聚合条目。
+- **版本管理**：`pyproject.toml` 中的 `version` 是权威来源，每次 FT / 功能 / 修复 PR 都会更新。Git 的 `v*` tag 在发布时选择性创建（发布工作流仅由 tag 触发），因此 `pyproject.toml` 版本会超前于 tag。
+- **CHANGELOG 粒度**：每个版本的单行条目记录在 [`docs/todo/current.md`](../todo/current.md) 的里程碑表中；`CHANGELOG.md` 则按每次发布记录汇总后的条目。
 - 本流程对应 **FT7 级"发布流程"试验**（#541）：该流程已完全可用 — v1.8.163 已通过此流程发布到 PyPI，可通过 `pip install nene2-python` 安装。

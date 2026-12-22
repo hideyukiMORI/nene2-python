@@ -2,7 +2,7 @@
 
 使用 FastAPI + nene2 返回响应的模式。
 
-**默认模式是"返回响应模型的实例"**（§1）。仅在特殊情况下才手动返回 `JSONResponse` — 如自定义状态码/头部/流式响应/混合成功与错误（§3 起）。参考实现 `src/example/*/handler.py` 统一使用前者。
+**默认模式是"返回响应模型的实例"**（§1）。仅在特殊情况下才手动返回 `JSONResponse` — 如自定义状态码/头部/流式响应/混合成功与错误（§3 起）。参考实现 `src/example/*/handler.py` 统一使用默认模式。
 
 ---
 
@@ -64,7 +64,7 @@ async def get_note(note_id: int) -> NoteResponse:
 
 ## 3. 混合使用 problem_details_response() 和 JSONResponse
 
-当同一 endpoint 在成功时返回 `JSONResponse`，在错误时返回 `problem_details_response()` 时，两者的返回类型不同。由于两者都是 `JSONResponse` 的实例或子类，可以统一返回类型为 `JSONResponse`。
+当同一 endpoint 在成功时返回 `JSONResponse`，在错误时返回 `problem_details_response()` 时，两者的返回类型不同。由于两者都是 `JSONResponse` 的实例或子类，可以将返回类型统一为 `JSONResponse`。
 
 ```python
 @app.get("/notes/{note_id}", response_model=NoteResponse)
@@ -78,7 +78,7 @@ def get_note(note_id: int) -> JSONResponse:
 
 ## 4. `response: Response` 参数与 JSONResponse 不兼容
 
-通过 FastAPI 的 `response: Response` 参数添加头部，并直接返回 `JSONResponse`，**两者无法混用**。
+通过 FastAPI 的 `response: Response` 参数添加头部与直接返回 `JSONResponse`，**两者无法同时使用**。
 
 ```python
 # ❌ 通过 response: Response 设置的头部不会反映在 JSONResponse 中
@@ -93,7 +93,7 @@ def get_item(item_id: int) -> JSONResponse:
     return JSONResponse({"item_id": item_id}, headers={"X-Custom": "value"})
 ```
 
-`response: Response` 参数仅在 FastAPI 自动生成响应对象时有效（即返回 `dict` 时）。
+`response: Response` 参数仅在 FastAPI 自动生成响应对象时有效（例如返回 `dict` 或模型实例时）。
 
 ---
 
@@ -118,7 +118,7 @@ return JSONResponse(line.model_dump())
 return JSONResponse(line.model_dump(mode="json"))
 ```
 
-**常见陷阱**：使用 `response_model=` 的普通路由不受影响，因为 FastAPI 会自动转换。注意直接返回 `JSONResponse` 的路由（207 Multi-Status、自定义响应、包含嵌套模型的 `/preview` 等）。
+**何时会遇到此问题**：使用 `response_model=` 的普通路由不受影响，因为 FastAPI 会自动转换。注意直接返回 `JSONResponse` 的路由（207 Multi-Status、自定义响应、包含嵌套模型的 `/preview` 等）。
 
 ---
 

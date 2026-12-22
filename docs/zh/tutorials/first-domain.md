@@ -144,10 +144,10 @@ def test_create_tag() -> None:
 
 ## 完成
 
-您刚才构建的 Tag 领域与 `src/example/comment/` 中的 Comment 领域结构完全一致。
+您刚才构建的 Tag 领域与 `src/example/comment/` 中的 Comment 领域遵循相同的模式。
 完整的参考实现请参阅 `src/example/tag/`。
 
 ## 下一步
 
-- [添加新领域](../how-to/add-new-domain.md) — 面向生产质量的领域添加检查清单
+- [添加新领域](../how-to/add-new-domain.md) — 按生产级质量添加领域的检查清单
 - [架构概览](../explanation/architecture.md) — 深入理解各层的职责

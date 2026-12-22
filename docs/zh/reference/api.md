@@ -133,5 +133,5 @@ Comments 嵌套在 Note 下。
 | 404 | `not-found` | 资源不存在 |
 | 413 | `payload-too-large` | 请求体超过大小限制 |
 | 422 | `validation-failed` | 输入验证错误 |
-| 429 | `too-many-requests` | 超过限流限制 |
+| 429 | `too-many-requests` | 超出限流上限 |
 | 500 | `internal-server-error` | 未处理的服务器错误 |

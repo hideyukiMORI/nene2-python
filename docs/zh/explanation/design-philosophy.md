@@ -14,7 +14,7 @@ HTTP Handler 不承载任何业务逻辑。原则是：**解析 → UseCase → 
 
 ### AI 可读
 
-明确的目录结构、小型类（≤ 150 行）、有类型约束的边界 — 这些设计让 LLM 能够自信地导航和修改代码库。
+明确的目录结构、小型类（≤ 150 行）、有类型约束的边界 — 这些设计让 LLM 能够放心地浏览和修改代码库。
 
 ### 安全优先
 
@@ -26,7 +26,7 @@ HTTP Handler 不承载任何业务逻辑。原则是：**解析 → UseCase → 
 
 ### LLM 交付就绪
 
-由于 UseCase 独立于 HTTP 和数据库，可以直接注册为 MCP 工具。`src/example/mcp.py` 验证了这一点 — 15 个工具，零额外配置。详情参阅 [一个 UseCase，两个接入面（HTTP + MCP）](one-usecase-two-surfaces.md) 中的并排代码对比和防回归测试。
+由于 UseCase 独立于 HTTP 和数据库，可以直接注册为 MCP 工具。`src/example/mcp.py` 证明了这一点 — 15 个工具，无需任何额外的衔接代码。详情参阅 [一个 UseCase，两个接入面（HTTP + MCP）](one-usecase-two-surfaces.md) 中的并排代码对比，以及守护这一点的一致性测试。
 
 ---
 

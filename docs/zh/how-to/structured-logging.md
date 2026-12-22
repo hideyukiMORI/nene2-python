@@ -62,7 +62,7 @@ def test_order_logs(caplog: pytest.LogCaptureFixture) -> None:
 
 ## 4. X-Request-Id 仅以 UUID v4 形式转发
 
-`RequestIdMiddleware` 只接受 UUID v4 格式的客户端提供的 `X-Request-Id`。非 UUID 值（如 `"test-id-001"`）会被静默替换为新生成的 UUID。
+`RequestIdMiddleware` 只接受客户端提供的 UUID v4 格式的 `X-Request-Id`。非 UUID 值（如 `"test-id-001"`）会被静默替换为新生成的 UUID。
 
 ```python
 # ❌ 非 UUID 格式 → 生成新的 UUID
@@ -72,4 +72,4 @@ headers = {"X-Request-Id": "test-req-001"}
 headers = {"X-Request-Id": "550e8400-e29b-41d4-a716-446655440000"}
 ```
 
-若要在测试中固定请求 ID，请使用 `uuid.uuid4()` 生成，或使用固定的 UUID v4 字符串（第三组以 `4xxx` 开头，第四组以 `[89ab]xxx` 开头）。此设计是为了防范日志注入攻击。
+若要在测试中固定请求 ID，请使用 `uuid.uuid4()` 生成，或使用固定的 UUID v4 字符串（第三组为 `4xxx`，第四组为 `[89ab]xxx`）。只接受 UUID v4 是有意的设计，用于防范日志注入攻击。

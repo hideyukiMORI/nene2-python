@@ -39,7 +39,7 @@ async def github_webhook(request: Request) -> JSONResponse:
 
 ## 2. Stripe 风格（带时间戳的签名）
 
-Stripe 发送 `Stripe-Signature: t=<timestamp>,v1=<hex>`，对时间戳 + 请求体进行 HMAC 签名。
+Stripe 发送 `Stripe-Signature: t=<timestamp>,v1=<hex>`，需要对时间戳、句点（`.`）和原始请求体拼接后的内容计算 HMAC。
 
 ```python
 import hashlib
@@ -111,7 +111,7 @@ verify_hmac_signature(
 | API 客户端认证 | `Authorization: Bearer <token>` | `BearerTokenMiddleware` |
 | Webhook 签名验证 | 请求体 + 密钥 | `verify_hmac_signature()` |
 
-将 Webhook endpoint 添加到 `BearerTokenMiddleware` 的 `exclude_paths` 中，并自行进行签名验证。因为 middleware 读取原始请求体，`BearerTokenMiddleware` 无法用于 Webhook endpoint。
+将 Webhook endpoint 添加到 `BearerTokenMiddleware` 的 `exclude_paths` 中，并自行进行签名验证。因为 Webhook 是通过对原始请求体的签名来认证的，`BearerTokenMiddleware` 无法用于 Webhook endpoint。
 
 ```python
 from nene2.middleware import BearerTokenMiddleware

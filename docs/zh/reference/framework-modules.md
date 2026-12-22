@@ -100,7 +100,7 @@ tags = query_comma_separated(request, "tags", max_items=10)
 
 ### `PaginationDep`
 
-`PaginationQueryParser` 的 FastAPI `Depends()` 别名 — 优先于手动解析。
+`PaginationQueryParser` 的 FastAPI `Depends()` 别名 — 建议优先使用它，而非手动解析。
 
 ---
 
@@ -132,7 +132,7 @@ class MyAsyncUseCase:
 assert isinstance(MyAsyncUseCase(), AsyncUseCaseProtocol)
 ```
 
-> **注意**：`isinstance` 检查仅验证属性是否存在。async/sync 的区别由 `mypy --strict` 静态强制执行。
+> **注意**：`isinstance` 检查仅验证属性是否存在。async/sync 的区分由 `mypy --strict` 通过静态检查来保证。
 
 ---
 
@@ -277,7 +277,7 @@ setup_middlewares(
 |---|---|
 | `RateLimitStorageProtocol` | 可插拔的限流计数器存储 |
 | `InMemoryRateLimitStorage` | 默认进程内实现 |
-| `ThrottleMiddleware` | 接受可选的 `storage=` 参数支持自定义后端 |
+| `ThrottleMiddleware` | 接受可选的 `storage=` 参数，以支持自定义后端 |
 
 ---
 
@@ -285,7 +285,7 @@ setup_middlewares(
 
 ### `LocalTokenVerifier`
 
-使用 `secrets.compare_digest` 对静态列表验证 Token。
+使用 `secrets.compare_digest` 将 Token 与静态列表进行比对验证。
 
 ```python
 from nene2.auth import LocalTokenVerifier
@@ -321,7 +321,7 @@ app.add_middleware(
 
 ### `LocalTokenIssuer` / `LocalBearerJwtVerifier`
 
-用于 HMAC 签名 Bearer Token 的开发辅助工具（参见 `src/example/` 受保护路由）。
+用于 HMAC 签名 Bearer Token 的开发辅助工具（参见 `src/example/` 中的受保护路由）。
 
 ### `make_require_auth()`
 
@@ -360,7 +360,7 @@ new_id = executor.write("INSERT INTO notes (title) VALUES (:title)", {"title": "
 return Note(id=new_id, title="Hello")
 ```
 
-使用 `rowcount` 检测 UPDATE / DELETE 时的缺失行：
+使用 `rowcount` 判断 UPDATE / DELETE 的目标行是否存在：
 
 ```python
 affected = executor.write("UPDATE notes SET title=:title WHERE id=:id", {"title": t, "id": pk})
@@ -384,7 +384,7 @@ result = mgr.transactional(
 
 #### 将 `transactional()` 与 Repository 模式结合
 
-当 UseCase 需要原子地执行多次写入时，在 repository 接口上定义接受显式 `executor` 的 `_in_tx` 变体方法。UseCase 将事务绑定的 executor 从回调传入每个 `_in_tx` 方法。
+当 UseCase 需要原子地执行多次写入时，在 repository 接口上定义接受显式 `executor` 的 `_in_tx` 变体方法。UseCase 将回调提供的、与事务绑定的 executor 传给每个 `_in_tx` 方法。
 
 **Repository 接口：**
 
@@ -442,7 +442,7 @@ class TransferUseCase:
 
 `transactional()` 内部使用 `engine.begin()` — 回调内的任何异常都会触发自动回滚。
 
-**使用 InMemory 测试：** 实现 `DatabaseTransactionManagerInterface`，使用无操作 executor 直接调用回调。InMemory repository 上的 `_in_tx` 方法忽略 executor，直接对内存存储操作。
+**使用 InMemory 测试：** 实现 `DatabaseTransactionManagerInterface`，使其传入空操作（no-op）executor 并直接调用回调。InMemory repository 上的 `_in_tx` 方法忽略 executor，直接对内存存储操作。
 
 ### `DatabaseHealthCheck`
 
@@ -546,7 +546,7 @@ raise ValidationException(errors)
 
 ### `TtlCache[V]`
 
-线程安全的内存缓存，支持按键 TTL 过期。适用于幂等性键、短期查询或限流辅助。
+线程安全的内存缓存，支持为每个键单独设置 TTL 过期。适用于幂等性键、短期查询结果或限流辅助数据。
 
 ```python
 from nene2.cache import TtlCache
