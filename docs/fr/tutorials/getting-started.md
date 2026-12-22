@@ -47,7 +47,7 @@ curl http://localhost:8080/notes
 uv run pytest
 ```
 
-Les 167+ tests doivent tous passer.
+Tous les tests (plus de 167) doivent réussir.
 
 ## Étapes suivantes
 

@@ -7,7 +7,7 @@ depuis un middleware personnalisé et les récupérer dans les handlers via `Dep
 
 ## 1. Définir un dataclass AuthUser
 
-Définissez un dataclass immuable représentant l'utilisateur authentifié.
+Définissez une dataclass immuable représentant l'utilisateur authentifié.
 
 ```python
 from dataclasses import dataclass
@@ -88,7 +88,7 @@ l'attribut `user`. C'est sûr car le middleware garantit qu'il est défini.
 
 ## 4. Contrôle d'accès basé sur les rôles
 
-Définissez un Depends de vérification de rôle comme `require_admin()` et appliquez-le aux endpoints.
+Définissez une dépendance de vérification de rôle telle que `require_admin()` et appliquez-la aux endpoints.
 
 ```python
 from typing import Annotated
@@ -110,7 +110,7 @@ def admin_list_users(
 
 ## 5. Quand utiliser ceci vs. BearerTokenMiddleware
 
-| Schéma | Comment c'est utilisé | Stocke dans `request.state` |
+| Schéma | Utilisation | Stocke dans `request.state` |
 |---|---|---|
 | `BearerTokenMiddleware` + `make_require_auth()` | Vérifier/obtenir la chaîne du token | Non (via Depends) |
 | `JwtAuthMiddleware` personnalisé | Vérifier le payload JWT, construire AuthUser | Oui (`request.state.user`) |
@@ -121,7 +121,7 @@ def admin_list_users(
 
 **Quand `BearerTokenMiddleware` convient** :
 - vous voulez seulement vérifier la validité du token
-- vous voulez échanger la logique de vérification via `TokenVerifierProtocol`
+- vous voulez remplacer la logique de vérification via `TokenVerifierProtocol`
 
 ---
 

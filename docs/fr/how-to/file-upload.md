@@ -51,7 +51,7 @@ async def upload_image(file: UploadFile) -> JSONResponse:
 
 ## 3. Valider par magic bytes (signature de fichier)
 
-L'en-tête Content-Type peut être falsifié. Vérifiez le format du fichier par ses octets de tête (magic bytes).
+L'en-tête Content-Type peut être falsifié. Vérifiez le format du fichier à partir de ses premiers octets (magic bytes).
 
 ```python
 MAGIC_BYTES: dict[bytes, str] = {
@@ -92,7 +92,7 @@ Le paramètre `max_request_bytes` de `setup_middlewares()` limite la taille de t
 setup_middlewares(app, max_request_bytes=10 * 1024 * 1024)  # 10 Mo
 ```
 
-Pour limiter par endpoint, vérifiez manuellement :
+Pour fixer une limite par endpoint, vérifiez la taille manuellement :
 
 ```python
 MAX_SIZE = 5 * 1024 * 1024  # 5 Mo

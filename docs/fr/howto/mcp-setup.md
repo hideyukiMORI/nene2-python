@@ -13,7 +13,7 @@ CRUD directement.
 
 ## Configuration de Claude Desktop
 
-`claude_desktop_config.json` se trouve à :
+`claude_desktop_config.json` se trouve à l'emplacement suivant :
 
 | OS | Chemin |
 |---|---|
@@ -48,7 +48,7 @@ Remplacez `/path/to/nene2-python` par le chemin absolu vers ce dépôt.
 
 ### Windows + WSL2
 
-Claude Desktop fonctionne sur Windows mais le projet vit dans WSL2.
+Claude Desktop s'exécute sous Windows, mais le projet se trouve dans WSL2.
 Utilisez `wsl` comme commande pour faire le pont :
 
 ```json
@@ -135,7 +135,7 @@ Le serveur MCP s'exécute comme un **processus séparé** de l'API HTTP.
 `InMemoryXxxRepository` crée son propre store isolé par processus — les données écrites via
 MCP ne sont pas visibles pour l'API HTTP, et vice versa.
 
-Pour partager l'état, pointez les deux processus sur la même base de données persistante :
+Pour partager l'état, faites pointer les deux processus vers la même base de données persistante :
 
 **Fichier `.env` de l'API HTTP** :
 

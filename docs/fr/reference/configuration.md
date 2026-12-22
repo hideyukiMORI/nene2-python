@@ -18,7 +18,7 @@ via des variables d'environnement ou un fichier `.env`.
 | `SECURITY_HEADERS_ENABLED` | `true` | Ajouter les en-têtes de sécurité à chaque réponse |
 | `MAX_BODY_SIZE` | `1048576` | Taille maximale du corps de requête en octets (défaut 1 Mio) |
 
-En-têtes de sécurité ajoutés quand activés :
+En-têtes de sécurité ajoutés lorsque l'option est activée :
 
 | En-tête | Valeur |
 |---|---|
@@ -33,10 +33,10 @@ En-têtes de sécurité ajoutés quand activés :
 | Variable | Défaut | Description |
 |---|---|---|
 | `THROTTLE_ENABLED` | `true` | Activer la limitation de débit |
-| `THROTTLE_LIMIT` | `60` | Requêtes maximales par fenêtre |
+| `THROTTLE_LIMIT` | `60` | Nombre maximal de requêtes par fenêtre |
 | `THROTTLE_WINDOW` | `60` | Taille de la fenêtre en secondes |
 
-Utilise un algorithme à fenêtre fixe indexé sur l'IP du client. Dépasser la limite retourne
+Utilise un algorithme à fenêtre fixe indexé sur l'IP du client. Tout dépassement de la limite entraîne une réponse
 `429 Too Many Requests` avec un en-tête `Retry-After`.
 
 ## CORS
@@ -79,7 +79,7 @@ Utilise un algorithme à fenêtre fixe indexé sur l'IP du client. Dépasser la 
 ### `db_url` généré
 
 `AppSettings.db_url` est une propriété calculée construite à partir des variables ci-dessus.
-Le tableau ci-dessous montre quelle URL est générée pour chaque adaptateur + valeurs communes de `DB_NAME` :
+Le tableau ci-dessous montre quelle URL est générée pour chaque adaptateur avec des valeurs courantes de `DB_NAME` :
 
 | `DB_ADAPTER` | `DB_NAME` | `db_url` généré |
 |---|---|---|
@@ -90,8 +90,8 @@ Le tableau ci-dessous montre quelle URL est générée pour chaque adaptateur + 
 | `pgsql` | `mydb` | `postgresql+psycopg2://user:pass@localhost:5432/mydb` |
 
 > Pour les bases SQLite en mémoire (`DB_NAME=:memory:`), passez `poolclass=StaticPool` à
-> `create_engine()` pour que toutes les connexions partagent la même base de données en
-> processus. Voir le [guide how-to SQLAlchemy repository](../how-to/sqlalchemy-repository.md)
+> `create_engine()` pour que toutes les connexions partagent la même base de données au sein du
+> processus. Voir le [guide pratique sur le repository SQLAlchemy](../how-to/sqlalchemy-repository.md)
 > pour les détails.
 
 ## Exemple `.env`

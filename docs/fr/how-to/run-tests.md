@@ -53,7 +53,7 @@ def test_create_note() -> None:
 
 ### Tests de contrat de repository
 
-`@pytest.fixture(params=["inmemory", "sqlalchemy"])` exécute les mêmes assertions contre les
+`@pytest.fixture(params=["inmemory", "sqlalchemy"])` exécute les mêmes assertions sur les
 deux implémentations.
 
 ```python
@@ -67,7 +67,7 @@ def test_save_and_find(repo) -> None:
 
 ### Tests d'intégration HTTP
 
-Utilisent le `TestClient` de FastAPI. Ils testent toute la pile de HTTP jusqu'au repository.
+Utilisent le `TestClient` de FastAPI. Ils testent toute la pile, de HTTP jusqu'au repository.
 
 ```python
 def test_create_note_returns_201() -> None:
@@ -175,7 +175,7 @@ r = client.request("DELETE", "/items/bulk", json={"ids": [1, 2]})
 | Global | ≥ 80% (imposé par la CI via `pytest --cov-fail-under=80`) |
 | UseCase / Domaine | ≥ 90% (imposé par la CI sur `example/*/use_case.py`, `entity.py`, `async_use_case.py`) |
 
-Base actuelle : **466 tests**, ~93% de couverture globale.
+Référence actuelle : **466 tests**, ~93% de couverture globale.
 
 ## Analyse statique
 

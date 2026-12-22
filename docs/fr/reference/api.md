@@ -17,7 +17,7 @@ Lister les notes avec pagination.
 
 | Paramètre | Type | Défaut | Description |
 |---|---|---|---|
-| `limit` | int | 20 | Résultats maximum (max 100) |
+| `limit` | int | 20 | Nombre maximal de résultats (max 100) |
 | `offset` | int | 0 | Nombre de résultats à ignorer |
 
 **Réponse** `200 OK`
@@ -49,7 +49,7 @@ Créer une note.
 
 ### `GET /notes/{note_id}`
 
-Obtenir une seule note. Retourne `404` si non trouvée.
+Obtenir une seule note. Retourne `404` si elle n'existe pas.
 
 ### `PUT /notes/{note_id}`
 
@@ -131,7 +131,7 @@ Toutes les erreurs utilisent le format [RFC 9457 Problem Details](https://www.rf
 | 400 | `bad-request` | Requête malformée |
 | 401 | `unauthorized` | Échec d'authentification |
 | 404 | `not-found` | La ressource n'existe pas |
-| 413 | `payload-too-large` | Corps dépasse la limite de taille |
+| 413 | `payload-too-large` | Le corps dépasse la limite de taille |
 | 422 | `validation-failed` | Erreur de validation des entrées |
 | 429 | `too-many-requests` | Limite de débit dépassée |
 | 500 | `internal-server-error` | Erreur serveur non gérée |

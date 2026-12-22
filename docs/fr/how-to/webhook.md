@@ -40,8 +40,8 @@ async def github_webhook(request: Request) -> JSONResponse:
 
 ## 2. Style Stripe (signature avec timestamp)
 
-Stripe envoie `Stripe-Signature: t=<timestamp>,v1=<hex>`. Vous faites un HMAC du timestamp +
-du corps.
+Stripe envoie `Stripe-Signature: t=<timestamp>,v1=<hex>`. Vous calculez le HMAC du timestamp, d'un point (`.`) et
+du corps brut.
 
 ```python
 import hashlib
@@ -74,7 +74,7 @@ async def stripe_webhook(request: Request) -> JSONResponse:
 ## 3. Double lecture : `await request.body()` → `await request.json()`
 
 La vérification de signature nécessite les octets bruts (`body()`), mais vous souhaitez aussi
-l'analyser en JSON ensuite. FastAPI met le corps en cache en interne, vous pouvez donc appeler
+analyser le corps en JSON ensuite. FastAPI met le corps en cache en interne, vous pouvez donc appeler
 les deux.
 
 ```python
@@ -105,7 +105,7 @@ verify_hmac_signature(
 ) -> bool
 ```
 
-Protégé contre les attaques temporelles via `hmac.compare_digest()`. N'utilisez pas `==` pour
+La fonction utilise `hmac.compare_digest()` pour se protéger contre les attaques temporelles. N'utilisez pas `==` pour
 comparer les signatures.
 
 ---
@@ -118,8 +118,8 @@ comparer les signatures.
 | Vérification de signature webhook | corps de requête + secret | `verify_hmac_signature()` |
 
 Ajoutez les endpoints webhook à `exclude_paths` de `BearerTokenMiddleware` et faites votre
-propre vérification de signature. Comme le middleware lit le corps brut, `BearerTokenMiddleware`
-ne peut pas être utilisé dessus.
+propre vérification de signature. Comme les webhooks sont authentifiés par une signature portant sur le corps brut, `BearerTokenMiddleware`
+ne peut pas être utilisé pour eux.
 
 ```python
 from nene2.middleware import BearerTokenMiddleware

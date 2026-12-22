@@ -10,15 +10,15 @@ Le contrat de l'API JSON et le schéma OpenAPI sont définis avant le schéma de
 
 ### Couche HTTP fine
 
-Les HTTP Handlers ne portent aucune logique métier. La règle est : **parse → use-case → response** — trois étapes, rien de plus. Les règles de domaine vivent dans les UseCases.
+Les HTTP Handlers ne portent aucune logique métier. La règle est : **parse → use-case → response** — trois étapes, rien de plus. Les règles de domaine résident dans les UseCases.
 
 ### Lisible par les IA
 
-Structure de répertoires explicite, petites classes (≤ 150 lignes), frontières typées — tout cela permet à un LLM de naviguer et modifier le code avec assurance.
+Structure de répertoires explicite, petites classes (≤ 150 lignes), frontières typées — tout cela permet à un LLM de parcourir le code et de le modifier avec assurance.
 
 ### Sécurité d'abord
 
-La sécurité est une contrainte de conception, pas une réflexion après coup :
+La sécurité est une contrainte de conception, et non un ajout après coup :
 - Toutes les entrées HTTP validées par Pydantic à la frontière
 - Requêtes paramétrées uniquement (prévention des injections SQL)
 - `secrets.compare_digest` pour une comparaison de tokens protégée contre les attaques temporelles
@@ -40,7 +40,7 @@ Comme les UseCases sont indépendants de HTTP et de la base de données, ils peu
 | `PaginationResponse` | `nene2.http.PaginationResponse` | Réponse paginée |
 | `ProblemDetailsResponseFactory` | `nene2.http.problem_details_response()` | RFC 9457 |
 | `ErrorHandlerMiddleware` | `nene2.middleware.ErrorHandlerMiddleware` | Capture toutes les exceptions |
-| `PHPStan level 8` | `mypy --strict` | Sécurité de type maximale |
+| `PHPStan level 8` | `mypy --strict` | Sûreté du typage maximale |
 | `PHP-CS-Fixer` | `ruff format` | Formatage du code |
 | `UseCaseInterface` | `nene2.use_case.UseCaseProtocol[I, O]` | Typage structurel |
 

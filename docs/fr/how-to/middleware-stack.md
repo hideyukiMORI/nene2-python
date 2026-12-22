@@ -73,7 +73,7 @@ Quand un handler lève une exception :
 3. cette Response **ne passe pas par** le middleware `RequestId` interne
 4. résultat : **l'erreur 500 n'a pas de `X-Request-Id`**
 
-Pour la même raison, si `SecurityHeadersMiddleware` est interne, les réponses d'erreur
+Pour la même raison, si `SecurityHeadersMiddleware` se trouve à l'intérieur d'`ErrorHandlerMiddleware`, les réponses d'erreur
 n'auront pas les en-têtes de sécurité.
 
 ### Le diagramme de pile correct
@@ -90,14 +90,14 @@ RequestIdMiddleware            ← ajoute X-Request-Id à chaque réponse (200�
 
 `RequestSizeLimitMiddleware` et `ThrottleMiddleware` retournent eux-mêmes
 `problem_details_response()`, donc les placer à l'intérieur ou à l'extérieur de l'ErrorHandler
-ne change pas le format 413/429. L'attachement de `X-Request-Id` dépend de la position de
+ne change pas le format des réponses 413/429. La présence de `X-Request-Id` dépend de la position de
 `RequestIdMiddleware`.
 
 ---
 
 ## Quand certains middleware ne sont pas utilisés
 
-Même si vous omettez certains middleware, les autres suivent la même règle d'ordre :
+Même si vous omettez certains middlewares, les autres suivent la même règle d'ordre :
 
 ```python
 # quand ThrottleMiddleware et RequestLoggingMiddleware sont omis
@@ -111,8 +111,8 @@ app.add_middleware(RequestIdMiddleware)
 
 ## Quand on utilise ErrorHandlerMiddleware.install()
 
-`install()` fait `add_middleware` et `add_exception_handler` ensemble, mais vous devez quand
-même définir l'ordre par rapport aux autres middleware manuellement :
+`install()` appelle à la fois `add_middleware` et `add_exception_handler`, mais vous devez quand
+même définir l'ordre par rapport aux autres middlewares manuellement :
 
 ```python
 # appeler install() en premier (il devient le plus interne)
@@ -136,6 +136,6 @@ la réponse 413 obtient également un `X-Request-Id`. Suivez simplement l'ordre 
 **Q : Où ajouter un middleware personnalisé ?**
 
 R : Cela dépend de la nature du middleware :
-- vous voulez ajouter quelque chose à chaque réponse → juste avant `RequestIdMiddleware` (externe)
-- vous voulez capturer les exceptions du handler → juste après `ErrorHandlerMiddleware` (interne)
+- vous voulez ajouter quelque chose à chaque réponse → juste à l'extérieur de `RequestIdMiddleware`
+- vous voulez capturer les exceptions du handler → juste à l'intérieur d'`ErrorHandlerMiddleware`
 - vous voulez rejeter les requêtes tôt → près de `RequestSizeLimitMiddleware` ou `ThrottleMiddleware`

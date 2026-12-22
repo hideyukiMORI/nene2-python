@@ -29,7 +29,7 @@ Exemple de réponse :
 }
 ```
 
-Le Content-Type est automatiquement défini à `application/problem+json`.
+Le Content-Type est automatiquement défini sur `application/problem+json`.
 
 ---
 
@@ -54,14 +54,14 @@ return problem_details_response("not-found", "Not Found", 404)
 ```
 
 Pour utiliser une `base_url` différente pour un appel spécifique, passez-la explicitement pour
-la surcharger.
+remplacer la valeur par défaut.
 
 ---
 
 ## Utiliser des constantes typées pour problem_type
 
 `problem_type` est passé comme une chaîne littérale, donc une faute de frappe ne sera pas
-détectée par mypy. Gérez-les de façon typée avec un `StrEnum` dans votre projet.
+détectée par mypy. Gérez ces valeurs de façon typée avec un `StrEnum` dans votre projet.
 
 ```python
 from enum import StrEnum

@@ -2,7 +2,7 @@
 
 Ce document explique **pourquoi** la boucle Field Trial (FT) existe, **comment son objectif
 a évolué au fil du temps**, et **ce qui constitue "terminé"**. Pour le processus opérationnel
-(cadence, modèle de rapport, personas DX review), consultez le §12 de CLAUDE.md et
+(cadence, modèle de rapport, personas de la revue DX), consultez le §12 de CLAUDE.md et
 [`docs/templates/field-trial-report.md`](../templates/field-trial-report.md).
 
 ---
@@ -28,14 +28,14 @@ sable lui-même est jetable (son `.venv` est régénérable avec `uv sync`, et l
 
 ## Phases (l'objectif a évolué)
 
-La boucle FT n'a pas été une activité unique. Son objectif a évolué, et la #540 existe
+La boucle FT n'a pas été une activité unique. Son objectif a évolué, et l'issue #540 existe
 précisément parce que cette évolution n'avait jamais été consignée.
 
 ### Phase 0 — Boucle de retour du framework (FT1–FT6)
 
 Des applications exemples réelles (lunchlog, bookshelf, tasklist, wallet, weather, …) ont
-exercé les **fonctionnalités du framework** : auth (Bearer/ApiKey), pile middleware, serveur/client
-MCP, transactions, `AsyncUseCaseProtocol`. L'objectif était de **consolider l'API propre du
+mis à l'épreuve les **fonctionnalités du framework** : auth (Bearer/ApiKey), pile middleware, serveur/client
+MCP, transactions, `AsyncUseCaseProtocol`. L'objectif était de **consolider l'API même du
 framework**. Les résultats ont été répercutés directement dans `nene2.*`.
 
 ### Phase 1 — Validation systématique de la stdlib (FT7–~FT202)
@@ -43,17 +43,17 @@ framework**. Les résultats ont été répercutés directement dans `nene2.*`.
 Une fois l'API principale stabilisée, la boucle a pivoté pour encapsuler **un module de la
 bibliothèque standard par FT** dans une fine couche HTTP nene2. Chaque FT répond à la question :
 "la forme parse → use-case → response du framework est-elle ergonomique pour *ce* domaine, et
-quels sont les pièges d'utilisation sûre de *ce* module ?" Cette phase a produit l'essentiel de
-l'[INDEX FT](../field-trials/INDEX.md) et du corpus how-to.
+quels sont les pièges à éviter pour utiliser *ce* module en toute sécurité ?" Cette phase a produit l'essentiel de
+l'[INDEX FT](../field-trials/INDEX.md) et du corpus de guides pratiques.
 
 ### Phase 2 — Approfondissement de la sécurité (FT203+)
 
 À partir de ~FT203, la boucle s'est centrée de plus en plus sur les **primitives de sécurité** et
-la série "évitement des primitives dangereuses" : `secrets`/`hashlib`/`hmac` (crypto),
+sur la série "évitement des primitives dangereuses" : `secrets`/`hashlib`/`hmac` (crypto),
 `pickle`/`marshal`/`ast.literal_eval`/`eval` (désérialisation), `subprocess` (injection de commandes),
 `urllib.parse`/`ipaddress` (SSRF), `re` (ReDoS), `zipfile`/`tarfile`/`zlib`/`gzip`/`lzma`
 (zip slip et bombes de décompression), `string.Formatter`/`string.Template` (format-string / SSTI).
-Ces FTs ont la plus grande valeur durable car ils servent également de **liste de contrôle d'audit**.
+Ces FT ont la valeur la plus durable car ils servent également de **liste de contrôle d'audit**.
 
 ### Cadence
 
@@ -65,10 +65,10 @@ Ces FTs ont la plus grande valeur durable car ils servent également de **liste 
 
 ## Terminus — ce que "terminé" signifie
 
-Le balayage exhaustif de la stdlib n'était pas censé s'exécuter indéfiniment, et en Phase 2 la
+Le balayage exhaustif de la stdlib n'était pas censé s'exécuter indéfiniment, et dès la Phase 2 la
 **surface de la bibliothèque standard pertinente pour la sécurité est couverte** (sérialisation,
 compression/archives, analyse/balisage, crypto/auth, subprocess, chemins de fichiers, entrée réseau,
-regex, renforcement de la validation numérique). Continuer à encapsuler des modules purement
+regex, durcissement des entrées numériques). Continuer à encapsuler des modules purement
 computationnels (`colorsys`, `cmath`, `calendar`, `math`, …) apporte des **rendements décroissants**
 par rapport à l'objectif initial.
 
@@ -77,18 +77,18 @@ La boucle FT est donc considérée **terminée en tant que balayage exhaustif**,
 se produit :
 
 1. **Une nouvelle capacité du framework** doit être validée (retour au style Phase 0).
-2. **Une nouvelle dépendance** (stdlib ou tierce partie) est *adoptée dans le framework ou les
+2. **Une nouvelle dépendance** (stdlib ou bibliothèque tierce) est *adoptée dans le framework ou les
    exemples* — la valider avant de s'y fier.
 3. **Une catégorie de sécurité non couverte** est identifiée (p. ex. une nouvelle classe d'injection).
 4. **Demande explicite** du mainteneur.
 
-En mode maintenance, les obligations récurrentes sont le cycle mensuel
-`uv lock --upgrade` → `pip-audit` → tests → PR (CLAUDE.md §5), pas de nouveaux FTs.
+En mode maintenance, l'obligation récurrente est le cycle mensuel
+`uv lock --upgrade` → `pip-audit` → tests → PR (CLAUDE.md §5), et non de nouveaux FT.
 
 ### Comment décider d'arrêter ou de continuer
 
 - Si un FT candidat ne correspond à **aucun** des quatre déclencheurs ci-dessus, préférez
-  **ne pas** l'exécuter — clôturez la boucle et consacrez le cycle aux issues ouvertes ou
+  **ne pas** l'exécuter — clôturez la boucle et consacrez plutôt ce temps aux issues ouvertes ou
   aux fonctionnalités du framework.
 - "L'achèvement" est une décision documentée, pas un nombre. Enregistrez la décision dans
   [`docs/todo/current.md`](../todo/current.md) (et mettez à jour le
@@ -100,7 +100,7 @@ En mode maintenance, les obligations récurrentes sont le cycle mensuel
 
 Lorsqu'un FT à la demande est lancé, enregistrez chaque point de friction (F-1, F-2, …) avec un
 **type** et une **décision**, afin que les résultats restent cohérents et analysables d'un essai
-à l'autre plutôt qu'en prose libre.
+à l'autre, au lieu d'être consignés en prose libre.
 
 **Types de friction**
 
@@ -115,19 +115,19 @@ Lorsqu'un FT à la demande est lancé, enregistrez chaque point de friction (F-1
 Le dernier type remplace le `legacy-preserved` spécifique à la rénovation de NeNe, qui ne
 s'applique pas à un framework Python greenfield.
 
-**Types de décision** — chaque friction se résout en exactement un :
+**Types de décision** — chaque point de friction reçoit exactement une décision :
 
 | Décision | Action |
 |---|---|
-| `fix-in-framework` | Modifier le code framework/exemple dans le même PR FT. |
+| `fix-in-framework` | Modifier le code framework/exemple dans la même PR de FT. |
 | `document` | Le comportement est correct ; ajouter ou clarifier la doc / CLAUDE.md. |
 | `keep` | Accepter tel quel et enregistrer la justification. |
-| `defer` | Suivre en tant qu'Issue de suivi avec une raison indiquée — le seul cas où une Issue survit au PR FT (CLAUDE.md §12). |
+| `defer` | Consigner dans une Issue de suivi en précisant la raison — le seul cas où une Issue survit à la PR de FT (CLAUDE.md §12). |
 
-Cette taxonomie a été distillée à partir de la proposition de gouvernance du dépôt sœur (#545).
+Cette taxonomie est tirée de la proposition de gouvernance du dépôt sœur (#545).
 Le reste de cette proposition (script bootstrap, un ADR dédié, un README FT séparé) était déjà
 couvert par CLAUDE.md §12, le [modèle de rapport](../templates/field-trial-report.md) existant
-et ce document — ou rendu peu utile par l'atteinte du terminus de la boucle.
+et ce document — ou a perdu de son intérêt une fois la boucle arrivée à son terme.
 
 ---
 
@@ -135,7 +135,7 @@ et ce document — ou rendu peu utile par l'atteinte du terminus de la boucle.
 
 | Phase | Plage | Objectif | Statut |
 |---|---|---|---|
-| 0 — Retour du framework | FT1–FT6 | Consolider l'API nene2 | ✅ terminé |
+| 0 — Retours sur le framework | FT1–FT6 | Consolider l'API nene2 | ✅ terminé |
 | 1 — Validation stdlib | FT7–~FT202 | Confirmer l'ergonomie + développer la doc | ✅ balayé |
 | 2 — Approfondissement sécurité | FT203+ | Primitives de sécurité comme liste d'audit | ✅ surface couverte |
-| Maintenance + à la demande | — | FT uniquement sur les 4 déclencheurs ; deps mensuelles | 🔄 actuel |
+| Maintenance + à la demande | — | FT uniquement sur les 4 déclencheurs ; mise à jour mensuelle des dépendances | 🔄 actuel |

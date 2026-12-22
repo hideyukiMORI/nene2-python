@@ -1,6 +1,6 @@
 # Guide pratique : les schémas FastAPI Depends
 
-Comment utiliser `Depends()` de FastAPI, et la convention de se standardiser sur le style `Annotated`.
+Comment utiliser `Depends()` de FastAPI, et la convention consistant à adopter partout le style `Annotated`.
 
 ---
 
@@ -20,13 +20,13 @@ def handler(
 ) -> JSONResponse: ...
 ```
 
-**Recommandé : se standardiser sur le style `Annotated` (Style B).**
+**Recommandé : adopter partout le style `Annotated` (Style B).**
 
 ---
 
 ## 2. SyntaxError en mélangeant les styles
 
-Mélanger `= Depends(...)` et `Annotated[T, Depends()]` dans la même fonction lève une
+Placer un paramètre `Annotated[T, Depends()]` après un paramètre `= Depends(...)` dans la même fonction lève une
 **SyntaxError**.
 
 ```python
@@ -43,7 +43,7 @@ def list_articles(
 ) -> JSONResponse: ...
 ```
 
-Selon les règles Python, un paramètre sans valeur par défaut ne peut pas suivre un paramètre
+En Python, un paramètre sans valeur par défaut ne peut pas suivre un paramètre
 avec une valeur par défaut. `Annotated[T, Depends()]` n'a pas de valeur par défaut, donc il ne
 peut pas venir après `= Depends(...)`.
 
@@ -75,7 +75,7 @@ def list_items(
 
 ## 4. Filtre personnalisé + pagination
 
-Quand vous combinez plusieurs paramètres `Depends()`, standardisez-les tous sur le style `Annotated`.
+Quand vous combinez plusieurs paramètres `Depends()`, utilisez le style `Annotated` pour tous.
 
 ```python
 from dataclasses import dataclass

@@ -40,7 +40,7 @@ def create_order(body: OrderRequest) -> JSONResponse:
 ```
 
 `RequestLoggingMiddleware` lie `request_id`, `method` et `path` au début de la requête via
-`structlog.contextvars.bind_contextvars()`, de sorte que chaque log dans l'endpoint les porte
+`structlog.contextvars.bind_contextvars()`, de sorte que chaque log émis dans l'endpoint les contient
 automatiquement.
 
 ---
@@ -76,6 +76,6 @@ headers = {"X-Request-Id": "test-req-001"}
 headers = {"X-Request-Id": "550e8400-e29b-41d4-a716-446655440000"}
 ```
 
-Pour épingler un request ID dans les tests, générez-en un avec `uuid.uuid4()` ou utilisez
-une chaîne UUID v4 fixe (troisième groupe `4xxx`, quatrième groupe `[89ab]xxx`). Cette conception
+Pour fixer un identifiant de requête dans les tests, générez-en un avec `uuid.uuid4()` ou utilisez
+une chaîne UUID v4 fixe (troisième groupe `4xxx`, quatrième groupe `[89ab]xxx`). Cette restriction au format UUID v4
 est intentionnelle, comme défense contre l'injection de logs.

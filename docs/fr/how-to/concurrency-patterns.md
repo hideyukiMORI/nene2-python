@@ -1,7 +1,7 @@
 # Guide pratique : choisir un schéma de concurrence
 
-Un guide qui consolide les résultats de FT188 (threading) à FT192 (asyncio).
-Dans nene2-python, la **couche UseCase est indépendante de HTTP**, donc le choix de la
+Un guide qui synthétise les résultats de FT188 (threading) à FT192 (asyncio).
+Dans nene2-python, la **couche UseCase est indépendante de HTTP**, donc le choix du modèle de
 concurrence se fait dans le UseCase ou la couche handler HTTP.
 
 ---
@@ -14,7 +14,7 @@ concurrence se fait dans le UseCase ou la couche handler HTTP.
 | Exécuter un UseCase sync sans blocage | `AsyncUseCaseProtocol` | FT6, FT14 |
 | Déléguer du travail CPU à un thread | `asyncio.to_thread()` ou `ThreadPoolExecutor` | FT188, FT191 |
 | Déléguer du travail CPU à un processus | `ProcessPoolExecutor` / `multiprocessing` | FT190, FT191 |
-| Commande externe en arrière-plan | `subprocess` (`shell=False` + allowlist) | FT189 |
+| Exécuter une commande externe en arrière-plan | `subprocess` (`shell=False` + allowlist) | FT189 |
 | Cache partagé en mémoire | `TtlCache[V]` (thread-safe) | FT119, FT171 |
 
 ---
@@ -40,7 +40,7 @@ async def execute(self, input_: ListNotesInput) -> ListNotesOutput:
 
 ## threading (FT188)
 
-Sous le GIL, cela ne convient pas au parallélisme CPU, mais c'est utile comme passerelle vers
+Sous le GIL, le threading ne convient pas au parallélisme CPU, mais il est utile comme passerelle vers
 **les API legacy dont les I/O bloquantes n'ont pas encore été rendues async**.
 
 - `threading.Lock` / `asyncio.Lock` — protéger les états partagés
@@ -53,8 +53,8 @@ Sous le GIL, cela ne convient pas au parallélisme CPU, mais c'est utile comme p
 **Règles obligatoires** (CLAUDE.md / diagnostic de sécurité FT189) :
 
 1. `shell=False` uniquement
-2. Valider le nom de la commande contre une allowlist
-3. Définir un timeout et une limite de taille stdout
+2. Vérifier que le nom de la commande figure dans une allowlist
+3. Définir un timeout et une limite de taille pour stdout
 4. `# noqa: S603` pour ruff uniquement après la vérification de l'allowlist (indiquer la raison dans la docstring)
 
 ---
@@ -63,7 +63,7 @@ Sous le GIL, cela ne convient pas au parallélisme CPU, mais c'est utile comme p
 
 | Couche | Concurrence |
 |---|---|
-| UseCase | `AsyncUseCaseProtocol` ou pur-sync (testable avec InMemory) |
+| UseCase | `AsyncUseCaseProtocol` ou purement synchrone (testable avec des repositories InMemory) |
 | HTTP | handlers `async def`, `BackgroundTasks` ([background-tasks.md](background-tasks.md)) |
 | Middleware | ASGI synchrone ; ne pas mettre de travail bloquant dans le middleware |
 | MCP | exposer le UseCase directement comme outil — la concurrence reste dans le UseCase |

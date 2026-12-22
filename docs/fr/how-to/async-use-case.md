@@ -57,7 +57,7 @@ async def get_user(
 
 ## DI pour un UseCase avec des dépendances externes
 
-Un UseCase qui prend un repository ou un client externe reçoit ces dépendances injectées via
+Un UseCase qui prend un repository ou un client externe reçoit ces dépendances par injection, via
 Depends également.
 
 ```python
@@ -84,7 +84,7 @@ def get_fetch_user_use_case(
 
 ## Exécution concurrente
 
-Utilisez `asyncio.gather()` pour exécuter plusieurs AsyncUseCases en parallèle.
+Utilisez `asyncio.gather()` pour exécuter plusieurs AsyncUseCases de façon concurrente.
 
 ```python
 import asyncio
@@ -119,7 +119,7 @@ import inspect
 inspect.iscoroutinefunction(use_case.execute)  # → True/False
 ```
 
-La sécurité de type est garantie par l'analyse statique de `mypy --strict`. Voir ADR-0010 pour les détails.
+La sûreté du typage est garantie par l'analyse statique de `mypy --strict`. Voir ADR-0010 pour les détails.
 
 ---
 
@@ -149,7 +149,7 @@ async def list_notes() -> JSONResponse:
 
 **Solution 2 : utiliser un handler `def` (synchrone)**
 
-Si vous utilisez une DB synchrone, ne rendez pas le handler `async def`. FastAPI l'exécute
+Si vous utilisez une DB synchrone, ne déclarez pas le handler en `async def`. FastAPI l'exécute
 automatiquement dans un pool de threads.
 
 ```python

@@ -34,8 +34,8 @@ from dataclasses import replace
 article = replace(article, deleted_at=datetime.now(UTC))
 ```
 
-Un dataclass `frozen=True` ne peut pas avoir ses champs mutés directement, mais `replace()`
-crée une nouvelle instance.
+Les champs d'une dataclass `frozen=True` ne peuvent pas être modifiés directement, mais `replace()`
+crée une nouvelle instance avec les valeurs mises à jour.
 
 ---
 
@@ -77,7 +77,7 @@ def get_article(article_id: int) -> ArticleResponse | JSONResponse:
 
 ## Exclure deleted_at de la réponse
 
-Ne définissez simplement pas de champ `deleted_at` sur `ArticleResponse`. Pydantic ne sérialise
+Il suffit de ne pas définir de champ `deleted_at` sur `ArticleResponse`. Pydantic ne sérialise
 pas les champs qui ne sont pas définis.
 
 ```python
@@ -87,7 +87,7 @@ class ArticleResponse(BaseModel):
     # deleted_at non inclus → le détail d'implémentation de la suppression logique ne fuit pas dans l'API publique
 ```
 
-Retourner `deleted_at` uniquement dans les endpoints admin est la conception recommandée.
+Il est recommandé de ne retourner `deleted_at` que dans les endpoints admin.
 
 ---
 

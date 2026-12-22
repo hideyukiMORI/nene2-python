@@ -7,7 +7,7 @@ journalisation, notifications) en utilisant des événements de domaine et Backg
 
 ## 1. Schéma de base : exécuter des événements de façon asynchrone avec BackgroundTasks
 
-Exécutez du travail après la réponse avec les `BackgroundTasks` de FastAPI.
+Exécutez des tâches après l'envoi de la réponse avec les `BackgroundTasks` de FastAPI.
 
 ```python
 from fastapi import BackgroundTasks, FastAPI
@@ -28,8 +28,8 @@ def create_user(body: CreateUserBody, background_tasks: BackgroundTasks) -> JSON
 
 ## 2. Schéma EventBus : publier des événements de domaine depuis le UseCase
 
-Un schéma où le UseCase publie des événements et des handlers s'abonnent. Le UseCase
-n'a aucune connaissance HTTP (pas de BackgroundTasks).
+Un schéma où le UseCase publie des événements auxquels des handlers s'abonnent. Le UseCase
+ne sait rien de HTTP (pas de BackgroundTasks).
 
 ```python
 from dataclasses import dataclass
@@ -120,7 +120,7 @@ assert executed[0].email == "alice@example.com"
 ## Mises en garde
 
 - `EventBus` tend à devenir une variable globale au niveau du module. Si des handlers s'accumulent
-  à travers les tests, réinitialisez-le avec une fixture `autouse`.
+  d'un test à l'autre, réinitialisez-le avec une fixture `autouse`.
 - Lors de la publication d'événements dans un UseCase, passez `EventBus` comme argument de
   constructeur (injection de constructeur) — évitez une référence globale.
 
@@ -129,7 +129,7 @@ assert executed[0].email == "alice@example.com"
 ## 5. Héritage de dataclass : champs requis après champs avec valeur par défaut
 
 Si une classe de base a un champ `default_factory`, ajouter un champ requis dans une sous-classe
-échoue selon les règles Python pour les dataclasses. `kw_only=True` (Python 3.10+) résout le problème.
+lève une `TypeError` en vertu des règles de Python sur les dataclasses. `kw_only=True` (Python 3.10+) résout le problème.
 
 ```python
 # ❌ erreur : 'order_id' est un champ requis venant après 'occurred_at'

@@ -1,7 +1,7 @@
 # Guide pratique : gérer les erreurs de validation
 
 Comment retourner des erreurs de validation de domaine au client en utilisant
-`ValidationException` et `ValidationError` depuis `nene2.validation`.
+`ValidationException` et `ValidationError` de `nene2.validation`.
 
 ---
 
@@ -22,9 +22,9 @@ class ValidationCode(StrEnum):
     OUT_OF_RANGE = "out_of_range"
 ```
 
-Utiliser un `StrEnum` :
-- peut être passé directement au constructeur de `ValidationError` (typé de façon sûre)
-- se sérialise en sa valeur de chaîne dans JSON
+Un membre de `StrEnum` :
+- peut être passé directement au constructeur de `ValidationError` (typage sûr)
+- est sérialisé en JSON sous la forme de sa valeur de chaîne
 - bénéficie de la complétion IDE et de l'analyse statique
 
 ---
@@ -68,7 +68,7 @@ Exemple de réponse (422) :
 
 ## 3. Valider un seul champ
 
-`ValidationException.single()` lève en une seule ligne.
+`ValidationException.single()` permet de lever une erreur portant sur un seul champ en une seule ligne.
 
 ```python
 from nene2.validation import ValidationException
@@ -122,14 +122,14 @@ Exemple de réponse (422) :
 }
 ```
 
-Côté frontend, traitez `field: "request"` comme une erreur pour tout le formulaire, et incluez
+Côté frontend, traitez `field: "request"` comme une erreur portant sur tout le formulaire. Dans le validateur, incluez
 le nom du champ pertinent dans le texte du message d'erreur.
 
 ---
 
 ## 6. Intégration avec ErrorHandlerMiddleware
 
-Ajouter `nene2.middleware.ErrorHandlerMiddleware` à l'application convertit une
+Une fois ajouté à l'application, `nene2.middleware.ErrorHandlerMiddleware` convertit une
 `ValidationException` en réponse 422 Problem Details automatiquement.
 
 ```python
@@ -144,7 +144,7 @@ app.add_middleware(ErrorHandlerMiddleware)
 ## 7. Retourner 400 pour les échecs de décodage d'entrées externes
 
 Avec `Query()` / `Body()` de Pydantic, un échec de conversion de type devient un 422. Mais
-pour les choses que vous "recevez comme une chaîne et décodez vous-même" — curseurs (Base64),
+pour les valeurs que vous recevez sous forme de chaîne et décodez vous-même — curseurs (Base64),
 tokens, etc. — si vous n'attrapez pas l'exception de décodage, `ErrorHandlerMiddleware` la
 retourne comme un 500.
 
