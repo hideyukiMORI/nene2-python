@@ -8,7 +8,7 @@
 
 ## Docker でローカル実行
 
-捨てDBを起動:
+使い捨ての DB を起動:
 
 ```bash
 docker run -d --name nene2-pg -e POSTGRES_PASSWORD=nene2 -e POSTGRES_DB=nene2_test \
@@ -17,7 +17,7 @@ docker run -d --name nene2-mysql -e MYSQL_ROOT_PASSWORD=nene2 -e MYSQL_DATABASE=
   -p 3306:3306 mysql:8
 ```
 
-スイートを向けて実行:
+スイートの接続先をこれらに指定して実行:
 
 ```bash
 export NENE2_TEST_POSTGRES_URL="postgresql+psycopg2://postgres:nene2@127.0.0.1:5432/nene2_test"

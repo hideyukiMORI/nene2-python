@@ -3,7 +3,7 @@
 ## parseaddr() は寛容なパーサー
 
 `email.utils.parseaddr()` は RFC 2822 準拠のフォーマット（`"Name <addr@example.com>"` 形式）を解析しますが、
-**不正なアドレスを渡してもエラーを送出せず、空文字列を返します**。
+**不正なアドレスを渡してもエラーを送出せず、空文字列のペアを返します**。
 
 ```python
 from email.utils import parseaddr

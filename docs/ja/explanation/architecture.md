@@ -38,7 +38,7 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 
 ### UseCase
 
-- **唯一の責務**: ビジネスルールを実装する
+- **唯一の責務**: ビジネスルールを 1 つ実装する
 - `execute(input_: XxxInput) -> XxxOutput` の単一メソッド
 - `import fastapi`, `import sqlalchemy` を持たない
 - 他の UseCase を呼ばない（オーケストレーションは上位層）

@@ -133,7 +133,7 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
 app = create_app()
 ```
 
-> **ミドルウェア登録順の注意:** Starlette の `add_middleware` は逆順に適用されます — 最後に登録したものが最外側のレイヤーになります。`ErrorHandlerMiddleware` を最初に登録することですべての例外をキャッチします。
+> **ミドルウェア登録順の注意:** Starlette の `add_middleware` は逆順に適用されます — 最後に登録したものが最外側のレイヤーになります。`ErrorHandlerMiddleware` を最初に登録すると最内側のレイヤーになり、ルートハンドラーから送出された未処理の例外をキャッチします。
 
 > **CORS + Auth ルール**: `CORSMiddleware` は Auth ミドルウェアの*後に*必ず登録してください。Starlette の逆順ルールにより「最後に登録 = 最外側」となり、CORS が Auth をラップします。これによりブラウザの preflight（`OPTIONS`）リクエストが認証前に処理されます。
 

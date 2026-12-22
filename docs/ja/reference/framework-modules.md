@@ -133,9 +133,9 @@ cfg_test = AppSettings(throttle_enabled=False)        # テスト用オーバー
 | ミドルウェア | キーワード引数 | デフォルト |
 |---|---|---|
 | `ErrorHandlerMiddleware` | `debug: bool`, `domain_handlers: list[DomainExceptionHandlerProtocol] \| None` | `False`, `None` |
-| `SecurityHeadersMiddleware` | *(なし)* | — |
-| `RequestIdMiddleware` | *(なし)* | — |
-| `RequestLoggingMiddleware` | *(なし)* | — |
+| `SecurityHeadersMiddleware`  | _(なし)_                                                                       | —                   |
+| `RequestIdMiddleware`        | _(なし)_                                                                       | —                   |
+| `RequestLoggingMiddleware`   | _(なし)_                                                                       | —                   |
 | `RequestSizeLimitMiddleware` | `max_bytes: int` | `1_048_576` (1 MiB) |
 | `ThrottleMiddleware` | `limit: int`, `window: int` | `60`, `60` |
 

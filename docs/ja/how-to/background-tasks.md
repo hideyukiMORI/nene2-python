@@ -30,7 +30,7 @@ def create_order(
 
 ## 2. UseCase との分離
 
-UseCase を HTTP 非依存に保つため、`BackgroundTasks` は UseCase に渡さない。ハンドラー層でイベントを受け取り、BackgroundTasks に追加する。
+UseCase を HTTP 非依存に保つため、`BackgroundTasks` は UseCase に渡さない。ハンドラー層で結果を受け取り、そこで BackgroundTasks にタスクを追加する。
 
 ```python
 # ✅ UseCase は BackgroundTasks を知らない

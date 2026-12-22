@@ -112,7 +112,7 @@ verify_hmac_signature(
 | API クライアント認証 | `Authorization: Bearer <token>` | `BearerTokenMiddleware` |
 | Webhook 署名検証 | リクエストボディ + シークレット | `verify_hmac_signature()` |
 
-Webhook エンドポイントは `BearerTokenMiddleware` の `exclude_paths` に加えて、
+Webhook エンドポイントは `BearerTokenMiddleware` の `exclude_paths` に追加し、
 自前の署名検証を行う。ミドルウェアでは raw body を読む関係で `BearerTokenMiddleware` は使用できない。
 
 ```python

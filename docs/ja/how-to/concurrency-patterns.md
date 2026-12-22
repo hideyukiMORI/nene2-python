@@ -38,7 +38,7 @@ async def execute(self, input_: ListNotesInput) -> ListNotesOutput:
 
 ## threading（FT188）
 
-GIL 下では CPU 並列化には不向きだが、**ブロッキング I/O を async 化しないレガシー API** との橋渡しに有効。
+GIL 下では CPU 並列化には不向きだが、**ブロッキング I/O が async 化されていないレガシー API** との橋渡しに有効。
 
 - `threading.Lock` / `asyncio.Lock` — 共有状態の保護
 - `ThreadPoolExecutor` — 同期関数のオフロード（FT191 と組み合わせ）

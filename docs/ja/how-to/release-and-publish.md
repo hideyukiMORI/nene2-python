@@ -58,7 +58,7 @@ import 可能、配布物は `src/nene2` のみ（`example`/`tests` は
 
 ## 補足
 
-- **バージョン管理**: `pyproject.toml` の `version` が真実の源で、FT / 機能 / 修正 PR
+- **バージョン管理**: `pyproject.toml` の `version` が信頼できる唯一の情報源で、FT / 機能 / 修正 PR
   ごとに更新する。Git `v*` タグはリリース時に選択的に作成（publish はタグ時のみ発火）
   するため、pyproject がタグより先行する。
 - **CHANGELOG の粒度**: 版ごとの一行サマリーは
