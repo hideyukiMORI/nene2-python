@@ -1,6 +1,6 @@
 # How-to: FastAPI Depends-Muster
 
-So verwenden Sie FastAPIs `Depends()` und die Konvention, sich auf den `Annotated`-Stil zu standardisieren.
+So verwenden Sie FastAPIs `Depends()` – mit der Konvention, einheitlich den `Annotated`-Stil zu nutzen.
 
 ---
 
@@ -20,7 +20,7 @@ def handler(
 ) -> JSONResponse: ...
 ```
 
-**Empfohlen: Standardisieren Sie auf den `Annotated`-Stil (Stil B).**
+**Empfohlen: Verwenden Sie einheitlich den `Annotated`-Stil (Stil B).**
 
 ---
 
@@ -72,7 +72,7 @@ def list_items(
 
 ## 4. Benutzerdefinierter Filter + Paginierung
 
-Wenn mehrere `Depends()`-Parameter kombiniert werden, standardisieren Sie alle auf den `Annotated`-Stil.
+Wenn mehrere `Depends()`-Parameter kombiniert werden, verwenden Sie für alle einheitlich den `Annotated`-Stil.
 
 ```python
 from dataclasses import dataclass

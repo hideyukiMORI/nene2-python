@@ -27,7 +27,7 @@ def create_user(body: CreateUserBody, background_tasks: BackgroundTasks) -> JSON
 
 ## 2. EventBus-Muster: Domain-Events aus dem UseCase veröffentlichen
 
-Ein Muster, bei dem der UseCase Events veröffentlicht und Handler sich abonnieren. Der UseCase hat kein HTTP-Wissen (keine BackgroundTasks).
+Ein Muster, bei dem der UseCase Events veröffentlicht und Handler diese abonnieren. Der UseCase hat kein HTTP-Wissen (keine BackgroundTasks).
 
 ```python
 from dataclasses import dataclass
@@ -97,7 +97,7 @@ def create_user(
 
 ## 4. Events in Tests verifizieren
 
-In Tests wartet der Abschluss nicht auf BackgroundTasks — unter TestClient läuft es synchron und sofort.
+In Tests müssen Sie nicht auf den Abschluss der BackgroundTasks warten — unter TestClient laufen sie synchron und sofort.
 
 ```python
 # unter TestClient läuft BackgroundTasks synchron, bevor die Antwort zurückkommt

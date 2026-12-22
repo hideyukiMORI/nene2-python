@@ -30,7 +30,7 @@ def create_order(
 
 ## 2. Vom UseCase trennen
 
-Um den UseCase HTTP-unabhängig zu halten, übergeben Sie `BackgroundTasks` nicht an ihn. Empfangen Sie das Ereignis in der Handler-Schicht und fügen Sie es dort zu BackgroundTasks hinzu.
+Um den UseCase HTTP-unabhängig zu halten, übergeben Sie `BackgroundTasks` nicht an ihn. Nehmen Sie das Ergebnis in der Handler-Schicht entgegen und fügen Sie die Aufgabe dort zu BackgroundTasks hinzu.
 
 ```python
 # ✅ der UseCase weiß nichts von BackgroundTasks
@@ -55,7 +55,7 @@ def create_order(
 
 ## 3. Verhalten unter TestClient
 
-Unter `TestClient` läuft `BackgroundTasks` synchron **bevor** die Antwort zurückgegeben wird.
+Unter `TestClient` läuft `BackgroundTasks` synchron, **bevor** die Antwort zurückgegeben wird.
 
 ```python
 executed: list[str] = []
@@ -75,7 +75,7 @@ In der Produktion läuft es asynchron (nach der Antwort); beachten Sie, dass es 
 
 ## 4. Ein Fehler verursacht keinen 500-Fehler
 
-Wenn innerhalb eines `BackgroundTasks`-Tasks eine Ausnahme ausgelöst wird, wurde die Antwort bereits gesendet, daher wird sie kein 500 mehr. Der Fehler wird protokolliert.
+Wenn innerhalb eines `BackgroundTasks`-Tasks eine Ausnahme ausgelöst wird, wurde die Antwort bereits gesendet, daher entsteht daraus kein 500-Fehler mehr. Der Fehler wird protokolliert.
 
 ```python
 def risky_task() -> None:

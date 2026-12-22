@@ -143,7 +143,7 @@ async def list_notes() -> JSONResponse:
     return JSONResponse(...)
 ```
 
-**Lösung 2: Einen `def`-(synchronen) Handler verwenden**
+**Lösung 2: Einen synchronen `def`-Handler verwenden**
 
 Wenn Sie eine synchrone DB verwenden, machen Sie den Handler nicht `async def`. FastAPI führt ihn automatisch in einem Thread-Pool aus.
 

@@ -200,7 +200,7 @@ app.add_middleware(
 
 #### `add_middleware`-Argumente
 
-Starlette wendet Middleware in **umgekehrter Registrierungsreihenfolge** an — die zuletzt registrierte wird zur äußersten Schicht. Registrieren Sie `ErrorHandlerMiddleware` zuerst, damit sie alle Ausnahmen von jeder anderen Middleware abfängt.
+Starlette wendet Middleware in **umgekehrter Registrierungsreihenfolge** an — die zuletzt registrierte wird zur äußersten Schicht. Registrieren Sie `ErrorHandlerMiddleware` zuerst, damit sie die innerste Schicht bildet und alle unbehandelten Ausnahmen aus den Route-Handlern abfängt.
 
 | Middleware | Keyword-Argumente | Standard |
 |---|---|---|
@@ -211,7 +211,7 @@ Starlette wendet Middleware in **umgekehrter Registrierungsreihenfolge** an — 
 | `RequestSizeLimitMiddleware` | `max_bytes: int` | `1_048_576` (1 MiB) |
 | `ThrottleMiddleware` | `limit: int`, `window: int` | `60`, `60` |
 
-`ThrottleMiddleware` hat kein `enabled`-Flag — verwenden Sie `if settings.throttle_enabled:` zum Deaktivieren.
+`ThrottleMiddleware` hat kein `enabled`-Flag — umschließen Sie die Registrierung mit `if settings.throttle_enabled:`, um sie optional zu machen.
 
 > **Hinweis — `X-Forwarded-For`-Spoofing**: Der Rate-Limit-Schlüssel wird aus dem ersten Eintrag des `X-Forwarded-For`-Headers abgeleitet, den Clients fälschen können. In der Produktion platzieren Sie die Anwendung immer hinter einem vertrauenswürdigen Reverse-Proxy (nginx, Caddy, AWS ALB, usw.), der `X-Forwarded-For` umschreibt, bevor die Anfrage die App erreicht. Einzelheiten finden Sie in [ADR-0006](../adr/0006-rate-limiting.md).
 
@@ -246,7 +246,7 @@ if settings.cors_enabled:
     )
 ```
 
-> **CORS + Auth-Regel**: Registrieren Sie `CORSMiddleware` immer *nach* Auth-Middleware. In Starletttes umgekehrter Reihenfolge bedeutet "zuletzt registriert = äußerste", dass CORS Auth umschließt, sodass Browser-Preflight-Anfragen (`OPTIONS`) vor der Authentifizierung behandelt werden.
+> **CORS + Auth-Regel**: Registrieren Sie `CORSMiddleware` immer *nach* Auth-Middleware. In Starlettes umgekehrter Reihenfolge bedeutet "zuletzt registriert = äußerste", dass CORS Auth umschließt, sodass Browser-Preflight-Anfragen (`OPTIONS`) vor der Authentifizierung behandelt werden.
 
 ### `setup_middlewares()`
 
@@ -301,7 +301,7 @@ Strukturelle Verträge für benutzerdefinierte Verifizierer und Aussteller (z. B
 
 ### `TokenVerificationException`
 
-Lösen Sie dies aus einem Verifizierer aus, um einen ungültigen Token zu signalisieren. `BearerTokenMiddleware` ordnet es `401 Unauthorized` zu.
+Lösen Sie diese Ausnahme in einem Verifizierer aus, um einen ungültigen Token zu signalisieren. `BearerTokenMiddleware` ordnet sie `401 Unauthorized` zu.
 
 ### `CompositeAuthMiddleware`
 
@@ -351,7 +351,7 @@ executor.write("INSERT INTO notes (title, body) VALUES (:t, :b)", {"t": "t", "b"
 |---|---|
 | `INSERT` mit `AUTOINCREMENT` / `SERIAL` | `lastrowid` — der Primärschlüssel der neuen Zeile (immer > 0) |
 | `INSERT` ohne Auto-PK oder Multi-Row-`INSERT` | `rowcount` — Anzahl der eingefügten Zeilen |
-| `UPDATE` / `DELETE` | `rowcount` — betroffene Zeilen (0 wenn nichts zutraf) |
+| `UPDATE` / `DELETE` | `rowcount` — betroffene Zeilen (0, wenn nichts zutraf) |
 
 ### `SqlAlchemyTransactionManager`
 

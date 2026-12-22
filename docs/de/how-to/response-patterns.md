@@ -2,7 +2,7 @@
 
 Muster für Antworten mit FastAPI + nene2.
 
-**Der Standard ist "eine Instanz des Antwortmodells zurückgeben"** (§1). Sie geben `JSONResponse` nur in Sonderfällen von Hand zurück — benutzerdefinierter Status / Header / Streaming / Mischen von Erfolg und Fehler (§3 und folgende). Die Referenzimplementierung `src/example/*/handler.py` verwendet einheitlich Ersteres.
+**Der Standard ist "eine Instanz des Antwortmodells zurückgeben"** (§1). Sie geben `JSONResponse` nur in Sonderfällen von Hand zurück — benutzerdefinierter Status / Header / Streaming / Mischen von Erfolg und Fehler (§3 und folgende). Die Referenzimplementierung `src/example/*/handler.py` verwendet durchgängig das Standardmuster.
 
 ---
 
@@ -28,7 +28,7 @@ async def get_note(note_id: int) -> NoteResponse:
     return NoteResponse(note_id=note_id, title="Hello")
 ```
 
-> ⚠️ Auch wenn `response_model` gesetzt ist, **überspringt das direkte Zurückgeben einer `JSONResponse` die Validierung ihres Inhalts** (`response_model` wird nur für die OpenAPI-Schema-Generierung verwendet; der Body wird so gesendet wie er ist). Geben Sie für normale Routen die Modell-Instanz zurück, damit die Validierung greift. Verwenden Sie `JSONResponse` nur für die Sonderfälle in §3 und folgendem. CLAUDE.md schreibt außerdem vor: "declare `response_model`; no `Any` returns."
+> ⚠️ Auch wenn `response_model` gesetzt ist, **überspringt das direkte Zurückgeben einer `JSONResponse` die Validierung ihres Inhalts** (`response_model` wird nur für die OpenAPI-Schema-Generierung verwendet; der Body wird so gesendet, wie er ist). Geben Sie für normale Routen die Modell-Instanz zurück, damit die Validierung greift. Verwenden Sie `JSONResponse` nur für die Sonderfälle in §3 und folgendem. CLAUDE.md schreibt außerdem vor: "declare `response_model`; no `Any` returns."
 
 ---
 
@@ -49,7 +49,7 @@ class NoteResponse(BaseModel):
     title: str = Field(description="Title")
 ```
 
-**Warum zwei?** Ein `dataclass` ist ein Wertobjekt, das Domain-Invarianten ausdrückt; ein Pydantic-`BaseModel` ist die HTTP-Grenz-Serialisierungs-/Schema-Definition. Sie haben unterschiedliche Verantwortlichkeiten.
+**Warum zwei?** Ein `dataclass` ist ein Wertobjekt, das Domain-Invarianten ausdrückt; ein Pydantic-`BaseModel` ist die Definition von Serialisierung und Schema an der HTTP-Grenze. Sie haben unterschiedliche Verantwortlichkeiten.
 
 Wandeln Sie explizit im Handler um und **geben Sie die Modell-Instanz zurück** (das Standardmuster aus §1):
 
@@ -78,7 +78,7 @@ def get_note(note_id: int) -> JSONResponse:
 
 ## 4. Der `response: Response`-Parameter ist inkompatibel mit JSONResponse
 
-Das Hinzufügen von Headern über FastAPIs `response: Response`-Parameter und das direkte Zurückgeben einer `JSONResponse` **kann nicht kombiniert werden**.
+Das Hinzufügen von Headern über FastAPIs `response: Response`-Parameter und das direkte Zurückgeben einer `JSONResponse` **lassen sich nicht kombinieren**.
 
 ```python
 # ❌ über response: Response gesetzte Header werden in einer JSONResponse nicht reflektiert

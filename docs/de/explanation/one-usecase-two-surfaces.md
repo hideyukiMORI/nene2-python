@@ -41,7 +41,7 @@ Derselbe `CreateNoteUseCase`, dasselbe `CreateNoteInput`, dasselbe Repository �
 - Eine über HTTP `POST /examples/notes` erstellte Notiz ist über das MCP-Tool `get_note` lesbar,
 - Beide Schreibvorgänge landen in einem Store.
 
-Dies sichert das Alleinstellungsmerkmal als Regressionstest — wenn die beiden Oberflächen jemals auseinanderdriften, schlägt die CI fehl.
+Als Regressionstest sichert dies das Alleinstellungsmerkmal ab — wenn die beiden Oberflächen jemals auseinanderdriften, schlägt die CI fehl.
 
 ## Was geteilt wird und was nicht
 
@@ -51,13 +51,13 @@ Die Trennlinie ist **Domänenregel vs. Transportmechanik**. Alles, was für eine
 |---|---|---|
 | Längenbeschränkungen (`max_length`), Nicht-Leer | `CreateNoteInput.__post_init__` in `use_case.py` | **Ja** |
 | Erstellen/Lesen/Aktualisieren/Löschen-Logik, Not-found-Semantik | UseCase + Entity | **Ja** |
-| Anfrage-Parsing, Argument-Form/Typen | Pydantic-Body (HTTP) / FastMCP-Signatur (MCP) | Jede Oberfläche selbst |
+| Anfrage-Parsing, Argument-Form/Typen | Pydantic-Body (HTTP) / FastMCP-Signatur (MCP) | Je Oberfläche eigen |
 | Authentifizierung, CORS, Throttling | Middleware in `app.py` | Nein |
 | Paginierungs-Parsing, RFC 9457-Fehlerformatierung | HTTP-Schicht | Nein |
 
 Der HTTP-`CreateNoteBody` spiegelt `max_length` über dieselbe `MAX_NOTE_TITLE_LENGTH`-Konstante — sodass das Limit einmal deklariert, in OpenAPI dokumentiert *und* in der Domain für den MCP-Pfad durchgesetzt wird.
 
-Dies ist das **API-first / dünne-HTTP-Schicht**-Prinzip in Aktion: Die Kante passt jedes Protokoll an, das Zentrum hält die Domäne. Die praktische Regel für Implementierer:
+Dies ist das **API-first / dünne-HTTP-Schicht**-Prinzip in Aktion: Der Rand adaptiert das jeweilige Protokoll, im Zentrum liegt die Domäne. Die praktische Regel für Implementierer:
 
 > Wenn eine Regel für **beide** Oberflächen gelten muss, legen Sie sie in den UseCase oder die Entity — nicht in den Handler. Eine Prüfung, die nur im HTTP-Handler lebt, schützt das MCP-Tool **nicht**. (Genau deshalb wurden die Längen- und Nicht-Leer-Prüfungen in die Input-DTOs verschoben — siehe Paritätstests.)
 

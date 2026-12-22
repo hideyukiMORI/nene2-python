@@ -124,7 +124,7 @@ def make_tag_router(create_use_case: CreateTagUseCase, ...) -> APIRouter:
 
 ## Schritt 6: In app.py einbinden
 
-Fügen Sie den router in `src/example/app.py` hinzu.
+Fügen Sie den Router in `src/example/app.py` hinzu.
 
 ```python
 app.include_router(make_tag_router(
@@ -145,7 +145,7 @@ def test_create_tag() -> None:
 
 ## Fertig
 
-Die Tag-Domain, die Sie soeben erstellt haben, entspricht der Comment-Domain unter `src/example/comment/`.
+Die Tag-Domain, die Sie soeben erstellt haben, folgt demselben Muster wie die Comment-Domain unter `src/example/comment/`.
 Die vollständige Referenzimplementierung finden Sie unter `src/example/tag/`.
 
 ## Nächste Schritte

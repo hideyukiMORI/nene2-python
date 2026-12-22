@@ -7,7 +7,7 @@ Alle Einstellungen werden von `AppSettings` (Pydantic Settings) verwaltet und k�
 | Variable | Standard | Beschreibung |
 |---|---|---|
 | `APP_ENV` | `local` | Laufzeitumgebung: `local` / `test` / `production` |
-| `APP_DEBUG` | `false` | Ausnahme-Meldungen in 500-Antworten einschließen wenn `true` |
+| `APP_DEBUG` | `false` | Ausnahme-Meldungen in 500-Antworten einschließen, wenn `true` |
 | `APP_NAME` | `nene2-python` | Anwendungsname |
 
 ## Sicherheit
@@ -42,7 +42,7 @@ Verwendet einen Festfenster-Algorithmus mit Client-IP-Schlüssel. Das Überschre
 | Variable | Standard | Beschreibung |
 |---|---|---|
 | `CORS_ENABLED` | `false` | CORS-Middleware aktivieren |
-| `CORS_ORIGINS` | `[]` | Erlaubte Origins (kommagetrennt) |
+| `CORS_ORIGINS` | `[]` | Erlaubte Origins (JSON-Array) |
 | `CORS_ALLOW_CREDENTIALS` | `false` | Credentials erlauben |
 | `CORS_ALLOW_METHODS` | `GET,POST,PUT,DELETE,OPTIONS` | Erlaubte Methoden |
 | `CORS_ALLOW_HEADERS` | `*` | Erlaubte Header |

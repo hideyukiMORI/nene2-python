@@ -3,7 +3,7 @@
 ## Pythons Decimal akzeptiert Unicode-Fullwidth-Ziffern
 
 `decimal.Decimal()` interpretiert Unicode-Fullwidth-Ziffern (U+FF10–U+FF19:
-０１２３４５６７８９) als Zahlen direkt. Wenn ein Benutzer Fullwidth-Ziffern über
+０１２３４５６７８９) direkt als Zahlen. Wenn ein Benutzer Fullwidth-Ziffern über
 eine HTTP-API einsendet, können sie **direkt durch ein Pydantic-`str`-Feld durchkommen**.
 
 ```python
@@ -15,7 +15,7 @@ Decimal("１.５")   # → Decimal('1.5')
 
 ## Problem: Unerwartete Eingaben können durchkommen
 
-In einer Finanzberechnungs-API, die `price: str = Field(...)` deklariert, wird bei einem Client-Eingang von `"１０００"` dies als `Decimal("１０００")` → `Decimal('1000')` verarbeitet. Das ist an sich kein Fehler, aber **wenn Sie normalisierte Eingabe benötigen** (Logging, DB-Speicherung, usw.), führen Sie Unicode-Normalisierung vor der Verarbeitung durch.
+In einer Finanzberechnungs-API, die `price: str = Field(...)` deklariert, wird eine Client-Eingabe von `"１０００"` als `Decimal("１０００")` → `Decimal('1000')` verarbeitet. Das ist an sich kein Fehler, aber **wenn Sie normalisierte Eingabe benötigen** (Logging, DB-Speicherung, usw.), führen Sie Unicode-Normalisierung vor der Verarbeitung durch.
 
 ```python
 import unicodedata
@@ -55,4 +55,4 @@ class PriceRequest(BaseModel):
 
 ## Verwandtes Issue
 
-- [FT176] #500: Das Verhalten der Fullwidth-Unicode-Zifferakzeptanz von `parse_decimal_safe()` dokumentieren
+- [FT176] #500: Dokumentieren, dass `parse_decimal_safe()` Fullwidth-Unicode-Ziffern akzeptiert

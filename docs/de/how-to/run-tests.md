@@ -42,7 +42,7 @@ tests/
 
 ### UseCase-Unit-Tests
 
-Keine Datenbank, kein HTTP — verwenden InMemory-Repositories. Am schnellsten.
+Keine Datenbank, kein HTTP — sie verwenden InMemory-Repositories. Am schnellsten.
 
 ```python
 def test_create_note() -> None:
@@ -66,7 +66,7 @@ def test_save_and_find(repo) -> None:
 
 ### HTTP-Integrationstests
 
-Verwenden FastAPIs `TestClient`. Testet den vollständigen Stack von HTTP bis Repository.
+Sie verwenden FastAPIs `TestClient` und testen den vollständigen Stack von HTTP bis Repository.
 
 ```python
 def test_create_note_returns_201() -> None:
@@ -103,7 +103,7 @@ engine = create_engine(
 
 `StaticPool` garantiert, dass alle logischen Verbindungen dieselbe zugrunde liegende SQLite-Verbindung teilen, sodass in einer Operation erstellte Tabellen in der nächsten sichtbar sind.
 
-**SQLite-Fremdschlüssel-Durchsetzung**: SQLite deaktiviert Fremdschlüssel-Constraints standardmäßig. Aktivieren Sie sie mit `PRAGMA foreign_keys=ON` direkt nach dem Erstellen des Motors:
+**SQLite-Fremdschlüssel-Durchsetzung**: SQLite deaktiviert Fremdschlüssel-Constraints standardmäßig. Aktivieren Sie sie mit `PRAGMA foreign_keys=ON` direkt nach dem Erstellen der Engine:
 
 ```python
 from sqlalchemy import text
@@ -112,7 +112,7 @@ with engine.begin() as conn:
     conn.execute(text("PRAGMA foreign_keys=ON"))
 ```
 
-Mit `StaticPool` gilt ein Aufruf für die einzelne gemeinsame Verbindung, sodass alle nachfolgenden Operationen FK-Constraints durchgesetzt sehen.
+Mit `StaticPool` gilt ein Aufruf für die einzelne gemeinsame Verbindung, sodass FK-Constraints für alle nachfolgenden Operationen durchgesetzt werden.
 
 ## structlog-Ausgabe mit caplog erfassen
 
@@ -124,7 +124,7 @@ from nene2.log import configure_for_testing
 configure_for_testing()
 ```
 
-Dann Assertions auf Nachrichtenstrings in Tests:
+Prüfen Sie dann in den Tests die Nachrichtenstrings mit Assertions:
 
 ```python
 def test_handler_logs(caplog: pytest.LogCaptureFixture) -> None:
@@ -159,8 +159,8 @@ r = client.request("DELETE", "/items/bulk", json={"ids": [1, 2]})
 
 | Bereich | Ziel |
 |---|---|
-| Gesamt | ≥ 80% (CI erzwungen via `pytest --cov-fail-under=80`) |
-| UseCase / Domain | ≥ 90% (CI erzwungen für `example/*/use_case.py`, `entity.py`, `async_use_case.py`) |
+| Gesamt | ≥ 80% (in der CI erzwungen via `pytest --cov-fail-under=80`) |
+| UseCase / Domain | ≥ 90% (in der CI erzwungen für `example/*/use_case.py`, `entity.py`, `async_use_case.py`) |
 
 Aktuelle Basis: **466 Tests**, ~93% Gesamtcoverage.
 
