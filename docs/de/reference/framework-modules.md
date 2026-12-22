@@ -353,6 +353,21 @@ executor.write("INSERT INTO notes (title, body) VALUES (:t, :b)", {"t": "t", "b"
 | `INSERT` ohne Auto-PK oder Multi-Row-`INSERT` | `rowcount` — Anzahl der eingefügten Zeilen |
 | `UPDATE` / `DELETE` | `rowcount` — betroffene Zeilen (0, wenn nichts zutraf) |
 
+Verwenden Sie `lastrowid`, um die Entity nach einem einzeiligen INSERT zu rekonstruieren:
+
+```python
+new_id = executor.write("INSERT INTO notes (title) VALUES (:title)", {"title": "Hello"})
+return Note(id=new_id, title="Hello")
+```
+
+Verwenden Sie `rowcount`, um eine fehlende Zeile bei UPDATE / DELETE zu erkennen:
+
+```python
+affected = executor.write("UPDATE notes SET title=:title WHERE id=:id", {"title": t, "id": pk})
+if affected == 0:
+    raise NoteNotFoundException(pk)
+```
+
 ### `SqlAlchemyTransactionManager`
 
 Verwaltet Transaktionen. Verwenden Sie `transactional()` statt manueller `begin/commit/rollback`-Aufrufe.
@@ -367,7 +382,67 @@ result = mgr.transactional(
 )
 ```
 
+#### `transactional()` mit dem Repository-Muster kombinieren
+
+Wenn ein UseCase mehrere Schreibvorgänge atomar ausführen muss, definieren Sie im Repository-Interface `_in_tx`-Varianten, die einen expliziten `executor` entgegennehmen. Der UseCase übergibt den an die Transaktion gebundenen Executor aus dem Callback an jede `_in_tx`-Methode.
+
+**Repository-Interface:**
+
+```python
+from nene2.database import DatabaseQueryExecutorInterface
+from abc import ABC, abstractmethod
+
+class AccountRepositoryInterface(ABC):
+    # Standardmethoden — verwenden self._executor (Auto-Commit)
+    @abstractmethod
+    def find_by_id(self, account_id: int) -> Account | None: ...
+
+    # _in_tx-Varianten — nur innerhalb eines transactional()-Callbacks aufrufen
+    @abstractmethod
+    def find_by_id_in_tx(
+        self, executor: DatabaseQueryExecutorInterface, account_id: int
+    ) -> Account | None: ...
+
+    @abstractmethod
+    def update_balance_in_tx(
+        self, executor: DatabaseQueryExecutorInterface, account_id: int, delta: int
+    ) -> None: ...
+```
+
+**UseCase (Beispiel einer atomaren Überweisung):**
+
+```python
+from nene2.database import DatabaseQueryExecutorInterface, DatabaseTransactionManagerInterface
+
+class TransferUseCase:
+    def __init__(
+        self,
+        transaction_manager: DatabaseTransactionManagerInterface,
+        account_repo: AccountRepositoryInterface,
+        transfer_repo: TransferRepositoryInterface,
+    ) -> None:
+        self._tx = transaction_manager
+        self._accounts = account_repo
+        self._transfers = transfer_repo
+
+    def execute(self, input_: TransferInput) -> Transfer:
+        def _run(executor: DatabaseQueryExecutorInterface) -> Transfer:
+            source = self._accounts.find_by_id_in_tx(executor, input_.from_account_id)
+            if source is None:
+                raise AccountNotFoundException(input_.from_account_id)
+            if source.balance_cents < input_.amount_cents:
+                raise InsufficientBalanceException(...)
+
+            self._accounts.update_balance_in_tx(executor, input_.from_account_id, -input_.amount_cents)
+            self._accounts.update_balance_in_tx(executor, input_.to_account_id, input_.amount_cents)
+            return self._transfers.create_in_tx(executor, input_.from_account_id, input_.to_account_id, input_.amount_cents)
+
+        return self._tx.transactional(_run)
+```
+
 `transactional()` verwendet intern `engine.begin()` — jede Ausnahme innerhalb des Callbacks löst einen automatischen Rollback aus.
+
+**Testen mit InMemory:** Implementieren Sie `DatabaseTransactionManagerInterface` so, dass der Callback direkt mit einem No-op-Executor aufgerufen wird. Die `_in_tx`-Methoden des InMemory-Repositorys ignorieren den Executor und arbeiten auf ihrem In-Memory-Speicher.
 
 ### `DatabaseHealthCheck`
 

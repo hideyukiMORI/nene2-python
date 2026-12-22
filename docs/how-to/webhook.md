@@ -121,12 +121,12 @@ signature verification. Because webhooks are authenticated by a signature over t
 `BearerTokenMiddleware` can't be used for them.
 
 ```python
-from nene2.middleware import BearerTokenMiddleware
+from nene2.auth import BearerTokenMiddleware
 
 app.add_middleware(
     BearerTokenMiddleware,
     verifier=token_verifier,
-    exclude_paths=["/webhooks/"],  # exclude webhook endpoints
+    exclude_paths=["/webhooks/github"],  # exact paths of the webhook endpoints
 )
 ```
 

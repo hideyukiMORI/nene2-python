@@ -149,6 +149,15 @@ def _build_repository(cfg: AppSettings) -> BookRepositoryInterface:
 ```
 
 > Kapseln Sie den if/else-Zweig in einer Hilfsfunktion wie `_build_repository()`, die den Interface-Typ zurückgibt. Das ist sauberer als das Deklarieren von `repo: BookRepositoryInterface` vor einem if/else-Block in `create_app()` — beide Ansätze erfüllen `mypy --strict`, aber der Helfer hält `create_app()` lesbar.
+>
+> Wenn Sie eine Inline-Verzweigung bevorzugen, deklarieren Sie zuerst den Typ:
+> ```python
+> repo: BookRepositoryInterface
+> if cfg.db_adapter == "sqlite":
+>     repo = SqlAlchemyBookRepository(executor)
+> else:
+>     repo = InMemoryBookRepository()
+> ```
 
 > `StaticPool` ist für SQLite-In-Memory-Datenbanken (`DB_NAME=:memory:`) erforderlich, um zu verhindern, dass SQLAlchemy mehrere Verbindungen öffnet — von denen jede eine leere Datenbank sehen würde. Dateibasiertes SQLite und andere Adapter benötigen es nicht.
 
@@ -178,6 +187,8 @@ if affected == 0:
     raise BookNotFoundException(book_id)
 ```
 
+> `lastrowid` ist bei einzeiligen INSERTs unter SQLite, MySQL und PostgreSQL garantiert ein positives `int`. Bei mehrzeiligen INSERTs oder wenn die Tabelle keine `AUTOINCREMENT`- / `SERIAL`-Spalte hat, ist der Wert `0` — vermeiden Sie diese Muster, wenn Sie die ID zurückbekommen müssen.
+
 ---
 
 ## 4. Entities mit `datetime`-Feldern
@@ -193,6 +204,12 @@ SQLite speichert `CURRENT_TIMESTAMP` als **einfachen String** (`"2026-05-20 12:3
 | SQLite | `"2026-05-20 12:34:56"` (str) | `datetime(…, tzinfo=UTC)` |
 | MySQL/PostgreSQL | naives `datetime`-Objekt | `datetime(…, tzinfo=UTC)` |
 | MySQL/PostgreSQL | zeitzonenbehaftetes `datetime`-Objekt | unverändert |
+
+### Schema
+
+```python
+"created_at DATETIME DEFAULT CURRENT_TIMESTAMP"
+```
 
 ### SELECT-nach-INSERT-Muster
 
@@ -229,6 +246,37 @@ class SqlAlchemyPostRepository(PostRepositoryInterface):
         return _to_post(row)
 ```
 
+> Die Prüfung `if row is None: raise RuntimeError(...)` ist nötig, weil `fetch_one()` `dict | None` zurückgibt. Direkt nach dem INSERT kann die Zeile nicht tatsächlich `None` sein — die Prüfung dient dazu, den Typprüfer zufriedenzustellen. Verwenden Sie bevorzugt `RuntimeError` statt `assert`: `assert` wird durch `python -O` entfernt und in Nicht-Test-Code von der ruff-Regel S101 beanstandet.
+
+### InMemory-Repository mit datetime
+
+Das `InMemoryXxxRepository` sollte den Zeitstempel in Python erzeugen:
+
+```python
+from datetime import datetime, timezone
+
+def save(self, title: str, body: str) -> Post:
+    now = datetime.now(timezone.utc)
+    post = Post(id=self._next_id, title=title, body=body, created_at=now)
+    self._store[self._next_id] = post
+    self._next_id += 1
+    return post
+```
+
+### JSON-Serialisierung
+
+`datetime.isoformat()` ergibt bei einem datetime mit UTC-Zeitzone `"2026-05-20T12:34:56+00:00"`. Geben Sie den Wert im Antwort-Dict als String zurück:
+
+```python
+def _post_dict(post: Post) -> dict[str, object]:
+    return {
+        "id": post.id,
+        "title": post.title,
+        "body": post.body,
+        "created_at": post.created_at.isoformat(),   # "2026-05-20T12:34:56+00:00"
+    }
+```
+
 ---
 
 ## 5. Verschachtelte Ressourcen — Besitzervalidierung in DELETE
@@ -243,6 +291,8 @@ Bei verschachtelten Ressourcen (z. B. `DELETE /posts/{post_id}/comments/{comment
 async def delete_comment(post_id: int, comment_id: int) -> None:
     delete_use_case.execute(DeleteCommentInput(comment_id))  # post_id ungenutzt!
 ```
+
+Damit löscht `DELETE /posts/1/comments/5` den Kommentar 5 selbst dann, wenn er zu Post 2 gehört.
 
 ### Korrekt — Besitz im UseCase validieren
 
@@ -266,6 +316,8 @@ async def delete_comment(post_id: int, comment_id: int) -> None:
     delete_use_case.execute(DeleteCommentInput(post_id, comment_id))
 ```
 
+> Dasselbe Muster gilt für GET und PUT bei verschachtelten Ressourcen: Übergeben Sie `post_id` immer an den UseCase und prüfen Sie `comment.post_id == input_.post_id`.
+
 ---
 
 ## 6. `InMemoryXxxRepository` in Tests verwenden
@@ -287,13 +339,139 @@ def test_create_book() -> None:
     assert book.title == "Clean Code"
 ```
 
+Verwenden Sie für Tests des SQLAlchemy-Repositorys eine In-Memory-SQLite-Engine:
+
+```python
+from sqlalchemy import create_engine
+from sqlalchemy.pool import StaticPool
+from nene2.database import SqlAlchemyQueryExecutor
+from bookshelf.sqlalchemy_repository import SqlAlchemyBookRepository, ensure_schema
+
+def _make_repo() -> SqlAlchemyBookRepository:
+    engine = create_engine(
+        "sqlite+pysqlite:///:memory:",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    executor = SqlAlchemyQueryExecutor(engine)
+    ensure_schema(executor)
+    return SqlAlchemyBookRepository(executor)
+```
+
 ---
 
 ## 7. Atomare Mehrfach-Schreiboperationen mit `transactional()`
 
 Wenn ein UseCase atomar in mehrere Tabellen schreiben muss, verwenden Sie `SqlAlchemyTransactionManager.transactional()` zusammen mit `_in_tx`-Repository-Methoden.
 
-Detaillierte Dokumentation zu Transaktionsmustern finden Sie im [SQLAlchemy-Repository How-to](sqlalchemy-repository.md) (englische Originalversion) und in der [Framework-Modulreferenz](../reference/framework-modules.md).
+### `_in_tx`-Methoden im Interface definieren
+
+Fügen Sie eigene Methoden hinzu, die einen expliziten `executor`-Parameter entgegennehmen. Sie werden nur innerhalb eines `transactional()`-Callbacks aufgerufen — niemals außerhalb.
+
+```python
+from nene2.database import DatabaseQueryExecutorInterface
+from abc import ABC, abstractmethod
+
+class AccountRepositoryInterface(ABC):
+    @abstractmethod
+    def find_by_id(self, account_id: int) -> Account | None: ...
+
+    # _in_tx-Varianten — der Executor wird vom transactional()-Callback bereitgestellt
+    @abstractmethod
+    def find_by_id_in_tx(
+        self, executor: DatabaseQueryExecutorInterface, account_id: int
+    ) -> Account | None: ...
+
+    @abstractmethod
+    def update_balance_in_tx(
+        self, executor: DatabaseQueryExecutorInterface, account_id: int, delta_cents: int
+    ) -> None: ...
+```
+
+### `_in_tx`-Methoden im SQLAlchemy-Repository implementieren
+
+Die `_in_tx`-Methoden verwenden den übergebenen `executor` statt `self._executor`, sodass sie dieselbe Verbindung nutzen und an derselben Transaktion teilnehmen.
+
+```python
+class SqlAlchemyAccountRepository(AccountRepositoryInterface):
+    def __init__(self, executor: SqlAlchemyQueryExecutor) -> None:
+        self._executor = executor
+
+    def find_by_id(self, account_id: int) -> Account | None:
+        row = self._executor.fetch_one(
+            "SELECT id, name, balance_cents FROM accounts WHERE id = :id",
+            {"id": account_id},
+        )
+        return self._to_entity(row) if row else None
+
+    def find_by_id_in_tx(
+        self, executor: DatabaseQueryExecutorInterface, account_id: int
+    ) -> Account | None:
+        row = executor.fetch_one(
+            "SELECT id, name, balance_cents FROM accounts WHERE id = :id",
+            {"id": account_id},
+        )
+        return self._to_entity(row) if row else None
+
+    def update_balance_in_tx(
+        self, executor: DatabaseQueryExecutorInterface, account_id: int, delta_cents: int
+    ) -> None:
+        executor.write(
+            "UPDATE accounts SET balance_cents = balance_cents + :delta WHERE id = :id",
+            {"delta": delta_cents, "id": account_id},
+        )
+```
+
+### Den UseCase mit `SqlAlchemyTransactionManager` verbinden
+
+```python
+from nene2.database import SqlAlchemyTransactionManager
+
+engine = create_engine(cfg.db_url, connect_args={"check_same_thread": False})
+transaction_manager = SqlAlchemyTransactionManager(engine)
+
+transfer_use_case = TransferUseCase(transaction_manager, account_repo, transfer_repo)
+```
+
+### InMemory-`_in_tx` für Unit-Tests implementieren
+
+Die InMemory-Implementierung ignoriert den Executor — Operationen gehen direkt an den In-Memory-Speicher. `InMemoryTransactionManager` ruft den Callback sofort mit einem No-op-Executor auf.
+
+```python
+from nene2.database import DatabaseQueryExecutorInterface, DatabaseTransactionManagerInterface
+from collections.abc import Callable
+
+class InMemoryAccountRepository(AccountRepositoryInterface):
+    def find_by_id_in_tx(
+        self, executor: DatabaseQueryExecutorInterface, account_id: int
+    ) -> Account | None:
+        return self._accounts.get(account_id)
+
+    def update_balance_in_tx(
+        self, executor: DatabaseQueryExecutorInterface, account_id: int, delta_cents: int
+    ) -> None:
+        account = self._accounts[account_id]
+        self._accounts[account_id] = Account(
+            id=account.id, name=account.name, balance_cents=account.balance_cents + delta_cents
+        )
+
+class _NoOpExecutor(DatabaseQueryExecutorInterface):
+    def fetch_all(self, sql: str, params: dict[str, object] | None = None) -> list[dict[str, object]]:
+        return []
+    def fetch_one(self, sql: str, params: dict[str, object] | None = None) -> dict[str, object] | None:
+        return None
+    def write(self, sql: str, params: dict[str, object] | None = None) -> int:
+        return 0
+
+class InMemoryTransactionManager(DatabaseTransactionManagerInterface):
+    def transactional[T](self, callback: Callable[[DatabaseQueryExecutorInterface], T]) -> T:
+        return callback(_NoOpExecutor())
+    def begin(self) -> None: pass
+    def commit(self) -> None: pass
+    def rollback(self) -> None: pass
+```
+
+> **Rollback bei Ausnahmen**: `SqlAlchemyTransactionManager.transactional()` verwendet `engine.begin()` — jede Ausnahme innerhalb des Callbacks löst einen automatischen Rollback aus. Domain-Ausnahmen (`AccountNotFoundException` usw.) werden nach dem Rollback normal weitergereicht.
 
 ---
 
@@ -315,3 +493,56 @@ engine = create_engine(url, pool_pre_ping=True)
 ```
 
 `pool_pre_ping=True` wird für MySQL empfohlen — es testet die Verbindung vor der Verwendung, um Verbindungen abzufangen, die nach Ablauf des `wait_timeout` des Servers ungültig geworden sind.
+
+### Health-Check
+
+`DatabaseHealthCheck` erwartet einen **`SqlAlchemyQueryExecutor`**, nicht direkt die Engine:
+
+```python
+from nene2.database import DatabaseHealthCheck, SqlAlchemyQueryExecutor
+
+executor = SqlAlchemyQueryExecutor(engine)
+health = DatabaseHealthCheck(executor)   # ← Executor, nicht Engine
+
+app.add_api_route("/health", health.check, methods=["GET"])
+```
+
+### Typunterschied bei `CURRENT_TIMESTAMP`
+
+SQLite gibt `CURRENT_TIMESTAMP` als `str` zurück, MySQL als naives `datetime`-Objekt. Verwenden Sie `parse_db_datetime()` in `_to_entity()`, um beides transparent zu behandeln:
+
+```python
+from nene2.database import parse_db_datetime
+
+def _to_entity(row: dict[str, Any]) -> Product:
+    return Product(
+        id=int(row["id"]),
+        created_at=parse_db_datetime(row["created_at"]),  # funktioniert für SQLite und MySQL
+    )
+```
+
+### Docker-Compose-Beispiel
+
+```yaml
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: mydb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppass
+    ports:
+      - "3310:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uappuser", "-papppass"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      mysql:
+        condition: service_healthy
+```

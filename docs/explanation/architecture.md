@@ -62,9 +62,9 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 Requests pass through each middleware from outermost to innermost:
 
 ```
-BearerTokenMiddleware        Authentication (Bearer Token)
-ApiKeyAuthMiddleware         Authentication (API Key)
 CORSMiddleware               CORS
+ApiKeyAuthMiddleware         Authentication (API Key)
+BearerTokenMiddleware        Authentication (Bearer Token)
 ThrottleMiddleware           Rate limiting (fixed window)
 RequestSizeLimitMiddleware   Payload size enforcement
 RequestLoggingMiddleware     Structured request logging (structlog)

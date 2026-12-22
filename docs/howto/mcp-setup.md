@@ -61,7 +61,8 @@ Use `wsl` as the command to bridge them:
       ],
       "env": {
         "DB_ADAPTER": "sqlite",
-        "DB_NAME": "/home/<user>/nene2-python/data/nene2.db"
+        "DB_NAME": "/home/<user>/nene2-python/data/nene2.db",
+        "WSLENV": "DB_ADAPTER:DB_NAME"
       }
     }
   }
@@ -70,6 +71,7 @@ Use `wsl` as the command to bridge them:
 
 > All paths must be **WSL Linux paths** (e.g. `/home/user/...`), not Windows paths.
 > The `DB_NAME` must also be a Linux path so SQLite creates the file inside WSL.
+> `WSLENV` lists the variables that `wsl` passes into WSL; without it, `DB_ADAPTER` and `DB_NAME` do not reach the server.
 
 For a project installed via `uv add git+...` (not the nene2-python repo itself):
 

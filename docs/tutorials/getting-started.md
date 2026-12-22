@@ -33,12 +33,12 @@ Open `http://localhost:8080/docs` in your browser — Swagger UI is ready.
 
 ```bash
 # Create a note
-curl -X POST http://localhost:8080/notes \
+curl -X POST http://localhost:8080/examples/notes \
   -H "Content-Type: application/json" \
   -d '{"title": "My first note", "body": "Created with nene2-python"}'
 
 # List notes
-curl http://localhost:8080/notes
+curl http://localhost:8080/examples/notes
 ```
 
 ## 5. Run the tests
@@ -47,7 +47,7 @@ curl http://localhost:8080/notes
 uv run pytest
 ```
 
-All 167+ tests should pass.
+All tests should pass.
 
 ## Next steps
 

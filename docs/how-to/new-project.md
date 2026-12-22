@@ -16,7 +16,7 @@ uv init --name my-api --no-workspace
 
 ## 2. Add nene2 as a dependency
 
-Install from GitHub (stable, latest release):
+Install from GitHub (latest commit on the default branch):
 
 ```bash
 uv add "nene2-python @ git+https://github.com/hideyukiMORI/nene2-python.git"

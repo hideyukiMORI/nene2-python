@@ -130,7 +130,7 @@ Pass your verifier directly to `BearerTokenMiddleware`.
 
 ## Loading tokens from environment variables
 
-Use `LocalTokenVerifier.from_env()` to avoid writing the split-and-strip boilerplate every time:
+Use `LocalTokenVerifier.from_env()` to avoid writing the split-and-strip boilerplate every time. It reads a comma-separated list, not the JSON array that `AppSettings` expects:
 
 ```dotenv
 # .env

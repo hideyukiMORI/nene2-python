@@ -6,7 +6,7 @@ nene2-python は PHP 版 NENE2 と同一の設計思想を持ちます。
 
 ### API First
 
-JSON API と OpenAPI 契約を中心に据えます。DB 設計より先に API の形を定義します。静的な `openapi.yaml` は `uv run python src/scripts/export_openapi.py` でいつでも書き出せます。
+JSON API の契約と OpenAPI スキーマを、DB スキーマより先に定義します。静的な `openapi.yaml` は `uv run python src/scripts/export_openapi.py` でいつでも書き出せます。
 
 ### 薄い HTTP 層
 
@@ -14,7 +14,7 @@ HTTP Handler はビジネスロジックを持ちません。**parse → use-cas
 
 ### AI-readable
 
-明示的なディレクトリ構造、小さなクラス（150 行以下）、型付き境界により、LLM がコードベースを迷わずたどり、安心して変更できます。
+明示的なディレクトリ構造、小さなクラス（150 行以下）、型付きの境界により、LLM がコードベースを迷わずたどり、安心して変更できます。
 
 ### Security First
 
@@ -42,17 +42,15 @@ UseCase は HTTP・DB から独立しているため、MCP ツールとして直
 | `PHP-CS-Fixer` | `ruff format` | コードフォーマット |
 | `UseCaseInterface` | `nene2.use_case.UseCaseProtocol[I, O]` | 構造的サブタイピング |
 
-## Python 3.12+ 固有の選択
+## Python 版だけの機能
 
-| 用途 | 選択 | 理由 |
-|---|---|---|
-| 型エイリアス | `type X = list[str]` | PEP 695 — 新構文 |
-| ジェネリクス | `class Foo[T]` | PEP 695 — TypeVar 不要 |
-| 不変 VO | `dataclass(frozen=True, slots=True)` | メモリ効率 + 不変性 |
-| HTTP 検証 | Pydantic v2 BaseModel | 高速 + 型安全 |
-| SQL | SQLAlchemy Core | ORM なしで SQL を直接制御 |
-| ロギング | structlog | JSON / Console の両対応 |
-| MCP | mcp (Anthropic SDK) | FastMCP ラッパー |
+| 機能 | Python が優れている理由 |
+|---|---|
+| `AsyncUseCaseProtocol[I, O]` | PHP に相当するものがない — ネイティブなコルーチンのプロトコル |
+| OpenAPI の自動生成 | FastAPI が設定なしで Swagger UI / ReDoc を生成する |
+| ネイティブの async/await | FastAPI + uvicorn — 全体を通してノンブロッキング I/O |
+| MCP SDK | Anthropic の Python SDK がリファレンス実装である |
+| `mypy --strict` | 実用上、PHPStan level 8 より厳格 |
 
 ## ADR 一覧
 

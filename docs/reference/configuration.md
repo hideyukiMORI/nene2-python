@@ -44,8 +44,8 @@ Uses a fixed-window algorithm keyed on client IP. Exceeding the limit returns `4
 | `CORS_ENABLED` | `false` | Enable CORS middleware |
 | `CORS_ORIGINS` | `[]` | Allowed origins (JSON array) |
 | `CORS_ALLOW_CREDENTIALS` | `false` | Allow credentials |
-| `CORS_ALLOW_METHODS` | `GET,POST,PUT,DELETE,OPTIONS` | Allowed methods |
-| `CORS_ALLOW_HEADERS` | `*` | Allowed headers |
+| `CORS_ALLOW_METHODS` | `["GET","POST","PUT","DELETE","OPTIONS"]` | Allowed methods |
+| `CORS_ALLOW_HEADERS` | `["Content-Type","Authorization","X-Api-Key","X-Request-Id"]` | Allowed headers |
 
 > `CORS_ORIGINS=*` is **prohibited**. Always specify explicit origins.
 
@@ -61,7 +61,7 @@ Uses a fixed-window algorithm keyed on client IP. Exceeding the limit returns `4
 > **List fields require JSON array syntax in `.env`.**
 > Writing `BEARER_TOKENS=token-1` (plain string) causes a `JSONDecodeError` at startup.
 > Always use `BEARER_TOKENS=["token-1","token-2"]`.
-> The same applies to `API_KEYS` and `CORS_ORIGINS`.
+> The same applies to `API_KEYS`, `CORS_ORIGINS`, `CORS_ALLOW_METHODS`, and `CORS_ALLOW_HEADERS`.
 
 ## Database
 
@@ -70,7 +70,7 @@ Uses a fixed-window algorithm keyed on client IP. Exceeding the limit returns `4
 | `DB_ADAPTER` | `sqlite` | `sqlite` / `mysql` / `pgsql` |
 | `DB_NAME` | `:memory:` | SQLite file path or DB name |
 | `DB_HOST` | `localhost` | Database host (ignored for SQLite) |
-| `DB_PORT` | `3306` | Database port (ignored for SQLite) |
+| `DB_PORT` | `3306` | Database port (ignored for SQLite; set it to `5432` for `pgsql`) |
 | `DB_USER` | `""` | Database user (ignored for SQLite) |
 | `DB_PASSWORD` | `""` | Database password — stored as `SecretStr`, never logged |
 
