@@ -26,7 +26,7 @@ def handler(
 
 ## 2. SyntaxError beim Mischen der Stile
 
-Das Mischen von `= Depends(...)` und `Annotated[T, Depends()]` in derselben Funktion löst einen **SyntaxError** aus.
+Steht in derselben Funktion ein `Annotated[T, Depends()]`-Parameter hinter einem `= Depends(...)`-Parameter, löst das einen **SyntaxError** aus.
 
 ```python
 # ❌ SyntaxError: parameter without a default follows parameter with a default
@@ -42,7 +42,7 @@ def list_articles(
 ) -> JSONResponse: ...
 ```
 
-Als Python-Regel kann ein Parameter ohne Standardwert nicht auf einen mit Standardwert folgen. `Annotated[T, Depends()]` hat keinen Standardwert, daher kann er nicht nach `= Depends(...)` kommen.
+In Python darf ein Parameter ohne Standardwert nicht auf einen mit Standardwert folgen. `Annotated[T, Depends()]` hat keinen Standardwert und darf daher nicht nach `= Depends(...)` stehen.
 
 ---
 

@@ -56,7 +56,7 @@ async def get_user(
 
 ## DI für einen UseCase mit externen Abhängigkeiten
 
-Ein UseCase, der ein Repository oder einen externen Client benötigt, erhält diese ebenfalls über Depends injiziert.
+Benötigt ein UseCase ein Repository oder einen externen Client, injizieren Sie diese Abhängigkeit ebenfalls über Depends.
 
 ```python
 class FetchUserUseCase:
@@ -105,7 +105,7 @@ async def dashboard(
 
 ## Hinweis zu isinstance()
 
-`AsyncUseCaseProtocol` ist `@runtime_checkable`, aber `isinstance()` prüft nur das Vorhandensein eines `execute`-Attributs (unterscheidet nicht zwischen synchron und asynchron).
+`AsyncUseCaseProtocol` ist `@runtime_checkable`, aber `isinstance()` prüft nur das Vorhandensein eines `execute`-Attributs (und unterscheidet nicht zwischen synchron und asynchron).
 
 ```python
 # isinstance() gibt True auch für einen sync UseCase zurück (False Positive)
@@ -132,7 +132,7 @@ async def list_notes() -> JSONResponse:
     return JSONResponse(...)
 ```
 
-**Lösung 1: Im Thread-Pool mit `run_in_threadpool` ausführen**
+**Lösung 1: Mit `run_in_threadpool` in einem Thread-Pool ausführen**
 
 ```python
 from nene2.middleware import run_in_threadpool
@@ -145,7 +145,7 @@ async def list_notes() -> JSONResponse:
 
 **Lösung 2: Einen synchronen `def`-Handler verwenden**
 
-Wenn Sie eine synchrone DB verwenden, machen Sie den Handler nicht `async def`. FastAPI führt ihn automatisch in einem Thread-Pool aus.
+Wenn Sie eine synchrone DB verwenden, definieren Sie den Handler nicht als `async def`. FastAPI führt einen `def`-Handler automatisch in einem Thread-Pool aus.
 
 ```python
 # ✅ def-Handler + synchrone DB = kein Problem

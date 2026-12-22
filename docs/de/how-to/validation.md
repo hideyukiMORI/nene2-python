@@ -22,14 +22,14 @@ class ValidationCode(StrEnum):
 
 Ein `StrEnum`-Member:
 - kann direkt an den `ValidationError`-Konstruktor übergeben werden (typsicher)
-- serialisiert zu seinem String-Wert in JSON
+- wird in JSON als sein String-Wert serialisiert
 - ermöglicht IDE-Vervollständigung und statische Analyse
 
 ---
 
 ## 2. Mehrere Felder validieren
 
-Fehler in einer Liste akkumulieren und eine einzelne `ValidationException` auslösen.
+Sammeln Sie die Fehler in einer Liste und lösen Sie eine einzige `ValidationException` aus.
 
 ```python
 from nene2.validation import ValidationError, ValidationException
@@ -66,7 +66,7 @@ Beispielantwort (422):
 
 ## 3. Ein einzelnes Feld validieren
 
-`ValidationException.single()` löst in einer Zeile aus.
+Mit `ValidationException.single()` lösen Sie einen Fehler für ein einzelnes Feld in einer Zeile aus.
 
 ```python
 from nene2.validation import ValidationException
@@ -89,7 +89,7 @@ ValidationError("items.0.quantity", "Enter 1 or more", ValidationCode.OUT_OF_RAN
 
 ## 5. Ein @model_validator-Fehler hat das Feld "request"
 
-Wenn Sie `raise ValueError(...)` in einem Pydantic-`@model_validator(mode="after")` auslösen, ist `loc` ein leeres Tupel. nene2s `ValidationException`-Konvertierung ordnet dies `field: "request"` zu.
+Wenn Sie `raise ValueError(...)` in einem Pydantic-`@model_validator(mode="after")` verwenden, ist `loc` ein leeres Tupel. nene2s `ValidationException`-Konvertierung ordnet dies `field: "request"` zu.
 
 ```python
 class RegisterBody(BaseModel):
@@ -117,13 +117,13 @@ Beispielantwort (422):
 }
 ```
 
-Im Frontend behandeln Sie `field: "request"` als Fehler für das gesamte Formular und fügen den relevanten Feldnamen in den Fehlermeldungstext ein.
+Behandeln Sie `field: "request"` im Frontend als Fehler für das gesamte Formular. Nehmen Sie im Validator den betroffenen Feldnamen in den Fehlermeldungstext auf.
 
 ---
 
 ## 6. Integration mit ErrorHandlerMiddleware
 
-Das Hinzufügen von `nene2.middleware.ErrorHandlerMiddleware` zur App wandelt eine `ValidationException` automatisch in eine 422-Problem-Details-Antwort um.
+Wenn Sie `nene2.middleware.ErrorHandlerMiddleware` zur App hinzufügen, wird eine `ValidationException` automatisch in eine 422-Problem-Details-Antwort umgewandelt.
 
 ```python
 from nene2.middleware import ErrorHandlerMiddleware
@@ -136,7 +136,7 @@ app.add_middleware(ErrorHandlerMiddleware)
 
 ## 7. 400 bei Fehlern beim Dekodieren externer Eingaben zurückgeben
 
-Mit Pydantics `Query()` / `Body()` wird ein Typkonvertierungsfehler zu 422. Aber für Dinge, die Sie "als String empfangen und selbst dekodieren" — Cursor (Base64), Tokens, usw. — gibt `ErrorHandlerMiddleware` sie als 500 zurück, wenn Sie die Dekodierungsausnahme nicht abfangen.
+Mit Pydantics `Query()` / `Body()` wird ein Typkonvertierungsfehler zu 422. Bei Werten, die Sie als String empfangen und selbst dekodieren — Cursor (Base64), Tokens usw. —, gibt `ErrorHandlerMiddleware` dagegen einen 500-Fehler zurück, wenn Sie die Dekodierungsausnahme nicht abfangen.
 
 ```python
 from fastapi.responses import JSONResponse

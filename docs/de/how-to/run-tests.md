@@ -88,7 +88,7 @@ async def test_async_list_notes() -> None:
 
 ## In-Memory-SQLite für Integrationstests
 
-Bei Verwendung von `SqlAlchemyQueryExecutor` oder `SqlAlchemyTransactionManager` mit einer In-Memory-SQLite-Datenbank übergeben Sie immer `poolclass=StaticPool`. Ohne diese öffnet SQLAlchemy möglicherweise eine neue physische Verbindung, die eine leere Datenbank sieht.
+Bei Verwendung von `SqlAlchemyQueryExecutor` oder `SqlAlchemyTransactionManager` mit einer In-Memory-SQLite-Datenbank übergeben Sie immer `poolclass=StaticPool`. Ohne diese Angabe öffnet SQLAlchemy möglicherweise eine neue physische Verbindung, die eine leere Datenbank sieht.
 
 ```python
 from sqlalchemy import create_engine
@@ -137,7 +137,7 @@ def test_handler_logs(caplog: pytest.LogCaptureFixture) -> None:
 
 ## TestClient-HTTP-Methoden und der json-Parameter
 
-`TestClient`s `.get()`, `.post()`, `.put()`, `.patch()` akzeptieren den `json=`-Parameter, aber `.delete()` tut es nicht (`TypeError`). Wenn Sie DELETE mit einem Body senden müssen, verwenden Sie `.request()`.
+`TestClient`s `.get()`, `.post()`, `.put()`, `.patch()` akzeptieren den `json=`-Parameter, `.delete()` jedoch nicht (`TypeError`). Wenn Sie DELETE mit einem Body senden müssen, verwenden Sie `.request()`.
 
 ```python
 # ✅ GET/POST/PUT/PATCH können json= verwenden
@@ -151,7 +151,7 @@ r = client.delete("/items/bulk", json={"ids": [1, 2]})  # TypeError
 r = client.request("DELETE", "/items/bulk", json={"ids": [1, 2]})
 ```
 
-**Designhinweis**: Das Übergeben eines Request-Bodys an DELETE ist gemäß RFC 9110 "nicht empfohlen" (einige Server ignorieren es). Als Alternative zur Massenlöschung erwägen Sie auch das Muster `POST /items/bulk-delete`.
+**Designhinweis**: Das Übergeben eines Request-Bodys an DELETE ist gemäß RFC 9110 „nicht empfohlen“ (einige Server ignorieren ihn). Erwägen Sie für Massenlöschungen alternativ auch das Muster `POST /items/bulk-delete`.
 
 ---
 
@@ -173,4 +173,4 @@ uv run ruff format --check src/ tests/  # Formatprüfung
 uv run pip-audit --ignore-vuln PYSEC-2025-183  # Abhängigkeitsscan (entspricht CI)
 ```
 
-CI läuft auf **Python 3.12 und 3.14** (siehe `.github/workflows/ci.yml`).
+Die CI läuft mit **Python 3.12 und 3.14** (siehe `.github/workflows/ci.yml`).

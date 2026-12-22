@@ -20,7 +20,7 @@ parseaddr("bad @ format")              # → ("", "")
 
 ## An der HTTP-Grenze separat validieren
 
-Das Prüfen, ob der Rückgabewert von `parseaddr()` leer ist, **reicht nicht als Sicherheitsprüfung aus**. Validieren Sie von Benutzern angegebene Adressen mit Pydantics `EmailStr` oder einem regulären Ausdruck *bevor* Sie `parseaddr()` verwenden.
+Das Prüfen, ob der Rückgabewert von `parseaddr()` leer ist, **reicht nicht als Sicherheitsprüfung aus**. Validieren Sie von Benutzern angegebene Adressen mit Pydantics `EmailStr` oder einem regulären Ausdruck, *bevor* Sie das Ergebnis von `parseaddr()` verwenden.
 
 ```python
 import re

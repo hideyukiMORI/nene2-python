@@ -35,7 +35,7 @@ Sicherheitsheader, die bei Aktivierung hinzugefügt werden:
 | `THROTTLE_LIMIT` | `60` | Maximale Anfragen pro Zeitfenster |
 | `THROTTLE_WINDOW` | `60` | Zeitfenstergröße in Sekunden |
 
-Verwendet einen Festfenster-Algorithmus mit Client-IP-Schlüssel. Das Überschreiten des Limits gibt `429 Too Many Requests` mit einem `Retry-After`-Header zurück.
+Verwendet einen Festfenster-Algorithmus mit der Client-IP als Schlüssel. Bei Überschreitung des Limits wird `429 Too Many Requests` mit einem `Retry-After`-Header zurückgegeben.
 
 ## CORS
 
@@ -59,7 +59,7 @@ Verwendet einen Festfenster-Algorithmus mit Client-IP-Schlüssel. Das Überschre
 | `API_KEYS` | `[]` | Gültige API-Keys — JSON-Array-Format: `["key-1","key-2"]` |
 
 > **Listenfelder erfordern JSON-Array-Syntax in `.env`.**
-> Das Schreiben von `BEARER_TOKENS=token-1` (einfacher String) verursacht beim Start einen `JSONDecodeError`. Verwenden Sie immer `BEARER_TOKENS=["token-1","token-2"]`. Dasselbe gilt für `API_KEYS` und `CORS_ORIGINS`.
+> Die Angabe `BEARER_TOKENS=token-1` (einfacher String) führt beim Start zu einem `JSONDecodeError`. Verwenden Sie immer `BEARER_TOKENS=["token-1","token-2"]`. Dasselbe gilt für `API_KEYS` und `CORS_ORIGINS`.
 
 ## Datenbank
 
@@ -74,7 +74,7 @@ Verwendet einen Festfenster-Algorithmus mit Client-IP-Schlüssel. Das Überschre
 
 ### Generierte `db_url`
 
-`AppSettings.db_url` ist eine berechnete Eigenschaft, die aus den obigen Variablen aufgebaut wird. Die folgende Tabelle zeigt, welche URL für jeden Adapter + gängige `DB_NAME`-Werte generiert wird:
+`AppSettings.db_url` ist eine berechnete Eigenschaft, die aus den obigen Variablen aufgebaut wird. Die folgende Tabelle zeigt, welche URL für jeden Adapter mit gängigen `DB_NAME`-Werten generiert wird:
 
 | `DB_ADAPTER` | `DB_NAME` | Generierte `db_url` |
 |---|---|---|
@@ -84,7 +84,7 @@ Verwendet einen Festfenster-Algorithmus mit Client-IP-Schlüssel. Das Überschre
 | `mysql` | `mydb` | `mysql+pymysql://user:pass@localhost:3306/mydb` |
 | `pgsql` | `mydb` | `postgresql+psycopg2://user:pass@localhost:5432/mydb` |
 
-> Für SQLite-In-Memory-Datenbanken (`DB_NAME=:memory:`) übergeben Sie `poolclass=StaticPool` an `create_engine()`, damit alle Verbindungen dieselbe In-Process-Datenbank teilen. Einzelheiten finden Sie im [SQLAlchemy-Repository How-to](../how-to/sqlalchemy-repository.md).
+> Für SQLite-In-Memory-Datenbanken (`DB_NAME=:memory:`) übergeben Sie `poolclass=StaticPool` an `create_engine()`, damit alle Verbindungen dieselbe In-Process-Datenbank teilen. Einzelheiten finden Sie im [How-to zum SQLAlchemy-Repository](../how-to/sqlalchemy-repository.md).
 
 ## Beispiel `.env`
 
@@ -110,4 +110,4 @@ DB_USER=myuser
 DB_PASSWORD=supersecret
 ```
 
-> Committen Sie `.env.example` mit leeren Werten. Halten Sie die echte `.env` in `.gitignore`.
+> Committen Sie `.env.example` mit leeren Werten. Nehmen Sie die echte `.env` in `.gitignore` auf.

@@ -17,7 +17,7 @@ Notizen mit Paginierung auflisten.
 
 | Parameter | Typ | Standard | Beschreibung |
 |---|---|---|---|
-| `limit` | int | 20 | Maximale Ergebnisse (max. 100) |
+| `limit` | int | 20 | Maximale Anzahl der Ergebnisse (höchstens 100) |
 | `offset` | int | 0 | Anzahl der zu überspringenden Ergebnisse |
 
 **Antwort** `200 OK`
@@ -49,7 +49,7 @@ Eine Notiz erstellen.
 
 ### `GET /notes/{note_id}`
 
-Eine einzelne Notiz abrufen. Gibt `404` zurück, wenn nicht gefunden.
+Eine einzelne Notiz abrufen. Gibt `404` zurück, wenn sie nicht gefunden wird.
 
 ### `PUT /notes/{note_id}`
 
@@ -85,7 +85,7 @@ Eine Notiz löschen. Gibt `204 No Content` / `404 Not Found` zurück.
 
 ## Comments
 
-Kommentare sind unter einer Notiz verschachtelt.
+Kommentare sind einer Notiz untergeordnet.
 
 | Methode | Pfad | Beschreibung |
 |---|---|---|

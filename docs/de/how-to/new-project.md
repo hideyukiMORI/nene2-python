@@ -1,6 +1,6 @@
 # Ein neues Projekt mit nene2 starten
 
-Dieser Leitfaden führt Sie durch das Erstellen eines neuen Projekts, das nene2 als Abhängigkeit verwendet — kein Klon dieses Repositories.
+Dieser Leitfaden führt Sie durch das Erstellen eines neuen Projekts, das nene2 als Abhängigkeit verwendet — kein Klon dieses Repositorys.
 
 ## Voraussetzungen
 
@@ -137,7 +137,7 @@ app = create_app()
 
 > **Hinweis zur Middleware-Reihenfolge:** Starlettes `add_middleware` wendet Middleware in umgekehrter Registrierungsreihenfolge an — die zuletzt registrierte wird zur äußersten Schicht. Registrieren Sie `ErrorHandlerMiddleware` zuerst, damit sie die innerste Schicht bildet und unbehandelte Ausnahmen aus den Route-Handlern abfängt.
 
-> **CORS + Auth-Regel**: Registrieren Sie `CORSMiddleware` immer *nach* Auth-Middleware. In Starlettes umgekehrter Reihenfolge bedeutet "zuletzt registriert = äußerste", dass CORS Auth umschließt, sodass Browser-Preflight-Anfragen (`OPTIONS`) vor der Authentifizierung behandelt werden.
+> **CORS + Auth-Regel**: Registrieren Sie `CORSMiddleware` immer *nach* der Auth-Middleware. In Starlettes umgekehrter Reihenfolge bedeutet „zuletzt registriert = äußerste Schicht“, dass CORS Auth umschließt, sodass Browser-Preflight-Anfragen (`OPTIONS`) vor der Authentifizierung behandelt werden.
 
 ## 6. Entwicklungsserver starten
 
@@ -145,7 +145,7 @@ app = create_app()
 PYTHONPATH=src uv run uvicorn app:app --reload --port 8080
 ```
 
-Öffnen Sie `http://localhost:8080/docs` für Swagger UI.
+Öffnen Sie `http://localhost:8080/docs`, um die Swagger UI aufzurufen.
 
 ## 7. Tests ausführen
 

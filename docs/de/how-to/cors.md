@@ -62,7 +62,7 @@ app.add_middleware(
 )
 ```
 
-**Hinweis**: `add_middleware` ist LIFO, daher liegt `CORSMiddleware` ganz außen, wenn sie zuletzt hinzugefügt wird. Ein Aufruf nach `setup_middlewares()` lässt CORS außen laufen.
+**Hinweis**: `add_middleware` ist LIFO, daher liegt `CORSMiddleware` ganz außen, wenn sie zuletzt hinzugefügt wird. Wird sie nach `setup_middlewares()` hinzugefügt, bildet CORS die äußerste Schicht.
 
 ---
 

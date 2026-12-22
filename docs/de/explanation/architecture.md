@@ -25,7 +25,7 @@ nene2-python folgt der Clean Architecture. Abhängigkeiten fließen von außen n
 
 ### HTTP-Handler
 
-- **Einzelne Verantwortung**: Anfrage parsen, einen UseCase aufrufen, eine Antwort zurückgeben
+- **Eine einzige Verantwortung**: Anfrage parsen, einen UseCase aufrufen, eine Antwort zurückgeben
 - Verwendet Pydantic `BaseModel` zur Validierung des Anfrage-Bodys (nur an der HTTP-Grenze)
 - Enthält keine Domänenlogik
 - Wird über eine `make_xxx_router()`-Factory-Funktion bereitgestellt
@@ -39,11 +39,11 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 
 ### UseCase
 
-- **Einzelne Verantwortung**: eine Geschäftsregel implementieren
+- **Eine einzige Verantwortung**: eine Geschäftsregel implementieren
 - Eine Methode: `execute(input_: XxxInput) -> XxxOutput`
 - Kein `import fastapi`, kein `import sqlalchemy`
 - Ruft keine anderen UseCases auf
-- Mit `InMemoryRepository` allein testbar
+- Allein mit `InMemoryRepository` testbar
 
 ### RepositoryInterface
 

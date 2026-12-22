@@ -1,12 +1,12 @@
 # How-to: Domain-Event-Muster
 
-Ein Muster zur Trennung von Nebeneffekten nach dem Ausführen eines UseCase (E-Mail versenden, Logging, Benachrichtigungen) mit Domain-Events und BackgroundTasks.
+Ein Muster, um die Nebeneffekte, die auf einen UseCase folgen (E-Mail-Versand, Logging, Benachrichtigungen), mithilfe von Domain-Events und BackgroundTasks auszulagern.
 
 ---
 
 ## 1. Grundlegendes Muster: Events asynchron mit BackgroundTasks ausführen
 
-Führen Sie Arbeit nach der Antwort mit FastAPIs `BackgroundTasks` aus.
+Führen Sie mit FastAPIs `BackgroundTasks` Aufgaben aus, nachdem die Antwort gesendet wurde.
 
 ```python
 from fastapi import BackgroundTasks, FastAPI
@@ -27,7 +27,7 @@ def create_user(body: CreateUserBody, background_tasks: BackgroundTasks) -> JSON
 
 ## 2. EventBus-Muster: Domain-Events aus dem UseCase veröffentlichen
 
-Ein Muster, bei dem der UseCase Events veröffentlicht und Handler diese abonnieren. Der UseCase hat kein HTTP-Wissen (keine BackgroundTasks).
+Ein Muster, bei dem der UseCase Events veröffentlicht und Handler diese abonnieren. Der UseCase weiß nichts von HTTP (keine BackgroundTasks).
 
 ```python
 from dataclasses import dataclass
@@ -115,14 +115,14 @@ assert executed[0].email == "alice@example.com"
 
 ## Vorbehalte
 
-- `EventBus` neigt dazu, eine modulweite globale Variable zu werden. Wenn sich Handler über Tests ansammeln, setzen Sie ihn mit einem `autouse`-Fixture zurück.
+- `EventBus` neigt dazu, eine modulweite globale Variable zu werden. Wenn sich Handler über mehrere Tests hinweg ansammeln, setzen Sie ihn mit einem `autouse`-Fixture zurück.
 - Beim Veröffentlichen von Events innerhalb eines UseCase übergeben Sie `EventBus` als Konstruktor-Argument (Constructor Injection) — vermeiden Sie eine globale Referenz.
 
 ---
 
 ## 5. Dataclass-Vererbung: Pflichtfelder nach Feldern mit Standardwerten
 
-Wenn eine Basisklasse ein `default_factory`-Feld hat, führt das Hinzufügen eines Pflichtfelds in einer Unterklasse zu einem Fehler gemäß Pythons Dataclass-Regeln. `kw_only=True` (Python 3.10+) löst dies.
+Wenn eine Basisklasse ein `default_factory`-Feld hat, führt das Hinzufügen eines Pflichtfelds in einer Unterklasse nach den Dataclass-Regeln von Python zu einem `TypeError`. `kw_only=True` (Python 3.10+) behebt das Problem.
 
 ```python
 # ❌ Fehler: 'order_id' ist ein Pflichtfeld nach 'occurred_at'

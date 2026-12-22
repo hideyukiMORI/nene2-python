@@ -91,7 +91,7 @@ Der Parameter `max_request_bytes` von `setup_middlewares()` begrenzt die Größe
 setup_middlewares(app, max_request_bytes=10 * 1024 * 1024)  # 10 MB
 ```
 
-Zur Begrenzung pro Endpunkt prüfen Sie manuell:
+Für ein Limit pro Endpunkt prüfen Sie die Größe manuell:
 
 ```python
 MAX_SIZE = 5 * 1024 * 1024  # 5 MB
@@ -131,7 +131,7 @@ def test_upload_image() -> None:
 
 ## Hinweis: Der Parameter heißt `max_request_bytes`
 
-Der `setup_middlewares()`-Parameter ist `max_request_bytes` (eine Byte-Anzahl). `max_request_size` existiert nicht.
+Der `setup_middlewares()`-Parameter ist `max_request_bytes` (Angabe in Bytes). `max_request_size` existiert nicht.
 
 ```python
 # ✅ korrekt

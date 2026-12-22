@@ -32,11 +32,11 @@ def ensure_schema(executor: DatabaseQueryExecutorInterface) -> None:
     )
 ```
 
-> Legen Sie `ensure_schema()` in `sqlalchemy_repository.py` (nicht in eine separate `schema.py`), damit die Schema-Definition neben dem Repository liegt, das die Tabelle besitzt. Für Multi-Domain-Apps mit einer gemeinsamen Schema-Datei behalten Sie ein `ensure_schema()` pro Domain und rufen Sie alle aus `create_app()` auf.
+> Legen Sie `ensure_schema()` in `sqlalchemy_repository.py` (nicht in eine separate `schema.py`), damit die Schema-Definition neben dem Repository liegt, das die Tabelle besitzt. Behalten Sie bei Multi-Domain-Apps statt einer gemeinsamen Schema-Datei ein `ensure_schema()` pro Domain bei und rufen Sie alle aus `create_app()` auf.
 
 ### Zeile-zu-Entity-Helfer
 
-`fetch_one` / `fetch_all` gibt `dict[str, Any]` zurück. Verwenden Sie eine private statische Methode, um das Mapping zu zentralisieren und jede Abfragemethode schlank zu halten.
+`fetch_one` / `fetch_all` geben `dict[str, Any]` zurück. Verwenden Sie eine private statische Methode, um das Mapping zu zentralisieren und jede Abfragemethode schlank zu halten.
 
 ```python
 from typing import Any
@@ -58,7 +58,7 @@ class SqlAlchemyBookRepository(BookRepositoryInterface):
         )
 ```
 
-> Verwenden Sie `dict[str, Any]` — nicht `dict[str, object]`. `fetch_one()` / `fetch_all()` gibt `dict[str, Any]` zurück, sodass `row["id"]` `Any` ist und sich unter `mypy --strict` ohne Casts an `int` zuweisen lässt. Die Verwendung von `dict[str, object]` erfordert stattdessen `# type: ignore[call-overload]` und löst Folge-`unused-ignore`-Fehler aus.
+> Verwenden Sie `dict[str, Any]` — nicht `dict[str, object]`. `fetch_one()` / `fetch_all()` geben `dict[str, Any]` zurück, sodass `row["id"]` `Any` ist und sich unter `mypy --strict` ohne Casts an `int` zuweisen lässt. Die Verwendung von `dict[str, object]` erfordert stattdessen `# type: ignore[call-overload]` und zieht `unused-ignore`-Fehler nach sich.
 
 ### Vollständige Implementierung
 
@@ -233,7 +233,7 @@ class SqlAlchemyPostRepository(PostRepositoryInterface):
 
 ## 5. Verschachtelte Ressourcen — Besitzervalidierung in DELETE
 
-Bei verschachtelten Ressourcen (z. B. `DELETE /posts/{post_id}/comments/{comment_id}`) validieren Sie immer im UseCase, dass das Kind zum Elternteil gehört, nicht nur in der Datenbank.
+Bei verschachtelten Ressourcen (z. B. `DELETE /posts/{post_id}/comments/{comment_id}`) validieren Sie immer im UseCase, dass die untergeordnete Ressource zur übergeordneten gehört, nicht nur in der Datenbank.
 
 ### Falsch — ignoriert `post_id`
 
@@ -301,7 +301,7 @@ Detaillierte Dokumentation zu Transaktionsmustern finden Sie im [SQLAlchemy-Repo
 
 ### Erforderliche Pakete
 
-MySQL 8 verwendet standardmäßig `caching_sha2_password`-Authentifizierung. Installieren Sie **sowohl** `pymysql` als auch `cryptography` — ohne `cryptography` schlägt die Verbindung fehl mit `Authentication plugin 'caching_sha2_password' is not supported`.
+MySQL 8 verwendet standardmäßig `caching_sha2_password`-Authentifizierung. Installieren Sie **sowohl** `pymysql` als auch `cryptography` — ohne `cryptography` schlägt die Verbindung mit `Authentication plugin 'caching_sha2_password' is not supported` fehl.
 
 ```bash
 uv add pymysql cryptography
@@ -314,4 +314,4 @@ url = f"mysql+pymysql://{user}:{password}@{host}:{port}/{name}"
 engine = create_engine(url, pool_pre_ping=True)
 ```
 
-`pool_pre_ping=True` wird für MySQL empfohlen — es testet die Verbindung vor der Verwendung, um veraltete Verbindungen nach dem `wait_timeout` des Servers zu behandeln.
+`pool_pre_ping=True` wird für MySQL empfohlen — es testet die Verbindung vor der Verwendung, um Verbindungen abzufangen, die nach Ablauf des `wait_timeout` des Servers ungültig geworden sind.

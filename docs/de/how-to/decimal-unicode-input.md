@@ -4,7 +4,7 @@
 
 `decimal.Decimal()` interpretiert Unicode-Fullwidth-Ziffern (U+FF10–U+FF19:
 ０１２３４５６７８９) direkt als Zahlen. Wenn ein Benutzer Fullwidth-Ziffern über
-eine HTTP-API einsendet, können sie **direkt durch ein Pydantic-`str`-Feld durchkommen**.
+eine HTTP-API übermittelt, können sie **ein Pydantic-`str`-Feld ungehindert passieren**.
 
 ```python
 from decimal import Decimal
@@ -15,7 +15,7 @@ Decimal("１.５")   # → Decimal('1.5')
 
 ## Problem: Unerwartete Eingaben können durchkommen
 
-In einer Finanzberechnungs-API, die `price: str = Field(...)` deklariert, wird eine Client-Eingabe von `"１０００"` als `Decimal("１０００")` → `Decimal('1000')` verarbeitet. Das ist an sich kein Fehler, aber **wenn Sie normalisierte Eingabe benötigen** (Logging, DB-Speicherung, usw.), führen Sie Unicode-Normalisierung vor der Verarbeitung durch.
+In einer Finanzberechnungs-API, die `price: str = Field(...)` deklariert, wird die Client-Eingabe `"１０００"` als `Decimal("１０００")` → `Decimal('1000')` verarbeitet. Das ist an sich kein Fehler, aber **wenn Sie normalisierte Eingaben benötigen** (Logging, DB-Speicherung usw.), führen Sie vor der Verarbeitung eine Unicode-Normalisierung durch.
 
 ```python
 import unicodedata
@@ -27,7 +27,7 @@ def parse_decimal_safe(value: str) -> Decimal:
     return Decimal(normalized)
 ```
 
-`unicodedata.normalize("NFKC", ...)` wandelt Fullwidth-Ziffern in Halbbreite um.
+`unicodedata.normalize("NFKC", ...)` wandelt Fullwidth-Ziffern in Halfwidth-Ziffern um.
 
 ```python
 unicodedata.normalize("NFKC", "１２３")  # → "123"
@@ -36,7 +36,7 @@ unicodedata.normalize("NFKC", "１.５")  # → "1.5"
 
 ## Validierung mit Pydantic
 
-Wir empfehlen, Eingabe-Normalisierung mit einem Pydantic-`model_validator` zu erzwingen.
+Wir empfehlen, die Normalisierung der Eingaben mit einem Pydantic-`model_validator` zu erzwingen.
 
 ```python
 from pydantic import BaseModel, Field, model_validator

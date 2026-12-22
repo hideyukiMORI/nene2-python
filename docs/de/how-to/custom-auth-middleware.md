@@ -1,12 +1,12 @@
 # How-to: benutzerdefinierte Auth-Middleware und request.state
 
-Ein Muster zum Speichern von Authentifizierungs-/Autorisierungsinformationen in `request.state` aus einer benutzerdefinierten Middleware und zum Abrufen in Handlern über `Depends()`.
+Ein Muster, bei dem eine benutzerdefinierte Middleware Authentifizierungs-/Autorisierungsinformationen in `request.state` speichert und Handler sie über `Depends()` abrufen.
 
 ---
 
 ## 1. AuthUser-Dataclass definieren
 
-Definieren Sie einen unveränderlichen Dataclass, der den authentifizierten Benutzer repräsentiert.
+Definieren Sie eine unveränderliche Dataclass, die den authentifizierten Benutzer repräsentiert.
 
 ```python
 from dataclasses import dataclass
@@ -21,7 +21,7 @@ class AuthUser:
 
 ## 2. Auf request.state in einer JWT-Middleware speichern
 
-Erstellen Sie eine Unterklasse von `BaseHTTPMiddleware`, um benutzerdefinierte JWT-Überprüfung zu implementieren und einen `AuthUser` auf `request.state.user` zu speichern.
+Erstellen Sie eine Unterklasse von `BaseHTTPMiddleware`, um eine eigene JWT-Prüfung zu implementieren und einen `AuthUser` in `request.state.user` zu speichern.
 
 ```python
 import jwt
@@ -78,7 +78,7 @@ def get_current_user(request: Request) -> AuthUser:
     return user
 ```
 
-Warum `type: ignore[attr-defined]` benötigt wird: `request.state` ist ein `starlette.datastructures.State` mit dynamischen Attributen, daher kann mypy das `user`-Attribut nicht sehen. Es ist sicher, weil die Middleware garantiert, dass es gesetzt ist.
+Warum `type: ignore[attr-defined]` benötigt wird: `request.state` ist ein `starlette.datastructures.State` mit dynamischen Attributen, daher kann mypy das `user`-Attribut nicht erkennen. Es ist sicher, weil die Middleware garantiert, dass es gesetzt ist.
 
 ---
 
@@ -106,7 +106,7 @@ def admin_list_users(
 
 ## 5. Wann dieses Muster vs. BearerTokenMiddleware verwenden
 
-| Muster | Verwendung | Speichert auf `request.state` |
+| Muster | Verwendung | Speichert in `request.state` |
 |---|---|---|
 | `BearerTokenMiddleware` + `make_require_auth()` | Token-String verifizieren/abrufen | Nein (über Depends) |
 | Benutzerdefinierte `JwtAuthMiddleware` | JWT-Payload prüfen, AuthUser aufbauen | Ja (`request.state.user`) |

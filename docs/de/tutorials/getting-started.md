@@ -51,5 +51,5 @@ Alle 167+ Tests sollten erfolgreich sein.
 
 ## Nächste Schritte
 
-- [Eine neue Domain implementieren](first-domain.md) — vollständiger Schritt-für-Schritt-Durchlauf des Layer-Stacks anhand der Tag-Domain
+- [Eine neue Domain implementieren](first-domain.md) — alle Schichten Schritt für Schritt anhand der Tag-Domain durchgehen
 - [Konfigurationsreferenz](../reference/configuration.md) — echte Datenbank konfigurieren oder Authentifizierung aktivieren

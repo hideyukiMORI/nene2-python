@@ -2,7 +2,7 @@
 
 ## NENE2-Grundprinzipien
 
-nene2-python teilt dieselbe Designphilosophie wie PHP NENE2.
+nene2-python folgt derselben Designphilosophie wie PHP NENE2.
 
 ### API First
 
@@ -10,7 +10,7 @@ Der JSON-API-Vertrag und das OpenAPI-Schema werden vor dem Datenbankschema defin
 
 ### Dünne HTTP-Schicht
 
-HTTP-Handler besitzen keine Geschäftslogik. Die Regel lautet: **parse → use-case → response** — drei Schritte, nicht mehr. Domänenregeln leben in UseCases.
+HTTP-Handler enthalten keine Geschäftslogik. Die Regel lautet: **parse → use-case → response** — drei Schritte, nicht mehr. Domänenregeln gehören in die UseCases.
 
 ### AI-lesbar
 
@@ -18,15 +18,15 @@ Explizite Verzeichnisstruktur, kleine Klassen (≤ 150 Zeilen), typisierte Grenz
 
 ### Security First
 
-Sicherheit ist eine Designanforderung, kein nachträglicher Gedanke:
+Sicherheit ist eine Designanforderung und wird nicht erst nachträglich berücksichtigt:
 - Alle HTTP-Eingaben werden an der Grenze durch Pydantic validiert
 - Ausschließlich parametrisierte Abfragen (SQL-Injection-Schutz)
 - `secrets.compare_digest` für zeitkonstanten Token-Vergleich
-- Sicherheitsheader werden durch Middleware bei jeder Antwort angewendet
+- Sicherheitsheader werden per Middleware bei jeder Antwort gesetzt
 
 ### LLM Delivery Ready
 
-Da UseCases unabhängig von HTTP und Datenbank sind, können sie direkt als MCP-Tools registriert werden. `src/example/mcp.py` belegt dies — 15 Tools, keinerlei zusätzliche Verdrahtung. Siehe [Ein UseCase, zwei Oberflächen (HTTP + MCP)](one-usecase-two-surfaces.md) für den Side-by-Side-Code und den Paritätstest, der dies absichert.
+Da UseCases unabhängig von HTTP und Datenbank sind, können sie direkt als MCP-Tools registriert werden. `src/example/mcp.py` belegt dies — 15 Tools, keinerlei zusätzliche Verdrahtung. Siehe [Ein UseCase, zwei Oberflächen (HTTP + MCP)](one-usecase-two-surfaces.md) für die Gegenüberstellung des Codes und den Paritätstest, der dies absichert.
 
 ---
 
@@ -50,7 +50,7 @@ Da UseCases unabhängig von HTTP und Datenbank sind, können sie direkt als MCP-
 |---|---|
 | `AsyncUseCaseProtocol[I, O]` | Kein PHP-Äquivalent — natives Coroutine-Protokoll |
 | Automatische OpenAPI-Generierung | FastAPI generiert Swagger UI / ReDoc ohne Konfiguration |
-| Natives async/await | FastAPI + uvicorn — durchgehend nicht-blockierende I/O |
+| Natives async/await | FastAPI + uvicorn — durchgehend nicht blockierende I/O |
 | MCP SDK | Anthropics Python-SDK ist die Referenzimplementierung |
 | `mypy --strict` | In der Praxis strenger als PHPStan Level 8 |
 

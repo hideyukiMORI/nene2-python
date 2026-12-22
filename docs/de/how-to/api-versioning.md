@@ -1,6 +1,6 @@
 # How-to: API-Versionierung
 
-Endpunkte in `/v1`, `/v2` aufteilen mit FastAPIs `APIRouter` + `prefix`.
+So teilen Sie Endpunkte mit FastAPIs `APIRouter` und `prefix` in `/v1` und `/v2` auf.
 
 ---
 
@@ -26,7 +26,7 @@ app.include_router(v1_router)
 app.include_router(v2_router)
 ```
 
-Das `prefix` eines `APIRouter` wird den Pfaden innerhalb des Routers **automatisch vorangestellt**. Sie schreiben `/v1` nicht in den router-internen Pfaden (es würde doppelt erscheinen).
+Das `prefix` eines `APIRouter` wird den Pfaden innerhalb des Routers **automatisch vorangestellt**. Geben Sie `/v1` in diesen Pfaden nicht an (es würde sonst doppelt erscheinen).
 
 ---
 
@@ -81,7 +81,7 @@ class UserResponseV2(BaseModel):
 
 ## OpenAPI-Schema
 
-Das Setzen von `tags=["v1"]` / `tags=["v2"]` auf jedem `APIRouter` gruppiert sie pro Version in der Swagger-Oberfläche. `UserResponseV1` / `UserResponseV2` werden separat im Schema definiert.
+Wenn Sie `tags=["v1"]` / `tags=["v2"]` am jeweiligen `APIRouter` setzen, werden die Endpunkte in der Swagger UI nach Version gruppiert. `UserResponseV1` / `UserResponseV2` werden separat im Schema definiert.
 
 ---
 

@@ -39,7 +39,7 @@ async def github_webhook(request: Request) -> JSONResponse:
 
 ## 2. Stripe-Stil (Signatur mit Zeitstempel)
 
-Stripe sendet `Stripe-Signature: t=<timestamp>,v1=<hex>`. Der HMAC wird über Zeitstempel + Body berechnet.
+Stripe sendet `Stripe-Signature: t=<timestamp>,v1=<hex>`. Der HMAC wird über den Zeitstempel, einen Punkt (`.`) und den rohen Body berechnet.
 
 ```python
 import hashlib
@@ -71,7 +71,7 @@ async def stripe_webhook(request: Request) -> JSONResponse:
 
 ## 3. Doppeltes Lesen: `await request.body()` → `await request.json()`
 
-Die Signaturverifizierung benötigt die rohen Bytes (`body()`), aber Sie möchten sie danach auch als JSON parsen. FastAPI speichert den Body intern zwischen, sodass Sie beide aufrufen können.
+Die Signaturverifizierung benötigt die rohen Bytes (`body()`), aber Sie möchten den Body danach auch als JSON parsen. FastAPI speichert ihn intern zwischen, sodass Sie beide Methoden aufrufen können.
 
 ```python
 @app.post("/webhooks/example")
@@ -100,7 +100,7 @@ verify_hmac_signature(
 ) -> bool
 ```
 
-Gegen Timing-Angriffe geschützt durch `hmac.compare_digest()`. Verwenden Sie nicht `==` zum Vergleichen von Signaturen.
+Die Funktion verwendet `hmac.compare_digest()` zum Schutz vor Timing-Angriffen. Verwenden Sie zum Vergleichen von Signaturen nicht `==`.
 
 ---
 
@@ -111,7 +111,7 @@ Gegen Timing-Angriffe geschützt durch `hmac.compare_digest()`. Verwenden Sie ni
 | API-Client-Auth | `Authorization: Bearer <token>` | `BearerTokenMiddleware` |
 | Webhook-Signaturverifizierung | Request-Body + Geheimnis | `verify_hmac_signature()` |
 
-Fügen Sie Webhook-Endpunkte zu `BearerTokenMiddleware`s `exclude_paths` hinzu und führen Sie Ihre eigene Signaturverifizierung durch. Da die Middleware den rohen Body liest, kann `BearerTokenMiddleware` nicht dafür verwendet werden.
+Fügen Sie Webhook-Endpunkte zu `BearerTokenMiddleware`s `exclude_paths` hinzu und führen Sie Ihre eigene Signaturverifizierung durch. Da Webhooks über eine Signatur des rohen Bodys authentifiziert werden, kann `BearerTokenMiddleware` dafür nicht verwendet werden.
 
 ```python
 from nene2.middleware import BearerTokenMiddleware

@@ -2,7 +2,7 @@
 
 Muster für Antworten mit FastAPI + nene2.
 
-**Der Standard ist "eine Instanz des Antwortmodells zurückgeben"** (§1). Sie geben `JSONResponse` nur in Sonderfällen von Hand zurück — benutzerdefinierter Status / Header / Streaming / Mischen von Erfolg und Fehler (§3 und folgende). Die Referenzimplementierung `src/example/*/handler.py` verwendet durchgängig das Standardmuster.
+**Der Standard lautet: „eine Instanz des Antwortmodells zurückgeben“** (§1). Sie geben `JSONResponse` nur in Sonderfällen von Hand zurück — benutzerdefinierter Status / Header / Streaming / Mischen von Erfolg und Fehler (§3 und folgende). Die Referenzimplementierung `src/example/*/handler.py` verwendet durchgängig das Standardmuster.
 
 ---
 
@@ -28,7 +28,7 @@ async def get_note(note_id: int) -> NoteResponse:
     return NoteResponse(note_id=note_id, title="Hello")
 ```
 
-> ⚠️ Auch wenn `response_model` gesetzt ist, **überspringt das direkte Zurückgeben einer `JSONResponse` die Validierung ihres Inhalts** (`response_model` wird nur für die OpenAPI-Schema-Generierung verwendet; der Body wird so gesendet, wie er ist). Geben Sie für normale Routen die Modell-Instanz zurück, damit die Validierung greift. Verwenden Sie `JSONResponse` nur für die Sonderfälle in §3 und folgendem. CLAUDE.md schreibt außerdem vor: "declare `response_model`; no `Any` returns."
+> ⚠️ Auch wenn `response_model` gesetzt ist, **überspringt das direkte Zurückgeben einer `JSONResponse` die Validierung ihres Inhalts** (`response_model` wird nur für die OpenAPI-Schema-Generierung verwendet; der Body wird so gesendet, wie er ist). Geben Sie für normale Routen die Modell-Instanz zurück, damit die Validierung greift. Verwenden Sie `JSONResponse` nur für die Sonderfälle ab §3. CLAUDE.md schreibt außerdem vor: "declare `response_model`; no `Any` returns."
 
 ---
 
@@ -49,7 +49,7 @@ class NoteResponse(BaseModel):
     title: str = Field(description="Title")
 ```
 
-**Warum zwei?** Ein `dataclass` ist ein Wertobjekt, das Domain-Invarianten ausdrückt; ein Pydantic-`BaseModel` ist die Definition von Serialisierung und Schema an der HTTP-Grenze. Sie haben unterschiedliche Verantwortlichkeiten.
+**Warum zwei?** Eine `dataclass` ist ein Wertobjekt, das Domain-Invarianten ausdrückt; ein Pydantic-`BaseModel` ist die Definition von Serialisierung und Schema an der HTTP-Grenze. Sie haben unterschiedliche Verantwortlichkeiten.
 
 Wandeln Sie explizit im Handler um und **geben Sie die Modell-Instanz zurück** (das Standardmuster aus §1):
 
@@ -64,7 +64,7 @@ async def get_note(note_id: int) -> NoteResponse:
 
 ## 3. problem_details_response() und JSONResponse mischen
 
-Wenn derselbe Endpunkt bei Erfolg `JSONResponse` und bei Fehler `problem_details_response()` zurückgibt, unterscheiden sich die Rückgabetypen. Beide sind Instanzen oder Unterklassen von `JSONResponse`, daher kann der Rückgabetyp als `JSONResponse` vereinheitlicht werden.
+Wenn derselbe Endpunkt bei Erfolg `JSONResponse` und bei Fehler `problem_details_response()` zurückgibt, unterscheiden sich die Rückgabetypen. Beide sind Instanzen von `JSONResponse` oder einer ihrer Unterklassen, daher kann der Rückgabetyp einheitlich als `JSONResponse` angegeben werden.
 
 ```python
 @app.get("/notes/{note_id}", response_model=NoteResponse)
@@ -93,13 +93,13 @@ def get_item(item_id: int) -> JSONResponse:
     return JSONResponse({"item_id": item_id}, headers={"X-Custom": "value"})
 ```
 
-Der `response: Response`-Parameter funktioniert nur, wenn FastAPI das Antwortobjekt automatisch generiert (d. h. wenn Sie ein `dict` zurückgeben).
+Der `response: Response`-Parameter funktioniert nur, wenn FastAPI das Antwortobjekt automatisch generiert (z. B. wenn Sie ein `dict` oder eine Modell-Instanz zurückgeben).
 
 ---
 
 ## 5. `mode="json"` beim Übergeben von model_dump() an JSONResponse angeben
 
-Wenn Sie `model_dump()` direkt an `JSONResponse` übergeben, können Python-Objekte wie `datetime` nicht von `json.dumps` serialisiert werden und Sie erhalten einen 500-Fehler. Die Angabe von `mode="json"` lässt Pydantic in JSON-kompatible Typen umwandeln.
+Wenn Sie `model_dump()` direkt an `JSONResponse` übergeben, können Python-Objekte wie `datetime` nicht von `json.dumps` serialisiert werden und Sie erhalten einen 500-Fehler. Mit `mode="json"` wandelt Pydantic die Werte in JSON-kompatible Typen um.
 
 ```python
 from pydantic import BaseModel
@@ -118,13 +118,13 @@ return JSONResponse(line.model_dump())
 return JSONResponse(line.model_dump(mode="json"))
 ```
 
-**Wann das zum Problem wird**: Normale Routen mit `response_model=` sind in Ordnung, da FastAPI automatisch umwandelt. Achten Sie auf Routen, die `JSONResponse` direkt zurückgeben (207 Multi-Status, benutzerdefinierte Antworten, ein `/preview` mit verschachtelten Modellen, usw.).
+**Wann das zum Problem wird**: Normale Routen mit `response_model=` sind in Ordnung, da FastAPI automatisch umwandelt. Achten Sie auf Routen, die `JSONResponse` direkt zurückgeben (207 Multi-Status, benutzerdefinierte Antworten, ein `/preview` mit verschachtelten Modellen usw.).
 
 ---
 
 ## 6. 204 No Content und response_model
 
-Das Angeben von `response_model` auf einem `204 No Content`-Endpunkt verursacht einen FastAPI-Assertion-Fehler.
+Die Angabe von `response_model` bei einem `204 No Content`-Endpunkt verursacht einen FastAPI-Assertion-Fehler.
 
 ```python
 # ❌ response_model kann bei 204 nicht angegeben werden
