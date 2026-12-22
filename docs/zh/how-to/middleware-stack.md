@@ -2,7 +2,7 @@
 
 ## 推荐：使用 `setup_middlewares()`
 
-建议使用框架提供的帮助函数，而非手动逐行调用 `add_middleware`，可避免 LIFO 顺序错误（如 500 响应缺少 `X-Request-Id`）。
+建议使用框架提供的辅助函数，而非手动逐行调用 `add_middleware`，以避免 LIFO 顺序错误（如 500 响应缺少 `X-Request-Id`）。
 
 ```python
 from nene2.middleware import setup_middlewares

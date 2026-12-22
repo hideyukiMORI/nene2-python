@@ -48,7 +48,7 @@ def list_articles(
 
 ## 3. 正确使用 PaginationQueryParser 的方式
 
-使用 `Annotated[T, Depends()]` 配合 `PaginationQueryParser`，不存在 `as_depends()`。
+`PaginationQueryParser` 应配合 `Annotated[T, Depends()]` 使用。`as_depends()` 并不存在。
 
 ```python
 from typing import Annotated

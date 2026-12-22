@@ -98,7 +98,7 @@ def export_users_csv() -> StreamingResponse:
 
 ## 4. `response_model` 不可用
 
-`StreamingResponse` 与 `response_model` 参数不兼容。该参数会出现在 OpenAPI schema 中，但不会执行任何验证。
+`StreamingResponse` 与 `response_model` 参数不兼容。该模型会出现在 OpenAPI schema 中，但不会执行任何验证。
 
 ```python
 # ❌ 不要在 StreamingResponse 上指定 response_model

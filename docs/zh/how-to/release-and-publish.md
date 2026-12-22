@@ -11,7 +11,7 @@
    - Workflow：`publish.yml`
    - Environment：`pypi`（pypi.org）和 `testpypi`（test.pypi.org）
    - 注册于 https://pypi.org/manage/account/publishing/ 及 TestPyPI 的对应页面。
-2. **GitHub repo → Settings → Environments**：`testpypi` 和 `pypi` 已创建（如需手动审批门，可在 `pypi` 上添加必要的审批人）。
+2. **GitHub repo → Settings → Environments**：`testpypi` 和 `pypi` 已创建（如需手动审批关卡，可在 `pypi` 上添加必要的审批人）。
 
 该包**已发布** — `pip install nene2-python` 可直接从 PyPI 安装最新版本（v1.8.163+）。
 

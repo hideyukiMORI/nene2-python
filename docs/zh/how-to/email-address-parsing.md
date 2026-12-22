@@ -2,7 +2,7 @@
 
 ## parseaddr() 是宽松解析器
 
-`email.utils.parseaddr()` 解析 RFC 2822 格式（`"Name <addr@example.com>"`），但**对于格式错误的地址不会抛出异常 — 它返回空字符串**。
+`email.utils.parseaddr()` 解析 RFC 2822 格式（`"Name <addr@example.com>"`），但**对于格式错误的地址不会抛出异常 — 它返回一对空字符串**。
 
 ```python
 from email.utils import parseaddr

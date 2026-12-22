@@ -30,7 +30,7 @@ def create_order(
 
 ## 2. 与 UseCase 保持分离
 
-为保持 UseCase 与 HTTP 无关，不要将 `BackgroundTasks` 传入 UseCase。在 handler 层接收事件后，在那里添加到 BackgroundTasks 中。
+为保持 UseCase 与 HTTP 无关，不要将 `BackgroundTasks` 传入 UseCase。在 handler 层接收结果，并在该层将任务添加到 BackgroundTasks 中。
 
 ```python
 # ✅ UseCase 不感知 BackgroundTasks

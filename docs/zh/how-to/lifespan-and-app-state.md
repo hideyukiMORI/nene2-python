@@ -28,7 +28,7 @@ app = FastAPI(lifespan=lifespan)
 
 ## 2. 对 app.state 进行类型安全访问
 
-`app.state` 是一个 `starlette.datastructures.State` 对象，可以动态添加任意属性。由于没有类型注解，访问时类型检查不适用。
+`app.state` 是一个 `starlette.datastructures.State` 对象，可以动态添加任意属性。由于这些属性没有类型注解，访问它们时无法进行类型检查。
 
 **推荐：定义带类型的访问器函数**
 
