@@ -33,7 +33,7 @@ from dataclasses import replace
 article = replace(article, deleted_at=datetime.now(UTC))
 ```
 
-`frozen=True` 的 dataclass 不能直接修改字段，但 `replace()` 可以创建新实例。
+`frozen=True` 的 dataclass 不能直接修改字段，但可以用 `replace()` 创建一个更新了字段值的新实例。
 
 ---
 

@@ -6,7 +6,7 @@
 
 ## 1. 两种 Depends 写法
 
-FastAPI 有两种写法。
+FastAPI 的 `Depends()` 有两种写法。
 
 ```python
 # 写法 A：= Depends(...)（默认值写法）
@@ -26,7 +26,7 @@ def handler(
 
 ## 2. 混用两种写法会导致 SyntaxError
 
-在同一函数中混用 `= Depends(...)` 和 `Annotated[T, Depends()]` 会引发 **SyntaxError**。
+在同一函数中，将 `Annotated[T, Depends()]` 参数放在 `= Depends(...)` 参数之后会引发 **SyntaxError**。
 
 ```python
 # ❌ SyntaxError：有默认值的参数后面不能跟没有默认值的参数

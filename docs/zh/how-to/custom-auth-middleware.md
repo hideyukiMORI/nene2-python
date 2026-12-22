@@ -84,7 +84,7 @@ def get_current_user(request: Request) -> AuthUser:
 
 ## 4. 基于角色的访问控制
 
-定义如 `require_admin()` 这样的角色检查 Depends，并应用到 endpoint 上。
+定义 `require_admin()` 这样的角色检查依赖项，并将其应用到 endpoint 上。
 
 ```python
 from typing import Annotated

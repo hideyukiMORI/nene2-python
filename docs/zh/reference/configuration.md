@@ -32,7 +32,7 @@
 | 变量 | 默认值 | 描述 |
 |---|---|---|
 | `THROTTLE_ENABLED` | `true` | 启用限流 |
-| `THROTTLE_LIMIT` | `60` | 每窗口最大请求数 |
+| `THROTTLE_LIMIT` | `60` | 每个窗口的最大请求数 |
 | `THROTTLE_WINDOW` | `60` | 窗口大小（秒） |
 
 使用基于客户端 IP 的固定窗口算法。超过限制时返回 `429 Too Many Requests` 并附带 `Retry-After` 头。
@@ -112,4 +112,4 @@ DB_USER=myuser
 DB_PASSWORD=supersecret
 ```
 
-> 提交含空值的 `.env.example`，将真实 `.env` 加入 `.gitignore`。
+> 将各项值留空的 `.env.example` 提交到仓库，并将真实的 `.env` 加入 `.gitignore`。

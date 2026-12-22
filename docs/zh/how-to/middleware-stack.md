@@ -70,7 +70,7 @@ app.add_middleware(ErrorHandlerMiddleware)  # 最外层
 3. 该 Response **不经过**内层的 `RequestId` middleware
 4. 结果：**500 错误没有 `X-Request-Id`**
 
-同理，如果 `SecurityHeadersMiddleware` 在内层，错误响应也不会包含安全头。
+同理，如果 `SecurityHeadersMiddleware` 位于 `ErrorHandlerMiddleware` 的内层，错误响应也不会包含安全头。
 
 ### 正确的栈示意图
 
@@ -127,6 +127,6 @@ A：两者都可以，但放在 `RequestIdMiddleware` 内层意味着 413 响应
 **Q：自定义 middleware 应该放在哪里？**
 
 A：取决于 middleware 的性质：
-- 需要添加到每个响应 → 紧接在 `RequestIdMiddleware` 之前（外层）
-- 需要捕获 handler 异常 → 紧接在 `ErrorHandlerMiddleware` 之后（内层）
+- 需要添加到每个响应 → 紧邻 `RequestIdMiddleware` 的外侧
+- 需要捕获 handler 异常 → 紧邻 `ErrorHandlerMiddleware` 的内侧
 - 需要尽早拒绝请求 → 靠近 `RequestSizeLimitMiddleware` 或 `ThrottleMiddleware`

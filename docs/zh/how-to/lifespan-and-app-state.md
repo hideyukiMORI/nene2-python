@@ -74,7 +74,7 @@ with TestClient(app) as client:
     r = client.get("/")  # lifespan 正常启动和关闭
 ```
 
-注意，如果另一个测试已经运行了 `with TestClient(app)`，`app.state` 可能持续存在，看起来没有 `with` 也能工作。这是依赖测试顺序的 bug，请始终使用 `with` 块。
+注意，如果另一个测试已经运行了 `with TestClient(app)`，`app.state` 可能会保留下来，使测试即使没有 `with` 也碰巧通过。这是依赖测试顺序的 bug，请始终使用 `with` 块。
 
 **pytest fixture 模式**：
 
@@ -90,13 +90,13 @@ def client() -> Generator[TestClient, None, None]:
         yield c
 ```
 
-返回类型应为 `Generator[TestClient, None, None]`（单独的 `TestClient` 会导致类型错误）。
+返回类型应为 `Generator[TestClient, None, None]`（只标注为 `TestClient` 会导致类型错误）。
 
 ---
 
 ## 4. 通过 app.state 管理 TtlCache
 
-将 `nene2.cache.TtlCache` 存储在 `app.state` 上，避免测试中的全局变量。
+将 `nene2.cache.TtlCache` 存储在 `app.state` 上，可避免在测试之间共享全局变量。
 
 ```python
 from contextlib import asynccontextmanager

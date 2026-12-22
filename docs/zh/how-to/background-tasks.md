@@ -1,6 +1,6 @@
 # 操作指南：后台任务
 
-使用 FastAPI 的 `BackgroundTasks` 在响应发送后运行后台工作。
+使用 FastAPI 的 `BackgroundTasks` 在响应发送后执行后台任务。
 
 ---
 

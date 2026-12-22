@@ -1,6 +1,6 @@
 # 操作指南：API 版本管理
 
-使用 FastAPI 的 `APIRouter` + `prefix` 将 endpoint 分割到 `/v1`、`/v2` 中。
+使用 FastAPI 的 `APIRouter` + `prefix` 将 endpoint 拆分到 `/v1` 和 `/v2` 下。
 
 ---
 
@@ -81,7 +81,7 @@ class UserResponseV2(BaseModel):
 
 ## OpenAPI schema
 
-在各 `APIRouter` 上设置 `tags=["v1"]` / `tags=["v2"]`，Swagger UI 中会按版本分组显示。`UserResponseV1` / `UserResponseV2` 在 schema 中分别定义。
+在各 `APIRouter` 上设置 `tags=["v1"]` / `tags=["v2"]` 后，Swagger UI 会按版本对 endpoint 分组显示。`UserResponseV1` / `UserResponseV2` 在 schema 中分别定义。
 
 ---
 

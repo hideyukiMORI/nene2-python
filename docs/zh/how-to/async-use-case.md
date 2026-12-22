@@ -56,7 +56,7 @@ async def get_user(
 
 ## 含外部依赖的 UseCase 的依赖注入
 
-需要 repository 或外部客户端的 UseCase，也通过 Depends 进行注入。
+如果 UseCase 依赖 repository 或外部客户端，也通过 Depends 注入这些依赖。
 
 ```python
 class FetchUserUseCase:
@@ -145,7 +145,7 @@ async def list_notes() -> JSONResponse:
 
 **方案二：使用 `def`（同步）handler**
 
-如果使用同步数据库，不要将 handler 定义为 `async def`。FastAPI 会自动在线程池中运行它。
+如果使用同步数据库，不要将 handler 定义为 `async def`。FastAPI 会自动在线程池中运行 `def` handler。
 
 ```python
 # ✅ def handler + 同步数据库 = 无问题

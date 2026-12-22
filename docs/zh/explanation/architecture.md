@@ -74,7 +74,7 @@ ErrorHandlerMiddleware       异常 → RFC 9457 Problem Details
 
 ## 依赖注入
 
-FastAPI 的 `Depends` 仅在 HTTP 边界使用。UseCase 和 repository 通过 `app.py` 中的构造函数注入进行组装。
+FastAPI 的 `Depends` 仅在 HTTP 边界使用。UseCase 和 repository 在 `app.py` 中通过构造函数注入完成组装。
 
 ```python
 # app.py — 组装示例

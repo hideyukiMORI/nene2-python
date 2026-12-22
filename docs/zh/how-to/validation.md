@@ -66,7 +66,7 @@ def validate_registration(username: str, email: str, age: int) -> None:
 
 ## 3. 验证单个字段
 
-`ValidationException.single()` 只需一行即可抛出。
+使用 `ValidationException.single()`，只需一行代码即可抛出单字段错误。
 
 ```python
 from nene2.validation import ValidationException
@@ -117,7 +117,7 @@ class RegisterBody(BaseModel):
 }
 ```
 
-在前端中，将 `field: "request"` 视为整个表单的错误，并在错误消息文本中包含相关字段名。
+在前端中，将 `field: "request"` 视为整个表单的错误。在验证器中，请在错误消息文本中包含相关字段名。
 
 ---
 

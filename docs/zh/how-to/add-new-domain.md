@@ -24,7 +24,7 @@ touch src/example/<domain>/__init__.py
 
 ### 3. 将表添加到 schema.py
 
-在 `src/example/schema.py` 的 `ensure_schema()` 中添加 `CREATE TABLE` 调用。
+在 `src/example/schema.py` 的 `ensure_schema()` 中添加 `CREATE TABLE` 语句。
 
 ```python
 executor.write(

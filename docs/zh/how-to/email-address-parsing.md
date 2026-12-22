@@ -19,7 +19,7 @@ parseaddr("bad @ format")              # → ("", "")
 
 ## 在 HTTP 边界单独验证
 
-检查 `parseaddr()` 的返回值是否为空**不足以作为安全校验**。在使用 `parseaddr()` 之前，请先用 Pydantic 的 `EmailStr` 或正则表达式验证用户提供的地址。
+检查 `parseaddr()` 的返回值是否为空**不足以作为安全校验**。在使用 `parseaddr()` 的结果之前，请先用 Pydantic 的 `EmailStr` 或正则表达式验证用户提供的地址。
 
 ```python
 import re
