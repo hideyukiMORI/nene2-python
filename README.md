@@ -192,6 +192,6 @@ Details: [Framework modules reference](docs/reference/framework-modules.md) · [
 ## Related
 
 - [NENE2 (PHP)](https://github.com/hideyukiMORI/NENE2) — PHP reference implementation
-- [Documentation (GitHub Pages)](https://hideyukimori.github.io/nene2-python/) — tutorials, how-to, reference (Diátaxis)
+- [Documentation](https://ayane.co.jp/en/docs/nene2-python/) — tutorials, how-to, reference (Diátaxis)
 - [Field Trial INDEX](docs/field-trials/INDEX.md) — FT1–FT219 searchable index
 - [Roadmap](docs/roadmap.md) — current status and planned work

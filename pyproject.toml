@@ -41,7 +41,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/hideyukiMORI/nene2-python"
 Repository = "https://github.com/hideyukiMORI/nene2-python"
-Documentation = "https://hideyukimori.github.io/nene2-python/"
+Documentation = "https://ayane.co.jp/en/docs/nene2-python/"
 "Bug Tracker" = "https://github.com/hideyukiMORI/nene2-python/issues"
 
 [project.optional-dependencies]
