@@ -98,7 +98,7 @@ def export_users_csv() -> StreamingResponse:
 
 ## 4. `response_model` kann nicht verwendet werden
 
-`StreamingResponse` ist inkompatibel mit dem `response_model`-Parameter. Das Modell würde zwar im OpenAPI-Schema erscheinen, aber es findet keine Validierung statt.
+`StreamingResponse` ist inkompatibel mit dem `response_model`-Parameter. Das Modell würde zwar im OpenAPI-Schema erscheinen, aber es fände keine Validierung statt.
 
 ```python
 # ❌ response_model nicht bei StreamingResponse angeben
@@ -114,7 +114,7 @@ def stream() -> StreamingResponse: ...
 
 ## 5. Koexistenz mit Middleware
 
-nene2s `RequestIdMiddleware` und `SecurityHeadersMiddleware` gelten auch für eine `StreamingResponse`. Auch während des Streamings erhalten die Antwort-Header eine `X-Request-Id`.
+nene2s `RequestIdMiddleware` und `SecurityHeadersMiddleware` gelten auch für eine `StreamingResponse`. Selbst beim Streaming enthalten die Antwort-Header eine `X-Request-Id`.
 
 ---
 

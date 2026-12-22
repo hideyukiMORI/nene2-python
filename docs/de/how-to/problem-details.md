@@ -51,7 +51,7 @@ return problem_details_response("not-found", "Not Found", 404)
 # → type: "https://api.myapp.com/problems/not-found"
 ```
 
-Um eine andere `base_url` für einen bestimmten Aufruf zu verwenden, übergeben Sie sie explizit zur Überschreibung.
+Um eine andere `base_url` für einen bestimmten Aufruf zu verwenden, übergeben Sie sie explizit, um den Standardwert zu überschreiben.
 
 ---
 

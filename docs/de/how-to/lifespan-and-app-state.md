@@ -28,7 +28,7 @@ app = FastAPI(lifespan=lifespan)
 
 ## 2. Typsicherer Zugriff auf app.state
 
-`app.state` ist ein `starlette.datastructures.State`-Objekt, dem beliebige Attribute dynamisch hinzugefügt werden können. Da es keine Typannotationen hat, greift beim Zugriff keine Typprüfung.
+`app.state` ist ein `starlette.datastructures.State`-Objekt, dem beliebige Attribute dynamisch hinzugefügt werden können. Da diese Attribute keine Typannotationen haben, greift beim Zugriff keine Typprüfung.
 
 **Empfohlen: typisierte Zugriffsfunktionen definieren**
 
@@ -62,7 +62,7 @@ def get_app_state(request: Request) -> AppState:
 
 ## 3. TestClient und Lifespan
 
-Wenn Sie `TestClient` auf gewöhnliche Weise verwenden (ohne den Kontextmanager), läuft Lifespan nicht.
+Wenn Sie `TestClient` wie üblich verwenden (ohne den Kontextmanager), wird Lifespan nicht ausgeführt.
 
 ```python
 # ❌ Lifespan läuft nicht
@@ -74,7 +74,7 @@ with TestClient(app) as client:
     r = client.get("/")  # Lifespan startet und fährt herunter
 ```
 
-Beachten Sie: Hat ein anderer Test zuvor `with TestClient(app)` ausgeführt, bleibt `app.state` möglicherweise bestehen, und es funktioniert zufällig auch ohne `with`. Das ist ein testordnungsabhängiger Fehler, daher verwenden Sie immer einen `with`-Block.
+Beachten Sie: Hat ein anderer Test zuvor `with TestClient(app)` ausgeführt, bleibt `app.state` möglicherweise bestehen, und der Test läuft zufällig auch ohne `with` durch. Das ist ein von der Testreihenfolge abhängiger Fehler; verwenden Sie daher immer einen `with`-Block.
 
 **pytest-Fixture-Muster**:
 
@@ -90,13 +90,13 @@ def client() -> Generator[TestClient, None, None]:
         yield c
 ```
 
-Geben Sie als Rückgabetyp `Generator[TestClient, None, None]` an (nur `TestClient` ist ein Typfehler).
+Geben Sie als Rückgabetyp `Generator[TestClient, None, None]` an (`TestClient` allein führt zu einem Typfehler).
 
 ---
 
 ## 4. Einen TtlCache über app.state verwalten
 
-Das Speichern von `nene2.cache.TtlCache` auf `app.state` vermeidet eine globale Variable in Tests.
+Wenn Sie `nene2.cache.TtlCache` in `app.state` speichern, teilen sich die Tests keine globale Variable.
 
 ```python
 from contextlib import asynccontextmanager
@@ -145,7 +145,7 @@ def get_item(
 
 ## 5. Auf app.state gesetzte Werte verschwinden nach Lifespan
 
-Setzen Sie Werte auf `app.state` innerhalb von `lifespan`. Das `startup`-Ereignis (alte API) ist in FastAPI 0.93+ veraltet.
+Setzen Sie die Attribute von `app.state` innerhalb von `lifespan`. Das `startup`-Ereignis (alte API) ist in FastAPI 0.93+ veraltet.
 
 ```python
 # ❌ alte API (veraltet)

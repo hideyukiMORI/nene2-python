@@ -33,7 +33,7 @@ from dataclasses import replace
 article = replace(article, deleted_at=datetime.now(UTC))
 ```
 
-Die Felder eines `frozen=True`-Dataclass können nicht direkt verändert werden, aber `replace()` erstellt eine neue Instanz.
+Die Felder einer `frozen=True`-Dataclass können nicht direkt verändert werden, aber `replace()` erstellt eine neue Instanz mit den aktualisierten Werten.
 
 ---
 
@@ -48,7 +48,7 @@ def delete_article(article_id: int) -> None:
     _store[article_id] = replace(article, deleted_at=datetime.now(UTC))
 ```
 
-Gemäß RFC 9110 ist DELETE idempotent. Ein DELETE gegen eine fehlende oder bereits gelöschte Ressource gibt ebenfalls 204 zurück.
+Gemäß RFC 9110 ist DELETE idempotent. Ein DELETE auf eine nicht vorhandene oder bereits gelöschte Ressource gibt ebenfalls 204 zurück.
 
 ---
 
@@ -83,7 +83,7 @@ class ArticleResponse(BaseModel):
     # deleted_at nicht enthalten → das logische Lösch-Implementierungsdetail leckt nicht in die öffentliche API
 ```
 
-`deleted_at` nur in Admin-Endpunkten zurückzugeben ist das empfohlene Design.
+Es empfiehlt sich, `deleted_at` nur bei Admin-Endpunkten zurückzugeben.
 
 ---
 

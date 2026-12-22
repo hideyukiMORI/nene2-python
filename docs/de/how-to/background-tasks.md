@@ -1,6 +1,6 @@
 # How-to: BackgroundTasks
 
-So führen Sie nach der Antwort Arbeit mit FastAPIs `BackgroundTasks` aus.
+So führen Sie mit FastAPIs `BackgroundTasks` Aufgaben aus, nachdem die Antwort gesendet wurde.
 
 ---
 
@@ -69,7 +69,7 @@ assert r.status_code == 201
 assert len(executed) == 1  # bereits ausgeführt
 ```
 
-In der Produktion läuft es asynchron (nach der Antwort); beachten Sie, dass es in Tests synchron läuft.
+In der Produktion laufen die Aufgaben asynchron (nach der Antwort); beachten Sie, dass sie in Tests synchron laufen.
 
 ---
 
@@ -85,7 +85,7 @@ def risky_task() -> None:
 background_tasks.add_task(risky_task)
 ```
 
-Für wichtige Arbeit verlassen Sie sich nicht auf BackgroundTasks — verwenden Sie eine Job-Queue (Celery, ARQ, usw.).
+Verlassen Sie sich bei wichtigen Aufgaben nicht auf BackgroundTasks — verwenden Sie eine Job-Queue (Celery, ARQ usw.).
 
 ---
 

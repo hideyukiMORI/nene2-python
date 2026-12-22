@@ -2,7 +2,7 @@
 
 ## Übersicht
 
-`example/mcp.py` stellt alle Note-, Tag- und Comment-UseCases (15 Tools) als MCP-Tools bereit. Nach der Konfiguration können Claude Desktop und das `claude`-CLI CRUD-Operationen direkt ausführen.
+`example/mcp.py` stellt alle Note-, Tag- und Comment-UseCases (15 Tools) als MCP-Tools bereit. Nach der Konfiguration können Claude Desktop und die `claude`-CLI CRUD-Operationen direkt ausführen.
 
 ## Voraussetzungen
 
@@ -46,7 +46,7 @@ Ersetzen Sie `/path/to/nene2-python` durch den absoluten Pfad zu diesem Reposito
 
 ### Windows + WSL2
 
-Claude Desktop läuft auf Windows, aber das Projekt befindet sich innerhalb von WSL2. Verwenden Sie `wsl` als Befehl, um beide zu verbinden:
+Claude Desktop läuft unter Windows, aber das Projekt befindet sich innerhalb von WSL2. Verwenden Sie `wsl` als Befehl, um beide zu verbinden:
 
 ```json
 {
@@ -126,7 +126,7 @@ server.run(transport="streamable-http")  # HTTP-Streaming
 
 ## Zustand zwischen MCP-Server und HTTP-API teilen
 
-Der MCP-Server läuft als **separater Prozess** von der HTTP-API. `InMemoryXxxRepository` erstellt pro Prozess einen eigenen isolierten Store — Daten, die über MCP geschrieben werden, sind für die HTTP-API nicht sichtbar und umgekehrt.
+Der MCP-Server läuft als **eigener Prozess**, getrennt von der HTTP-API. `InMemoryXxxRepository` erstellt pro Prozess einen eigenen isolierten Store — Daten, die über MCP geschrieben werden, sind für die HTTP-API nicht sichtbar und umgekehrt.
 
 Um den Zustand zu teilen, richten Sie beide Prozesse auf dieselbe persistente Datenbank aus:
 
@@ -146,6 +146,6 @@ DB_NAME=/absolute/path/to/shared.db
 }
 ```
 
-Beide Prozesse öffnen dieselbe SQLite-Datei über SQLAlchemy. SQLites WAL-Modus behandelt gleichzeitige Lesevorgänge sicher für leichte Workloads.
+Beide Prozesse öffnen dieselbe SQLite-Datei über SQLAlchemy. Bei geringer Last verarbeitet der WAL-Modus von SQLite gleichzeitige Lesezugriffe sicher.
 
 > Für den Produktivbetrieb mit hoher Nebenläufigkeit sollten Sie MySQL oder PostgreSQL bevorzugen.

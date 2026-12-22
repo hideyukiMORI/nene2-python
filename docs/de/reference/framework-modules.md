@@ -55,7 +55,7 @@ return problem_details_response("not-found", "Not Found", 404, "Note 42 not foun
 
 ### `PaginationQuery`
 
-Dataclass, der von `PaginationQueryParser.parse()` zurückgegeben wird. Enthält `limit: int` und `offset: int`.
+Dataclass, die von `PaginationQueryParser.parse()` zurückgegeben wird. Enthält `limit: int` und `offset: int`.
 
 ### `HealthCheckProtocol` / `HealthStatus`
 
@@ -96,11 +96,11 @@ tags = query_comma_separated(request, "tags", max_items=10)
 
 ### `RequestScopedContext[T]`
 
-Request-scoped Werthalter für Dependency Injection (siehe [lifespan-and-app-state](../how-to/lifespan-and-app-state.md)).
+Wertcontainer mit Request-Scope für Dependency Injection (siehe [lifespan-and-app-state](../how-to/lifespan-and-app-state.md)).
 
 ### `PaginationDep`
 
-FastAPI-`Depends()`-Alias für `PaginationQueryParser` — gegenüber manuellem Parsing bevorzugt.
+FastAPI-`Depends()`-Alias für `PaginationQueryParser` — dem manuellen Parsing vorzuziehen.
 
 ---
 
@@ -185,7 +185,7 @@ app.add_middleware(
 
 | Methode | Signatur | Zweck |
 |---|---|---|
-| `handles` | `(exc: Exception) -> bool` | `True` zurückgeben, wenn dieser Handler die Ausnahme besitzt |
+| `handles` | `(exc: Exception) -> bool` | `True` zurückgeben, wenn dieser Handler für die Ausnahme zuständig ist |
 | `handle` | `(exc: Exception) -> Response` | Ausnahme in eine HTTP-Antwort umwandeln |
 
 ### Andere Middleware
@@ -213,7 +213,7 @@ Starlette wendet Middleware in **umgekehrter Registrierungsreihenfolge** an — 
 
 `ThrottleMiddleware` hat kein `enabled`-Flag — umschließen Sie die Registrierung mit `if settings.throttle_enabled:`, um sie optional zu machen.
 
-> **Hinweis — `X-Forwarded-For`-Spoofing**: Der Rate-Limit-Schlüssel wird aus dem ersten Eintrag des `X-Forwarded-For`-Headers abgeleitet, den Clients fälschen können. In der Produktion platzieren Sie die Anwendung immer hinter einem vertrauenswürdigen Reverse-Proxy (nginx, Caddy, AWS ALB, usw.), der `X-Forwarded-For` umschreibt, bevor die Anfrage die App erreicht. Einzelheiten finden Sie in [ADR-0006](../adr/0006-rate-limiting.md).
+> **Hinweis — `X-Forwarded-For`-Spoofing**: Der Rate-Limit-Schlüssel wird aus dem ersten Eintrag des `X-Forwarded-For`-Headers abgeleitet, den Clients fälschen können. In der Produktion platzieren Sie die Anwendung immer hinter einem vertrauenswürdigen Reverse-Proxy (nginx, Caddy, AWS ALB usw.), der `X-Forwarded-For` umschreibt, bevor die Anfrage die App erreicht. Einzelheiten finden Sie in [ADR-0006](../adr/0006-rate-limiting.md).
 
 #### Vollständige Registrierungsreihenfolge mit optionaler Middleware
 
@@ -246,11 +246,11 @@ if settings.cors_enabled:
     )
 ```
 
-> **CORS + Auth-Regel**: Registrieren Sie `CORSMiddleware` immer *nach* Auth-Middleware. In Starlettes umgekehrter Reihenfolge bedeutet "zuletzt registriert = äußerste", dass CORS Auth umschließt, sodass Browser-Preflight-Anfragen (`OPTIONS`) vor der Authentifizierung behandelt werden.
+> **CORS + Auth-Regel**: Registrieren Sie `CORSMiddleware` immer *nach* der Auth-Middleware. In Starlettes umgekehrter Reihenfolge bedeutet „zuletzt registriert = äußerste Schicht“, dass CORS Auth umschließt, sodass Browser-Preflight-Anfragen (`OPTIONS`) vor der Authentifizierung behandelt werden.
 
 ### `setup_middlewares()`
 
-Registriert den vollständigen nene2-Middleware-Stack in der korrekten LIFO-Reihenfolge (einschließlich optionalem CORS). Bevorzugen Sie dies gegenüber manuellen `add_middleware`-Aufrufen, wenn Sie keine benutzerdefinierte Middleware benötigen.
+Registriert den vollständigen nene2-Middleware-Stack in der korrekten LIFO-Reihenfolge (einschließlich optionalem CORS). Verwenden Sie diese Funktion statt manueller `add_middleware`-Aufrufe, wenn Sie keine benutzerdefinierte Middleware benötigen.
 
 ```python
 from nene2.middleware import setup_middlewares
@@ -265,11 +265,11 @@ setup_middlewares(
 )
 ```
 
-Siehe [middleware-stack How-to](../how-to/middleware-stack.md).
+Siehe [How-to zum Middleware-Stack](../how-to/middleware-stack.md).
 
 ### `SimpleDomainHandler`
 
-Helfer zum Aufbauen von `DomainExceptionHandlerProtocol` aus einem Ausnahmetyp und Statuscode.
+Helfer zum Erstellen einer `DomainExceptionHandlerProtocol`-Implementierung aus einem Ausnahmetyp und einem Statuscode.
 
 ### Rate-Limit-Speicher
 
@@ -285,7 +285,7 @@ Helfer zum Aufbauen von `DomainExceptionHandlerProtocol` aus einem Ausnahmetyp u
 
 ### `LocalTokenVerifier`
 
-Verifiziert Tokens gegen eine statische Liste mit `secrets.compare_digest`.
+Prüft Tokens mithilfe von `secrets.compare_digest` gegen eine statische Liste.
 
 ```python
 from nene2.auth import LocalTokenVerifier
@@ -355,7 +355,7 @@ executor.write("INSERT INTO notes (title, body) VALUES (:t, :b)", {"t": "t", "b"
 
 ### `SqlAlchemyTransactionManager`
 
-Verwaltet Transaktionen. Bevorzugen Sie `transactional()` gegenüber manuellen `begin/commit/rollback`-Aufrufen.
+Verwaltet Transaktionen. Verwenden Sie `transactional()` statt manueller `begin/commit/rollback`-Aufrufe.
 
 ```python
 from nene2.database import SqlAlchemyTransactionManager
@@ -428,12 +428,12 @@ Rückgabetyp von `HttpxMcpClient`-Methoden.
 Felder: `status_code: int`, `headers: dict[str, str]`, `body: str` (roher Antworttext).
 
 Methoden:
-- `is_successful() -> bool` — `True` wenn `200 ≤ status_code < 300`
-- `request_id() -> str | None` — gibt den `X-Request-ID`-Antwort-Header-Wert zurück, oder `None`
+- `is_successful() -> bool` — `True`, wenn `200 ≤ status_code < 300`
+- `request_id() -> str | None` — gibt den Wert des Antwort-Headers `X-Request-ID` oder `None` zurück
 
 ### `McpHttpClientProtocol`
 
-Struktureller Vertrag für benutzerdefinierte MCP-HTTP-Clients. Implementieren Sie `get()`, `post()`, `put()`, `delete()` mit Rückgabe von `McpHttpResponse` und `has_authentication() -> bool`.
+Struktureller Vertrag für benutzerdefinierte MCP-HTTP-Clients. Implementieren Sie `get()`, `post()`, `put()` und `delete()`, die jeweils eine `McpHttpResponse` zurückgeben, sowie `has_authentication() -> bool`.
 
 ---
 
@@ -471,7 +471,7 @@ raise ValidationException(errors)
 
 ### `TtlCache[V]`
 
-Thread-sicherer In-Memory-Cache mit TTL-Ablauf pro Schlüssel. Verwenden Sie ihn für Idempotenz-Schlüssel, kurzlebige Lookups oder Rate-Limit-Ergänzungen.
+Threadsicherer In-Memory-Cache mit TTL-Ablauf pro Schlüssel. Verwenden Sie ihn für Idempotenz-Schlüssel, kurzlebige Lookups oder ergänzende Rate-Limit-Daten.
 
 ```python
 from nene2.cache import TtlCache
@@ -481,7 +481,7 @@ cache.set("key", "value")
 cache.get("key")  # str | None
 ```
 
-Siehe [lifespan-and-app-state How-to](../how-to/lifespan-and-app-state.md) für die `app.state`-Verdrahtung.
+Zur Einbindung über `app.state` siehe das [How-to zu Lifespan und app.state](../how-to/lifespan-and-app-state.md).
 
 ---
 
@@ -498,4 +498,4 @@ if not verify_hmac_signature(body, signature_header, secret.get_secret_value()):
     return problem_details_response("unauthorized", "Unauthorized", 401, "Invalid signature.")
 ```
 
-Siehe [webhook How-to](../how-to/webhook.md).
+Siehe [Webhook-How-to](../how-to/webhook.md).

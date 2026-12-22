@@ -2,7 +2,7 @@
 
 ## Empfohlen: `setup_middlewares()` verwenden
 
-Anstatt `add_middleware`-Aufrufe von Hand aufzureihen, verwenden Sie den vom Framework bereitgestellten Helfer, um LIFO-Reihenfolge-Fehler zu vermeiden (z. B. ein 500-Fehler ohne `X-Request-Id`).
+Anstatt `add_middleware`-Aufrufe von Hand aufzureihen, verwenden Sie den vom Framework bereitgestellten Helfer, um LIFO-Reihenfolge-Fehler zu vermeiden (z. B. einen 500-Fehler ohne `X-Request-Id`).
 
 ```python
 from nene2.middleware import setup_middlewares
@@ -45,7 +45,7 @@ app.add_middleware(RequestIdMiddleware)              # äußerste
 
 ### Starletttes LIFO-Regel
 
-`app.add_middleware()` macht **die zuletzt hinzugefügte zur äußersten** (LIFO).
+`app.add_middleware()` macht **die zuletzt hinzugefügte Middleware zur äußersten** (LIFO).
 
 ```
 add_middleware(A)  →  B(A(Router))
@@ -66,11 +66,11 @@ app.add_middleware(ErrorHandlerMiddleware)  # äußerste
 Wenn ein Handler eine Ausnahme auslöst:
 
 1. `ErrorHandlerMiddleware.dispatch` fängt die Ausnahme ab
-2. es gibt eine **brandneue Response direkt** über `problem_details_response(...)` zurück
+2. sie gibt eine **völlig neue Response direkt** über `problem_details_response(...)` zurück
 3. diese Response **durchläuft nicht** die innere `RequestId`-Middleware
-4. Ergebnis: **der 500-Fehler hat kein `X-Request-Id`**
+4. Ergebnis: **der 500-Fehler hat keine `X-Request-Id`**
 
-Aus demselben Grund erhalten Fehlerantworten keine Sicherheitsheader, wenn `SecurityHeadersMiddleware` innen ist.
+Aus demselben Grund erhalten Fehlerantworten keine Sicherheitsheader, wenn `SecurityHeadersMiddleware` innerhalb von `ErrorHandlerMiddleware` liegt.
 
 ### Das korrekte Stack-Diagramm
 
@@ -84,7 +84,7 @@ RequestIdMiddleware            ← fügt jeder Antwort X-Request-Id hinzu (200�
                            └─ Router (FastAPI-Handler)
 ```
 
-`RequestSizeLimitMiddleware` und `ThrottleMiddleware` geben `problem_details_response()` selbst zurück, daher ändert die Platzierung innerhalb oder außerhalb des ErrorHandlers nicht das 413/429-Format. Ob `X-Request-Id` angehängt wird, hängt von der Position von `RequestIdMiddleware` ab.
+`RequestSizeLimitMiddleware` und `ThrottleMiddleware` geben `problem_details_response()` selbst zurück, daher ändert die Platzierung innerhalb oder außerhalb des ErrorHandlers das 413/429-Format nicht. Ob `X-Request-Id` angehängt wird, hängt von der Position von `RequestIdMiddleware` ab.
 
 ---
 
@@ -120,13 +120,13 @@ app.add_middleware(RequestIdMiddleware)       # außen
 
 ## FAQ
 
-**F: Soll `RequestSizeLimitMiddleware` innerhalb oder außerhalb des ErrorHandlers sein?**
+**F: Soll `RequestSizeLimitMiddleware` innerhalb oder außerhalb des ErrorHandlers liegen?**
 
 A: Beides funktioniert, aber wenn sie innerhalb von `RequestIdMiddleware` platziert wird, erhält die 413-Antwort auch eine `X-Request-Id`. Befolgen Sie einfach die empfohlene Reihenfolge oben.
 
 **F: Wo füge ich benutzerdefinierte Middleware hinzu?**
 
 A: Das hängt von der Art der Middleware ab:
-- Etwas zu jeder Antwort hinzufügen → direkt vor `RequestIdMiddleware` (außen)
-- Handler-Ausnahmen abfangen → direkt nach `ErrorHandlerMiddleware` (innen)
+- Etwas zu jeder Antwort hinzufügen → direkt außerhalb von `RequestIdMiddleware`
+- Handler-Ausnahmen abfangen → direkt innerhalb von `ErrorHandlerMiddleware`
 - Anfragen früh ablehnen → in der Nähe von `RequestSizeLimitMiddleware` oder `ThrottleMiddleware`

@@ -51,7 +51,7 @@ Wenn beide Middlewares über `add_middleware` hinzugefügt werden, müssen Anfra
 
 ## Entweder-oder-Authentifizierung (Bearer Token ODER API Key)
 
-Wenn Sie entweder einen Bearer-Token oder einen API-Key akzeptieren möchten — je nachdem, was vorhanden ist — können die eingebauten Middlewares dies nicht ausdrücken. Implementieren Sie eine benutzerdefinierte Middleware, die die vorhandenen Verifizierungslogiken wiederverwendet:
+Die eingebauten Middlewares lassen sich nicht so kombinieren, dass **entweder** ein Bearer-Token oder ein API-Key genügt. Implementieren Sie eine benutzerdefinierte Middleware, die die vorhandenen Verifier wiederverwendet:
 
 ```python
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
@@ -108,7 +108,7 @@ client = TestClient(create_app(AppSettings(bearer_token_enabled=False)))
 
 ## Benutzerdefinierter TokenVerifier (z. B. JWT)
 
-Implementieren Sie `TokenVerifierProtocol` und lösen Sie bei Fehler `TokenVerificationException` aus.
+Implementieren Sie `TokenVerifierProtocol` und lösen Sie im Fehlerfall `TokenVerificationException` aus.
 
 ```python
 from nene2.auth import TokenVerificationException, TokenVerifierProtocol
@@ -130,7 +130,7 @@ class JwtTokenVerifier:
 
 ## Tokens aus Umgebungsvariablen laden
 
-Verwenden Sie `LocalTokenVerifier.from_env()`, um den Split-und-Strip-Boilerplate zu vermeiden:
+Verwenden Sie `LocalTokenVerifier.from_env()`, um nicht jedes Mal den Boilerplate-Code zum Aufteilen und Trimmen schreiben zu müssen:
 
 ```dotenv
 # .env
@@ -150,7 +150,7 @@ Eine nicht gesetzte oder leere Variable erzeugt eine leere Allowlist — alle An
 
 ## Pfade von der Authentifizierung ausschließen
 
-Verwenden Sie `exclude_paths`, um Auth für Health-Checks und API-Dokumentation zu umgehen:
+Verwenden Sie `exclude_paths`, um Health-Checks und API-Dokumentation von der Authentifizierung auszunehmen:
 
 ```python
 app.add_middleware(
@@ -164,7 +164,7 @@ app.add_middleware(
 
 ## MCP-Server — bei fehlendem Token sofort fehlschlagen
 
-Wenn ein MCP-Server eine Bearer-geschützte API über `HttpxMcpClient` aufruft, validieren Sie den Token beim Start, statt erst beim Aufruf einen fehlenden Token zu entdecken:
+Wenn ein MCP-Server eine Bearer-geschützte API über `HttpxMcpClient` aufruft, prüfen Sie beim Start, ob der Token gesetzt ist, statt erst beim Aufruf festzustellen, dass er fehlt:
 
 ```python
 import os

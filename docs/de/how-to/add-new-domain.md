@@ -24,7 +24,7 @@ touch src/example/<domain>/__init__.py
 
 ### 3. Tabelle zu schema.py hinzufügen
 
-Fügen Sie einen `CREATE TABLE`-Aufruf zu `ensure_schema()` in `src/example/schema.py` hinzu.
+Fügen Sie eine `CREATE TABLE`-Anweisung zu `ensure_schema()` in `src/example/schema.py` hinzu.
 
 ```python
 executor.write(

@@ -1,7 +1,7 @@
 # Eine neue Domain implementieren
 
 Dieses Tutorial führt Sie Schritt für Schritt durch das Hinzufügen der `Tag`-Domain.
-Indem Sie jede Schicht der Reihe nach aufbauen, sehen Sie, wie die Clean Architecture von nene2-python zusammenpasst.
+Indem Sie jede Schicht der Reihe nach aufbauen, sehen Sie, wie die Teile der Clean Architecture von nene2-python ineinandergreifen.
 
 > **Voraussetzung**: Schließen Sie zuerst [Erste Schritte](getting-started.md) ab.
 
@@ -150,5 +150,5 @@ Die vollständige Referenzimplementierung finden Sie unter `src/example/tag/`.
 
 ## Nächste Schritte
 
-- [Neue Domain hinzufügen](../how-to/add-new-domain.md) — eine Checkliste für produktionsreife Domain-Ergänzungen
+- [Neue Domain hinzufügen](../how-to/add-new-domain.md) — eine Checkliste, um neue Domains produktionsreif hinzuzufügen
 - [Architekturübersicht](../explanation/architecture.md) — die Rolle jeder Schicht verstehen
