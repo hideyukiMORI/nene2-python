@@ -46,7 +46,7 @@ Ersetzen Sie `/path/to/nene2-python` durch den absoluten Pfad zu diesem Reposito
 
 ### Windows + WSL2
 
-Claude Desktop läuft auf Windows, aber das Projekt befindet sich innerhalb von WSL2. Verwenden Sie `wsl` als Befehl, um sie zu verbinden:
+Claude Desktop läuft auf Windows, aber das Projekt befindet sich innerhalb von WSL2. Verwenden Sie `wsl` als Befehl, um beide zu verbinden:
 
 ```json
 {
@@ -128,7 +128,7 @@ server.run(transport="streamable-http")  # HTTP-Streaming
 
 Der MCP-Server läuft als **separater Prozess** von der HTTP-API. `InMemoryXxxRepository` erstellt pro Prozess einen eigenen isolierten Store — Daten, die über MCP geschrieben werden, sind für die HTTP-API nicht sichtbar und umgekehrt.
 
-Um den Zustand zu teilen, zeigen Sie beide Prozesse auf dieselbe persistente Datenbank:
+Um den Zustand zu teilen, richten Sie beide Prozesse auf dieselbe persistente Datenbank aus:
 
 **HTTP-API `.env`**:
 
@@ -148,4 +148,4 @@ DB_NAME=/absolute/path/to/shared.db
 
 Beide Prozesse öffnen dieselbe SQLite-Datei über SQLAlchemy. SQLites WAL-Modus behandelt gleichzeitige Lesevorgänge sicher für leichte Workloads.
 
-> Für hochnebenläufige Produktionsnutzung bevorzugen Sie MySQL oder PostgreSQL.
+> Für den Produktivbetrieb mit hoher Nebenläufigkeit sollten Sie MySQL oder PostgreSQL bevorzugen.

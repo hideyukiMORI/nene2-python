@@ -1,6 +1,6 @@
 # So führen Sie die echten Datenbankintegrationstests aus
 
-Das Standard-`uv run pytest` läuft nur gegen SQLite / In-Memory — schnell und abhängigkeitsfrei. Eine separate Suite unter `tests/integration/` testet die Repository-Schicht gegen **echte PostgreSQL- und MySQL**-Server, die Dialekte, die das Framework zu unterstützen behauptet. Diese Tests **überspringen**, wenn die entsprechende URL-Umgebungsvariable nicht gesetzt ist, sodass sie den Standard-Lauf nie verlangsamen.
+Das Standard-`uv run pytest` läuft nur gegen SQLite / In-Memory — schnell und abhängigkeitsfrei. Eine separate Suite unter `tests/integration/` testet die Repository-Schicht gegen **echte PostgreSQL- und MySQL**-Server, die Dialekte, die das Framework zu unterstützen behauptet. Diese Tests **werden übersprungen**, wenn die entsprechende URL-Umgebungsvariable nicht gesetzt ist, sodass sie den Standard-Lauf nie verlangsamen.
 
 ## Lokal mit Docker ausführen
 
@@ -13,7 +13,7 @@ docker run -d --name nene2-mysql -e MYSQL_ROOT_PASSWORD=nene2 -e MYSQL_DATABASE=
   -p 3306:3306 mysql:8
 ```
 
-Die Suite auf sie zeigen und ausführen:
+Die Suite auf diese Datenbanken ausrichten und ausführen:
 
 ```bash
 export NENE2_TEST_POSTGRES_URL="postgresql+psycopg2://postgres:nene2@127.0.0.1:5432/nene2_test"
@@ -35,4 +35,4 @@ Der `integration-db`-Job in [`.github/workflows/ci.yml`](../../.github/workflows
 
 ## Wie das Schema erstellt wird
 
-Das Fixture erstellt das Schema aus einer SQLAlchemy-`Table`-Definition (`tests/integration/conftest.py`), sodass derselbe `Integer`-Autoincrement-Primärschlüssel auf PostgreSQL zu `SERIAL`, auf MySQL zu `AUTO_INCREMENT` und auf SQLite zu `AUTOINCREMENT` wird — kein handgeschriebenes DDL pro Dialekt. Jeder Test erhält eine frisch erstellte und gelöschte Tabelle.
+Das Fixture erstellt das Schema aus einer SQLAlchemy-`Table`-Definition (`tests/integration/conftest.py`), sodass derselbe `Integer`-Autoincrement-Primärschlüssel auf PostgreSQL zu `SERIAL`, auf MySQL zu `AUTO_INCREMENT` und auf SQLite zu `AUTOINCREMENT` wird — kein handgeschriebenes DDL pro Dialekt. Jeder Test erhält eine frisch erstellte Tabelle, die danach wieder gelöscht wird.

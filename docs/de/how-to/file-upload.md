@@ -22,7 +22,7 @@ async def upload_file(file: UploadFile) -> JSONResponse:
     }, status_code=201)
 ```
 
-**`await file.read()` erfordert `async def`.** Es kann nicht in einem `def`-(synchronen) Handler verwendet werden.
+**`await file.read()` erfordert `async def`.** Es kann nicht in einem synchronen `def`-Handler verwendet werden.
 
 ---
 

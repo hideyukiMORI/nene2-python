@@ -28,7 +28,7 @@ app = FastAPI(lifespan=lifespan)
 
 ## 2. Typsicherer Zugriff auf app.state
 
-`app.state` ist ein `starlette.datastructures.State`-Objekt, dem beliebige Attribute dynamisch hinzugefügt werden können. Da es keine Typannotationen hat, gilt die Typprüfung beim Zugriff nicht.
+`app.state` ist ein `starlette.datastructures.State`-Objekt, dem beliebige Attribute dynamisch hinzugefügt werden können. Da es keine Typannotationen hat, greift beim Zugriff keine Typprüfung.
 
 **Empfohlen: typisierte Zugriffsfunktionen definieren**
 
@@ -74,7 +74,7 @@ with TestClient(app) as client:
     r = client.get("/")  # Lifespan startet und fährt herunter
 ```
 
-Beachten Sie, dass wenn ein anderer Test zuerst `with TestClient(app)` ausgeführt hat, `app.state` möglicherweise bestehen bleibt und es auch ohne `with` zufällig funktioniert. Das ist ein testordnungsabhängiger Fehler, daher verwenden Sie immer einen `with`-Block.
+Beachten Sie: Hat ein anderer Test zuvor `with TestClient(app)` ausgeführt, bleibt `app.state` möglicherweise bestehen, und es funktioniert zufällig auch ohne `with`. Das ist ein testordnungsabhängiger Fehler, daher verwenden Sie immer einen `with`-Block.
 
 **pytest-Fixture-Muster**:
 
@@ -90,7 +90,7 @@ def client() -> Generator[TestClient, None, None]:
         yield c
 ```
 
-Machen Sie den Rückgabetyp zu `Generator[TestClient, None, None]` (nur `TestClient` ist ein Typfehler).
+Geben Sie als Rückgabetyp `Generator[TestClient, None, None]` an (nur `TestClient` ist ein Typfehler).
 
 ---
 

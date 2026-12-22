@@ -1,6 +1,6 @@
 # How-to: benutzerdefinierte Auth-Middleware und request.state
 
-Ein Muster zum Speichern von Authentifizierungs-/Autorisierungsinformationen auf `request.state` aus einer benutzerdefinierten Middleware und zum Abrufen in Handlern über `Depends()`.
+Ein Muster zum Speichern von Authentifizierungs-/Autorisierungsinformationen in `request.state` aus einer benutzerdefinierten Middleware und zum Abrufen in Handlern über `Depends()`.
 
 ---
 
@@ -21,7 +21,7 @@ class AuthUser:
 
 ## 2. Auf request.state in einer JWT-Middleware speichern
 
-Leiten Sie `BaseHTTPMiddleware` ab, um benutzerdefinierte JWT-Überprüfung zu implementieren und einen `AuthUser` auf `request.state.user` zu speichern.
+Erstellen Sie eine Unterklasse von `BaseHTTPMiddleware`, um benutzerdefinierte JWT-Überprüfung zu implementieren und einen `AuthUser` auf `request.state.user` zu speichern.
 
 ```python
 import jwt
@@ -84,7 +84,7 @@ Warum `type: ignore[attr-defined]` benötigt wird: `request.state` ist ein `star
 
 ## 4. Rollenbasierte Zugriffskontrolle
 
-Definieren Sie eine rollenprüfende Depends wie `require_admin()` und wenden Sie sie auf Endpunkte an.
+Definieren Sie eine rollenprüfende Dependency wie `require_admin()` und wenden Sie sie auf Endpunkte an.
 
 ```python
 from typing import Annotated
@@ -112,7 +112,7 @@ def admin_list_users(
 | Benutzerdefinierte `JwtAuthMiddleware` | JWT-Payload prüfen, AuthUser aufbauen | Ja (`request.state.user`) |
 
 **Wann eine benutzerdefinierte Middleware passt**:
-- Sie möchten den JWT-Payload (Rollen, Claims) in Handlern
+- Sie benötigen den JWT-Payload (Rollen, Claims) in den Handlern
 - Sie möchten das Auth-Ergebnis über den gesamten Request-Scope teilen
 
 **Wann `BearerTokenMiddleware` passt**:

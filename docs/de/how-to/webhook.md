@@ -39,7 +39,7 @@ async def github_webhook(request: Request) -> JSONResponse:
 
 ## 2. Stripe-Stil (Signatur mit Zeitstempel)
 
-Stripe sendet `Stripe-Signature: t=<timestamp>,v1=<hex>`. Sie HMAC-en den Zeitstempel + Body.
+Stripe sendet `Stripe-Signature: t=<timestamp>,v1=<hex>`. Der HMAC wird über Zeitstempel + Body berechnet.
 
 ```python
 import hashlib
@@ -71,7 +71,7 @@ async def stripe_webhook(request: Request) -> JSONResponse:
 
 ## 3. Doppeltes Lesen: `await request.body()` → `await request.json()`
 
-Die Signaturverifizierung benötigt die rohen Bytes (`body()`), aber Sie möchten sie danach auch als JSON parsen. FastAPI cached den Body intern, sodass Sie beide aufrufen können.
+Die Signaturverifizierung benötigt die rohen Bytes (`body()`), aber Sie möchten sie danach auch als JSON parsen. FastAPI speichert den Body intern zwischen, sodass Sie beide aufrufen können.
 
 ```python
 @app.post("/webhooks/example")

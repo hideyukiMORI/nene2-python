@@ -101,7 +101,7 @@ Kommentare sind unter einer Notiz verschachtelt.
 
 ### `GET /health`
 
-Gibt den Anwendungs-Gesundheitsstatus zurück.
+Gibt den Health-Status der Anwendung zurück.
 
 **Antwort** `200 OK`
 

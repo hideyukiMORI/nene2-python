@@ -33,7 +33,7 @@ from dataclasses import replace
 article = replace(article, deleted_at=datetime.now(UTC))
 ```
 
-Ein `frozen=True`-Dataclass kann seine Felder nicht direkt mutiert haben, aber `replace()` erstellt eine neue Instanz.
+Die Felder eines `frozen=True`-Dataclass können nicht direkt verändert werden, aber `replace()` erstellt eine neue Instanz.
 
 ---
 

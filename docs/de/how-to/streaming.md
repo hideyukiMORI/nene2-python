@@ -35,7 +35,7 @@ async def stream_events(topic: str) -> StreamingResponse:
     )
 ```
 
-SSE-Format: Jede Nachricht endet mit `data: ...\n\n` (zwei Zeilenumbrüche).
+SSE-Format: Jede Nachricht hat die Form `data: ...\n\n` (mit zwei Zeilenumbrüchen am Ende).
 
 ---
 
@@ -98,7 +98,7 @@ def export_users_csv() -> StreamingResponse:
 
 ## 4. `response_model` kann nicht verwendet werden
 
-`StreamingResponse` ist inkompatibel mit dem `response_model`-Parameter. Es würde im OpenAPI-Schema erscheinen, aber keine Validierung wird durchgeführt.
+`StreamingResponse` ist inkompatibel mit dem `response_model`-Parameter. Das Modell würde zwar im OpenAPI-Schema erscheinen, aber es findet keine Validierung statt.
 
 ```python
 # ❌ response_model nicht bei StreamingResponse angeben

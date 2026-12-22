@@ -57,7 +57,7 @@ Um eine andere `base_url` für einen bestimmten Aufruf zu verwenden, übergeben 
 
 ## Typsichere Konstanten für problem_type verwenden
 
-`problem_type` wird als String-Literal übergeben, daher wird ein Tippfehler nicht von mypy erkannt. Verwalten Sie diese typsicher mit einem `StrEnum` in Ihrem Projekt.
+`problem_type` wird als String-Literal übergeben, daher wird ein Tippfehler nicht von mypy erkannt. Verwalten Sie die Werte typsicher mit einem `StrEnum` in Ihrem Projekt.
 
 ```python
 from enum import StrEnum

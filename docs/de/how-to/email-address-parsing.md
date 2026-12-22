@@ -3,7 +3,7 @@
 ## parseaddr() ist ein nachsichtiger Parser
 
 `email.utils.parseaddr()` parst RFC-2822-Formate (`"Name <addr@example.com>"`),
-aber **es löst bei einer fehlerhaften Adresse keine Ausnahme aus — es gibt einen leeren String zurück**.
+aber **es löst bei einer fehlerhaften Adresse keine Ausnahme aus — es gibt ein Paar leerer Strings zurück**.
 
 ```python
 from email.utils import parseaddr

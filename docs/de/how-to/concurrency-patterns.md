@@ -40,7 +40,7 @@ async def execute(self, input_: ListNotesInput) -> ListNotesOutput:
 Unter dem GIL ist dies für CPU-Parallelismus ungeeignet, aber nützlich als Brücke zu **Legacy-APIs, deren blockierende I/O noch nicht async gemacht wurde**.
 
 - `threading.Lock` / `asyncio.Lock` — gemeinsamen Zustand schützen
-- `ThreadPoolExecutor` — synchrone Funktionen auslagern (zusammen mit FT191 kombinieren)
+- `ThreadPoolExecutor` — synchrone Funktionen auslagern (mit FT191 kombinieren)
 
 ---
 

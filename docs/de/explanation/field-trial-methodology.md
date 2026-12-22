@@ -8,7 +8,7 @@ Dieses Dokument erläutert **warum** die Field-Trial-Schleife (FT) existiert, **
 
 Ein Field Trial implementiert eine echte Arbeitslast auf Basis von nene2-python in einer **isolierten Sandbox** (`/home/xi/docker/nene2-python-FT/ftNNN-*/`), führt die vollständige Prüfsuite aus und dokumentiert die Reibungspunkte, auf die ein Implementierer tatsächlich stößt. Das Ziel ist es, Dokumentation und Design aus der Beobachtung heraus wachsen zu lassen, statt aus Spekulation:
 
-- den Nachweis erbringen, dass die Framework-API **stabil und ergonomisch** über diverse Domains ist;
+- den Nachweis erbringen, dass die Framework-API über verschiedene Domains hinweg **stabil und ergonomisch** ist;
 - **Reibungspunkte** (`F-1`, `F-2`, …) als konkrete, behebbare Beobachtungen aufdecken;
 - **Sicherheitswissen** durch Diagnosen und Cracker-Pentests akkumulieren;
 - das Framework **AI-lesbar** halten, indem Entscheidungen dokumentiert werden.
@@ -23,11 +23,11 @@ Die FT-Schleife war keine einheitliche Aktivität. Ihr Zweck entwickelte sich we
 
 ### Phase 0 — Framework-Feedback-Schleife (FT1–FT6)
 
-Echte Beispielanwendungen (lunchlog, bookshelf, tasklist, wallet, weather, …) übten **Framework-Features** aus: Auth (Bearer/ApiKey), Middleware-Stack, MCP-Server/Client, Transaktionen, `AsyncUseCaseProtocol`. Das Ziel war die **Härtung der eigenen Framework-API**. Erkenntnisse flossen direkt in `nene2.*` zurück.
+Echte Beispielanwendungen (lunchlog, bookshelf, tasklist, wallet, weather, …) erprobten **Framework-Features**: Auth (Bearer/ApiKey), Middleware-Stack, MCP-Server/Client, Transaktionen, `AsyncUseCaseProtocol`. Das Ziel war die **Härtung der eigenen Framework-API**. Erkenntnisse flossen direkt in `nene2.*` zurück.
 
 ### Phase 1 — Systematische stdlib-Validierung (FT7–~FT202)
 
-Sobald die Kern-API stabil war, schwenkte die Schleife auf das Einwickeln **eines Standard-Bibliothek-Moduls pro FT** in eine dünne nene2-HTTP-Schicht um. Jeder FT beantwortet: „Ist die parse → use-case → response-Form des Frameworks für *diese* Domain ergonomisch, und was sind die Safe-Usage-Fallstricke *dieses* Moduls?" Diese Phase erzeugte den Großteil des [FT INDEX](../field-trials/INDEX.md) und des How-to-Korpus.
+Sobald die Kern-API stabil war, schwenkte die Schleife darauf um, **pro FT ein Standard-Bibliothek-Modul** in eine dünne nene2-HTTP-Schicht zu kapseln. Jeder FT beantwortet: „Ist die parse → use-case → response-Form des Frameworks für *diese* Domain ergonomisch, und was sind die Safe-Usage-Fallstricke *dieses* Moduls?" Diese Phase erzeugte den Großteil des [FT INDEX](../field-trials/INDEX.md) und des How-to-Korpus.
 
 ### Phase 2 — Sicherheitsvertiefung (FT203+)
 
@@ -43,9 +43,9 @@ Ab ~FT203 konzentrierte sich die Schleife zunehmend auf **Sicherheitsprimitive**
 
 ## Abschluss — was „fertig" bedeutet
 
-Die erschöpfende stdlib-Durchsicht war nie dazu gedacht, ewig zu laufen, und in Phase 2 ist die **sicherheitsrelevante Standard-Bibliothek-Oberfläche abgedeckt** (Serialisierung, Komprimierung/Archive, Parsing/Markup, Krypto/Auth, Subprocess, Dateisystempfade, Netzwerkeingabe, Regex, numerische Eingabeabsicherung). Das Weiterhüllen rein rechenintensiver Module (`colorsys`, `cmath`, `calendar`, `math`, …) bringt **abnehmende Renditen** gegenüber dem ursprünglichen Zweck.
+Die erschöpfende stdlib-Durchsicht war nie dazu gedacht, ewig zu laufen, und in Phase 2 ist die **sicherheitsrelevante Standard-Bibliothek-Oberfläche abgedeckt** (Serialisierung, Komprimierung/Archive, Parsing/Markup, Krypto/Auth, Subprocess, Dateisystempfade, Netzwerkeingabe, Regex, numerische Eingabeabsicherung). Das weitere Kapseln rein rechenintensiver Module (`colorsys`, `cmath`, `calendar`, `math`, …) bringt **abnehmenden Nutzen** gegenüber dem ursprünglichen Zweck.
 
-Die FT-Schleife gilt daher als **als erschöpfender Sweep abgeschlossen** und wechselt in den **Wartungs- + On-Demand**-Modus. Ein neuer FT ist nur dann gerechtfertigt, wenn einer dieser Auslöser eintritt:
+Die FT-Schleife ist daher **als erschöpfender Sweep abgeschlossen** und wechselt in den **Wartungs- + On-Demand**-Modus. Ein neuer FT ist nur dann gerechtfertigt, wenn einer dieser Auslöser eintritt:
 
 1. **Neue Framework-Fähigkeit** muss validiert werden (zurück zum Phase-0-Feedback-Stil).
 2. **Eine neue Abhängigkeit** (stdlib oder Drittanbieter) wird *in das Framework oder die Beispiele aufgenommen* — vor der Nutzung validieren.
@@ -56,14 +56,14 @@ Im Wartungsmodus sind die wiederkehrenden Pflichten der monatliche `uv lock --up
 
 ### Wie man entscheidet, ob man aufhört oder weitermacht
 
-- Wenn ein FT-Kandidat **keinem** der vier Auslöser oben zugeordnet werden kann, ziehen Sie es vor, ihn **nicht** durchzuführen — schließen Sie die Schleife und investieren Sie den Zyklus stattdessen in offene Issues oder Framework-Features.
+- Wenn ein FT-Kandidat **keinem** der vier Auslöser oben zugeordnet werden kann, führen Sie ihn besser **nicht** durch — schließen Sie die Schleife und investieren Sie den Zyklus stattdessen in offene Issues oder Framework-Features.
 - „Abschluss" ist eine dokumentierte Entscheidung, keine Zahl. Halten Sie die Entscheidung in [`docs/todo/current.md`](../todo/current.md) fest (und aktualisieren Sie den [FT INDEX](../field-trials/INDEX.md)-Fußbereich), wenn die Schleife pausiert wird.
 
 ---
 
 ## Klassifizierung von Reibung und Entscheidungen
 
-Wenn ein On-Demand-FT durchgeführt wird, dokumentieren Sie jeden Reibungspunkt (F-1, F-2, …) mit einer **Art** und einer **Entscheidung**, damit die Erkenntnisse konsistent und analysierbar über alle Trials hinweg bleiben, statt als Freitext.
+Wenn ein On-Demand-FT durchgeführt wird, dokumentieren Sie jeden Reibungspunkt (F-1, F-2, …) mit einer **Art** und einer **Entscheidung**, damit die Erkenntnisse konsistent und analysierbar über alle Trials hinweg bleiben, statt als Freitext erfasst zu werden.
 
 **Reibungsarten**
 
@@ -75,7 +75,7 @@ Wenn ein On-Demand-FT durchgeführt wird, dokumentieren Sie jeden Reibungspunkt 
 | `process-gap` | Tooling-/Workflow-Reibung (CI, Prüfungen, Gerüste), nicht die API selbst. |
 | `python-idiomatic-trade-off` | Python-spezifische Reibung (Pydantic v2-Coercion, async/await, `uv lock`, mypy strict) ohne eindeutige „richtige" Antwort. |
 
-Die letzte Art ersetzt NeNes renovierungsspezifisches `legacy-preserved`, das auf ein Python-Framework der grünen Wiese nicht zutrifft.
+Die letzte Art ersetzt NeNes renovierungsspezifisches `legacy-preserved`, das auf ein von Grund auf neues Python-Framework nicht zutrifft.
 
 **Entscheidungsarten** — jede Reibung löst sich in genau eine auf:
 
@@ -86,7 +86,7 @@ Die letzte Art ersetzt NeNes renovierungsspezifisches `legacy-preserved`, das au
 | `keep` | So belassen und die Begründung festhalten. |
 | `defer` | Als Follow-up-Issue mit angegebenem Grund verfolgen — der einzige Fall, in dem ein Issue den FT-PR überlebt (CLAUDE.md §12). |
 
-Diese Taxonomie wurde aus dem Schwester-Repo-Governance-Vorschlag (#545) destilliert. Der Rest dieses Vorschlags (Bootstrap-Skript, ein dediziertes ADR, ein separates FT-README) war bereits durch CLAUDE.md §12, die bestehende [Berichtsvorlage](../templates/field-trial-report.md) und dieses Dokument abgedeckt — oder wurde durch das Erreichen seines Abschlusses wertlos.
+Diese Taxonomie wurde aus dem Schwester-Repo-Governance-Vorschlag (#545) destilliert. Der Rest dieses Vorschlags (Bootstrap-Skript, ein dediziertes ADR, ein separates FT-README) war bereits durch CLAUDE.md §12, die bestehende [Berichtsvorlage](../templates/field-trial-report.md) und dieses Dokument abgedeckt — oder ist weitgehend wertlos geworden, seit die Schleife ihren Abschluss erreicht hat.
 
 ---
 
@@ -95,6 +95,6 @@ Diese Taxonomie wurde aus dem Schwester-Repo-Governance-Vorschlag (#545) destill
 | Phase | Bereich | Zweck | Status |
 |---|---|---|---|
 | 0 — Framework-Feedback | FT1–FT6 | nene2-API härten | ✅ abgeschlossen |
-| 1 — stdlib-Validierung | FT7–~FT202 | Ergonomie bestätigen + Dokumentation ausbauen | ✅ durchgegangen |
+| 1 — stdlib-Validierung | FT7–~FT202 | Ergonomie bestätigen + Dokumentation ausbauen | ✅ durchgearbeitet |
 | 2 — Sicherheitsvertiefung | FT203+ | Sicherheitsprimitive als Audit-Checkliste | ✅ Oberfläche abgedeckt |
 | Wartung + On-Demand | — | FT nur bei den 4 Auslösern; monatliche Abhängigkeiten | 🔄 aktuell |

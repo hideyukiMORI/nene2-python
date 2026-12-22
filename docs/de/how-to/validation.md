@@ -1,6 +1,6 @@
 # How-to: Validierungsfehler behandeln
 
-So geben Sie Domain-Validierungsfehler an den Client zurück mit `ValidationException` und `ValidationError` aus `nene2.validation`.
+So geben Sie Domain-Validierungsfehler mit `ValidationException` und `ValidationError` aus `nene2.validation` an den Client zurück.
 
 ---
 
@@ -20,7 +20,7 @@ class ValidationCode(StrEnum):
     OUT_OF_RANGE = "out_of_range"
 ```
 
-Ein `StrEnum` zu verwenden:
+Ein `StrEnum`-Member:
 - kann direkt an den `ValidationError`-Konstruktor übergeben werden (typsicher)
 - serialisiert zu seinem String-Wert in JSON
 - ermöglicht IDE-Vervollständigung und statische Analyse
@@ -123,7 +123,7 @@ Im Frontend behandeln Sie `field: "request"` als Fehler für das gesamte Formula
 
 ## 6. Integration mit ErrorHandlerMiddleware
 
-Das Hinzufügen von `nene2.middleware.ErrorHandlerMiddleware` zur App wandelt eine `ValidationException` automatisch in eine 422 Problem Details-Antwort um.
+Das Hinzufügen von `nene2.middleware.ErrorHandlerMiddleware` zur App wandelt eine `ValidationException` automatisch in eine 422-Problem-Details-Antwort um.
 
 ```python
 from nene2.middleware import ErrorHandlerMiddleware
@@ -151,4 +151,4 @@ def list_posts(after: str | None = Query(None)) -> JSONResponse:
         # mit cursor_id fortfahren
 ```
 
-Fangen Sie Dekodierungsfehler wie `binascii.Error` zusammen über `ValueError` / `Exception` ab und geben Sie `400 Bad Request` zurück — dies ist ein Benutzereingabefehler, kein Serverfehler.
+Fangen Sie Dekodierungsfehler wie `binascii.Error` über eine Basisklasse wie `ValueError` / `Exception` ab und geben Sie `400 Bad Request` zurück — dies ist ein Benutzereingabefehler, kein Serverfehler.

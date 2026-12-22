@@ -11,7 +11,7 @@ Der Publish-Workflow verwendet Trusted Publishing und GitHub Environments. Dies 
    - Workflow: `publish.yml`
    - Environment: `pypi` (auf pypi.org) und `testpypi` (auf test.pypi.org)
    - Registriert unter https://pypi.org/manage/account/publishing/ und dem TestPyPI-Äquivalent.
-2. **GitHub-Repo → Settings → Environments**: `testpypi` und `pypi` existieren (fügen Sie bei Bedarf erforderliche Reviewer auf `pypi` für ein manuelles Genehmigungstor hinzu).
+2. **GitHub-Repo → Settings → Environments**: `testpypi` und `pypi` existieren (fügen Sie bei Bedarf erforderliche Reviewer auf `pypi` für eine manuelle Freigabe hinzu).
 
 Das Paket ist **veröffentlicht** — `pip install nene2-python` installiert die neueste Version (v1.8.163+) direkt von PyPI.
 
@@ -23,7 +23,7 @@ Das Paket ist **veröffentlicht** — `pip install nene2-python` installiert die
    uv lock
    ```
 3. **PR öffnen**, CI bestehen (der `package-build`-Job validiert die Distribution) und in `main` mergen.
-4. **Tag und Push** des Releases:
+4. **Release taggen und pushen**:
    ```bash
    git checkout main && git pull
    git tag vX.Y.Z
@@ -43,10 +43,10 @@ uv pip install --python /tmp/verify/bin/python dist/*.whl
 /tmp/verify/bin/python -c "import nene2; print('OK')"   # sauberer Import; example/tests dürfen NICHT importierbar sein
 ```
 
-Ab v1.8.163 besteht dies: `twine check` meldet `PASSED`, das Wheel importiert sauber in einer frischen venv, und nur `src/nene2` wird ausgeliefert (`example`/`tests` werden durch `[tool.hatch.build.targets.wheel] packages = ["src/nene2"]` ausgeschlossen).
+Stand v1.8.163 läuft diese Prüfung erfolgreich durch: `twine check` meldet `PASSED`, das Wheel importiert sauber in einer frischen venv, und nur `src/nene2` wird ausgeliefert (`example`/`tests` werden durch `[tool.hatch.build.targets.wheel] packages = ["src/nene2"]` ausgeschlossen).
 
 ## Hinweise
 
-- **Versionierung**: `pyproject.toml` `version` ist die einzige Quelle der Wahrheit und wird pro FT / Feature / Fix-PR erhöht. Git-`v*`-Tags werden selektiv zum Release-Zeitpunkt erstellt (der Publish-Workflow wird nur bei Tags ausgelöst), sodass `pyproject` den Tags voraus läuft.
-- **CHANGELOG-Granularität**: Pro-Version-Einzeiler befinden sich in der [`docs/todo/current.md`](../todo/current.md)-Meilenstein-Tabelle; `CHANGELOG.md` enthält auf Release zusammengefasste Einträge.
+- **Versionierung**: `pyproject.toml` `version` ist die einzige Quelle der Wahrheit und wird pro FT / Feature / Fix-PR erhöht. Git-`v*`-Tags werden selektiv zum Release-Zeitpunkt erstellt (der Publish-Workflow wird nur bei Tags ausgelöst), sodass `pyproject` den Tags vorausläuft.
+- **CHANGELOG-Granularität**: Pro-Version-Einzeiler befinden sich in der [`docs/todo/current.md`](../todo/current.md)-Meilenstein-Tabelle; `CHANGELOG.md` enthält je Release zusammengefasste Einträge.
 - Dieses Verfahren entspricht dem **FT7-Klassen-"publish flow"-Trial** (#541): Der Ablauf ist vollständig betriebsbereit — v1.8.163 wurde darüber auf PyPI veröffentlicht und ist über `pip install nene2-python` installierbar.

@@ -58,7 +58,7 @@ class SqlAlchemyBookRepository(BookRepositoryInterface):
         )
 ```
 
-> Verwenden Sie `dict[str, Any]` — nicht `dict[str, object]`. `fetch_one()` / `fetch_all()` gibt `dict[str, Any]` zurück, sodass `row["id"]` `Any` ist, das unter `mypy --strict` ohne Casts `int` zugewiesen werden kann. Die Verwendung von `dict[str, object]` erfordert stattdessen `# type: ignore[call-overload]` und löst Folge-`unused-ignore`-Fehler aus.
+> Verwenden Sie `dict[str, Any]` — nicht `dict[str, object]`. `fetch_one()` / `fetch_all()` gibt `dict[str, Any]` zurück, sodass `row["id"]` `Any` ist und sich unter `mypy --strict` ohne Casts an `int` zuweisen lässt. Die Verwendung von `dict[str, object]` erfordert stattdessen `# type: ignore[call-overload]` und löst Folge-`unused-ignore`-Fehler aus.
 
 ### Vollständige Implementierung
 
@@ -148,7 +148,7 @@ def _build_repository(cfg: AppSettings) -> BookRepositoryInterface:
     return InMemoryBookRepository()      # Fallback für Tests / lokale Entwicklung
 ```
 
-> Wickeln Sie den if/else-Zweig in eine Hilfsfunktion wie `_build_repository()` ein, die den Interface-Typ zurückgibt. Das ist sauberer als das Deklarieren von `repo: BookRepositoryInterface` vor einem if/else-Block in `create_app()` — beide Ansätze erfüllen `mypy --strict`, aber der Helfer hält `create_app()` lesbar.
+> Kapseln Sie den if/else-Zweig in einer Hilfsfunktion wie `_build_repository()`, die den Interface-Typ zurückgibt. Das ist sauberer als das Deklarieren von `repo: BookRepositoryInterface` vor einem if/else-Block in `create_app()` — beide Ansätze erfüllen `mypy --strict`, aber der Helfer hält `create_app()` lesbar.
 
 > `StaticPool` ist für SQLite-In-Memory-Datenbanken (`DB_NAME=:memory:`) erforderlich, um zu verhindern, dass SQLAlchemy mehrere Verbindungen öffnet — von denen jede eine leere Datenbank sehen würde. Dateibasiertes SQLite und andere Adapter benötigen es nicht.
 
@@ -161,7 +161,7 @@ def _build_repository(cfg: AppSettings) -> BookRepositoryInterface:
 | Operation | Rückgabewert |
 |---|---|
 | `INSERT` | `lastrowid` — der automatisch generierte ganzzahlige Primärschlüssel der neuen Zeile |
-| `UPDATE` / `DELETE` | `rowcount` — Anzahl der betroffenen Zeilen (0 wenn nichts zutraf) |
+| `UPDATE` / `DELETE` | `rowcount` — Anzahl der betroffenen Zeilen (0, wenn nichts zutraf) |
 
 Verwenden Sie `lastrowid`, um die Entity nach INSERT zu rekonstruieren:
 
@@ -182,7 +182,7 @@ if affected == 0:
 
 ## 4. Entities mit `datetime`-Feldern
 
-Wenn Ihre Entity ein `created_at: datetime`-Feld hat, das durch ein datenbankgeneriertes `DEFAULT CURRENT_TIMESTAMP` unterstützt wird, verwenden Sie `parse_db_datetime()` aus `nene2.database`.
+Wenn Ihre Entity ein `created_at: datetime`-Feld hat, das durch ein datenbankgeneriertes `DEFAULT CURRENT_TIMESTAMP` befüllt wird, verwenden Sie `parse_db_datetime()` aus `nene2.database`.
 
 ### Warum es benötigt wird
 
@@ -192,7 +192,7 @@ SQLite speichert `CURRENT_TIMESTAMP` als **einfachen String** (`"2026-05-20 12:3
 |---|---|---|
 | SQLite | `"2026-05-20 12:34:56"` (str) | `datetime(…, tzinfo=UTC)` |
 | MySQL/PostgreSQL | naives `datetime`-Objekt | `datetime(…, tzinfo=UTC)` |
-| MySQL/PostgreSQL | bewusstes `datetime`-Objekt | unverändert |
+| MySQL/PostgreSQL | zeitzonenbehaftetes `datetime`-Objekt | unverändert |
 
 ### SELECT-nach-INSERT-Muster
 

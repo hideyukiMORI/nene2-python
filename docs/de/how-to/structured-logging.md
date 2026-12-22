@@ -1,6 +1,6 @@
 # How-to: Strukturiertes Logging (structlog)
 
-So konfigurieren Sie structlog mit `nene2.log` und `RequestLoggingMiddleware` sowie das Muster zur Weitergabe des Request-Kontexts.
+So konfigurieren Sie structlog mit `nene2.log` und `RequestLoggingMiddleware` – und so geben Sie den Request-Kontext weiter.
 
 ---
 
@@ -72,4 +72,4 @@ headers = {"X-Request-Id": "test-req-001"}
 headers = {"X-Request-Id": "550e8400-e29b-41d4-a716-446655440000"}
 ```
 
-Um eine Request-ID in Tests zu fixieren, generieren Sie eine mit `uuid.uuid4()` oder verwenden Sie einen festen UUID-v4-String (dritte Gruppe `4xxx`, vierte Gruppe `[89ab]xxx`). Dieses Design ist beabsichtigt als Schutz vor Log-Injection.
+Um eine Request-ID in Tests zu fixieren, generieren Sie eine mit `uuid.uuid4()` oder verwenden Sie einen festen UUID-v4-String (dritte Gruppe `4xxx`, vierte Gruppe `[89ab]xxx`). Dieses Design ist als Schutz vor Log-Injection beabsichtigt.

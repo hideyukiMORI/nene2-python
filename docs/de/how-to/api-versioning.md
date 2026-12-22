@@ -26,7 +26,7 @@ app.include_router(v1_router)
 app.include_router(v2_router)
 ```
 
-Das `prefix` eines `APIRouter` wird **automatisch vorangestellt** an die Pfade innerhalb des Routers. Sie schreiben `/v1` nicht in den router-internen Pfaden (es würde doppelt erscheinen).
+Das `prefix` eines `APIRouter` wird den Pfaden innerhalb des Routers **automatisch vorangestellt**. Sie schreiben `/v1` nicht in den router-internen Pfaden (es würde doppelt erscheinen).
 
 ---
 
