@@ -31,7 +31,7 @@ def create_order(
 ## 2. Garder la séparation avec le UseCase
 
 Pour maintenir l'indépendance HTTP du UseCase, ne passez pas `BackgroundTasks` dedans.
-Recevez l'événement dans la couche handler et ajoutez-le aux BackgroundTasks là.
+Recevez le résultat dans la couche handler et ajoutez la tâche aux BackgroundTasks là.
 
 ```python
 # ✅ le UseCase ne sait pas que BackgroundTasks existe

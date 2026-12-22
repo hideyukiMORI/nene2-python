@@ -161,6 +161,6 @@ def list_posts(after: str | None = Query(None)) -> JSONResponse:
         # continuer en utilisant cursor_id
 ```
 
-Capturez les échecs de décodage comme `binascii.Error` ensemble via `ValueError` /
+Interceptez les échecs de décodage tels que `binascii.Error` via une classe de base comme `ValueError` /
 `Exception` et retournez `400 Bad Request` — c'est une erreur d'entrée utilisateur, pas une
 erreur serveur.

@@ -24,7 +24,7 @@ Le package est **publié** — `pip install nene2-python` installe la dernière 
 ## Procédure de release (par release)
 
 1. **Mettre à jour `CHANGELOG.md`** — ajouter une section `## [X.Y.Z] — YYYY-MM-DD`. L'étape
-   GitHub Release extrait les notes en correspondant à cet en-tête, donc la section doit exister
+   GitHub Release extrait les notes en repérant cet en-tête, donc la section doit exister
    sinon les notes de release seront vides.
 2. **Bumper la version** dans `pyproject.toml` et rafraîchir le lock :
    ```bash

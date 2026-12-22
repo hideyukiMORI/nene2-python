@@ -65,7 +65,7 @@ def test_order_logs(caplog: pytest.LogCaptureFixture) -> None:
 
 ## 4. X-Request-Id n'est transmis qu'en forme UUID v4
 
-`RequestIdMiddleware` n'accepte un `X-Request-Id` fourni par le client qu'en forme UUID v4.
+`RequestIdMiddleware` n'accepte un `X-Request-Id` fourni par le client qu'au format UUID v4.
 Une valeur non-UUID (comme `"test-id-001"`) est silencieusement remplacée par un nouveau UUID.
 
 ```python

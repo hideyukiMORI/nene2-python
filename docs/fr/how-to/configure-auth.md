@@ -49,7 +49,7 @@ curl -H "X-Api-Key: key1" http://localhost:8080/notes
 ## Utiliser les deux simultanément (condition ET)
 
 Quand les deux middlewares sont ajoutés via `add_middleware`, les requêtes doivent passer **les deux**
-vérifications (condition ET). Un Bearer token seul ou une clé API seule resulte en 401.
+vérifications (condition ET). Un Bearer token seul ou une clé API seule entraîne une réponse 401.
 
 ## Authentification exclusive (Bearer Token OU clé API)
 

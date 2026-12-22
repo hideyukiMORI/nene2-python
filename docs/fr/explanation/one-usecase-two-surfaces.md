@@ -1,7 +1,7 @@
 # Un UseCase, deux surfaces (HTTP + MCP)
 
 La promesse centrale de NENE2 est d'être **"prêt pour la livraison LLM"** : la même logique de
-domaine est délivrée à la fois comme une API JSON HTTP pour les applications *et* comme des outils
+domaine est exposée à la fois sous forme d'API JSON HTTP pour les applications *et* comme des outils
 [MCP](https://modelcontextprotocol.io/) pour les agents LLM — écrite une seule fois, sans duplication
 par surface. Cette page montre précisément comment, dans l'application de référence.
 
@@ -39,7 +39,7 @@ le corps Pydantic et le `response_model`.
 
 ## Ce que cela vous apporte
 
-- Écrire et tester le domaine **une seule fois** ; le délivrer aux applications (HTTP) et aux
+- Écrire et tester le domaine **une seule fois** ; l'exposer aux applications (HTTP) et aux
   agents (MCP) depuis le même chemin de code.
 - Un bug corrigé dans le UseCase est corrigé sur **les deux** surfaces simultanément.
 - Les nouveaux domaines sont accessibles aux agents dès que leurs UseCases existent — `mcp.py`
@@ -56,7 +56,7 @@ surfaces sont interchangeables :
 - les deux écritures atterrissent dans un même store.
 
 Cela protège le différenciateur sous forme de test de régression — si les deux surfaces divergent
-jamais, la CI échoue.
+un jour, la CI échoue.
 
 ## Ce qui est partagé, et ce qui ne l'est pas
 

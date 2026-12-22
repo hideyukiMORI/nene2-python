@@ -205,7 +205,7 @@ app.add_middleware(
 
 Starlette applique le middleware dans l'**ordre inverse d'enregistrement** — le dernier enregistré
 devient la couche la plus externe. Enregistrez `ErrorHandlerMiddleware` en premier pour qu'il
-capture toutes les exceptions de chaque autre middleware.
+soit la couche la plus interne et capture toutes les exceptions non gérées des handlers de route.
 
 | Middleware | Arguments nommés | Défaut |
 |---|---|---|
@@ -216,7 +216,7 @@ capture toutes les exceptions de chaque autre middleware.
 | `RequestSizeLimitMiddleware` | `max_bytes: int` | `1_048_576` (1 Mio) |
 | `ThrottleMiddleware` | `limit: int`, `window: int` | `60`, `60` |
 
-`ThrottleMiddleware` n'a pas de flag `enabled` — encapsulez avec `if settings.throttle_enabled:` pour le désactiver.
+`ThrottleMiddleware` n'a pas de flag `enabled` — encapsulez son enregistrement dans `if settings.throttle_enabled:` pour le rendre optionnel.
 
 > **Note — spoofing de `X-Forwarded-For`** : La clé de limitation de débit est dérivée du
 > premier élément de l'en-tête `X-Forwarded-For`, que les clients peuvent falsifier. En
@@ -459,8 +459,8 @@ class TransferUseCase:
 `transactional()` utilise `engine.begin()` en interne — toute exception dans le callback
 déclenche un rollback automatique.
 
-**Tests avec InMemory :** Implémentez `DatabaseTransactionManagerInterface` avec un executor
-no-op qui appelle le callback directement. Les méthodes `_in_tx` sur le repository InMemory
+**Tests avec InMemory :** Implémentez `DatabaseTransactionManagerInterface` de sorte qu'elle appelle directement le callback avec un executor
+no-op. Les méthodes `_in_tx` sur le repository InMemory
 ignorent l'executor et opèrent sur leur store en mémoire.
 
 ### `DatabaseHealthCheck`
@@ -566,7 +566,7 @@ raise ValidationException(errors)
 
 ### `TtlCache[V]`
 
-Cache en mémoire thread-safe avec expiration TTL par clé. Utilisez pour les clés d'idempotence,
+Cache en mémoire thread-safe avec expiration TTL par clé. Utilisez-le pour les clés d'idempotence,
 les lookups à courte durée de vie, ou les auxiliaires de limitation de débit.
 
 ```python

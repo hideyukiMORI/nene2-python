@@ -44,7 +44,7 @@ Utilise un algorithme à fenêtre fixe indexé sur l'IP du client. Dépasser la 
 | Variable | Défaut | Description |
 |---|---|---|
 | `CORS_ENABLED` | `false` | Activer le middleware CORS |
-| `CORS_ORIGINS` | `[]` | Origines autorisées (séparées par des virgules) |
+| `CORS_ORIGINS` | `[]` | Origines autorisées (tableau JSON) |
 | `CORS_ALLOW_CREDENTIALS` | `false` | Autoriser les credentials |
 | `CORS_ALLOW_METHODS` | `GET,POST,PUT,DELETE,OPTIONS` | Méthodes autorisées |
 | `CORS_ALLOW_HEADERS` | `*` | En-têtes autorisés |

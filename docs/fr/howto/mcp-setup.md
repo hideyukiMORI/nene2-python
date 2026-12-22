@@ -8,7 +8,7 @@ CRUD directement.
 
 ## Prérequis
 
-- `uv sync` complété
+- `uv sync` exécuté
 - Environnement Python 3.12+
 
 ## Configuration de Claude Desktop

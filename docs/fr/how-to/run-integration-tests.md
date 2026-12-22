@@ -3,7 +3,7 @@
 `uv run pytest` par défaut s'exécute uniquement contre SQLite / en mémoire — rapide et sans
 dépendances. Une suite séparée dans `tests/integration/` teste la couche repository contre de
 **vrais serveurs PostgreSQL et MySQL**, les dialectes que le framework prétend supporter. Ces
-tests se **sautent** automatiquement sauf si la variable d'environnement URL correspondante est
+tests sont automatiquement **ignorés** sauf si la variable d'environnement URL correspondante est
 définie, donc ils ne ralentissent jamais l'exécution par défaut.
 
 ## Exécuter localement avec Docker
