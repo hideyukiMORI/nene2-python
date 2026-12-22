@@ -3,7 +3,7 @@
 ## Python's Decimal accepte les chiffres Unicode pleine largeur
 
 `decimal.Decimal()` interprète les chiffres Unicode pleine largeur (U+FF10–U+FF19 :
-０１２３４５６７８９) comme des nombres directement. Quand un utilisateur soumet des chiffres
+０１２３４５６７８９) directement comme des nombres. Quand un utilisateur soumet des chiffres
 pleine largeur via une API HTTP, ils peuvent **passer directement à travers un champ Pydantic `str`**.
 
 ```python

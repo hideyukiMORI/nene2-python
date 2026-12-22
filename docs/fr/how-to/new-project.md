@@ -17,7 +17,7 @@ uv init --name my-api --no-workspace
 
 ## 2. Ajouter nene2 comme dépendance
 
-Installer depuis GitHub (stable, dernière version) :
+Installez depuis GitHub (stable, dernière version) :
 
 ```bash
 uv add "nene2-python @ git+https://github.com/hideyukiMORI/nene2-python.git"
@@ -137,14 +137,14 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
 app = create_app()
 ```
 
-> **Note sur l'ordre des middleware :** Le `add_middleware` de Starlette applique les middleware
+> **Note sur l'ordre des middlewares :** Le `add_middleware` de Starlette applique les middlewares
 > dans l'ordre inverse d'enregistrement — le dernier enregistré devient la couche la plus externe.
 > Enregistrez `ErrorHandlerMiddleware` en premier pour qu'il soit la couche la plus interne et capture les
 > exceptions non gérées des handlers de route.
 
 > **Règle CORS + Auth** : Enregistrez toujours `CORSMiddleware` *après* les middlewares d'auth.
 > Dans l'ordre inverse de Starlette, "dernier enregistré = le plus externe" signifie que CORS
-> englobe l'auth, de sorte que les requêtes preflight de navigateur (`OPTIONS`) sont traitées
+> englobe l'auth, de sorte que les requêtes preflight des navigateurs (`OPTIONS`) sont traitées
 > avant l'authentification.
 
 ## 6. Démarrer le serveur de développement

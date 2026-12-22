@@ -22,7 +22,7 @@ def list_items(pagination: Annotated[PaginationQueryParser, Depends()]) -> JSONR
     result = use_case.execute(pagination.limit, pagination.offset)
 ```
 
-**Héritage (basé sur Request)** :
+**Ancienne méthode (basée sur Request)** :
 
 ```python
 from nene2.http import PaginationQueryParser
@@ -55,7 +55,7 @@ return problem_details_response("not-found", "Not Found", 404, "Note 42 not foun
 
 ### `PaginationQuery`
 
-Dataclass retourné par `PaginationQueryParser.parse()`. Contient `limit: int` et `offset: int`.
+Dataclass retournée par `PaginationQueryParser.parse()`. Contient `limit: int` et `offset: int`.
 
 ### `HealthCheckProtocol` / `HealthStatus`
 
@@ -86,7 +86,7 @@ check_precondition(request, etag)
 
 ### Helpers de paramètres de requête
 
-Analyseurs typés pour les schémas de requête courants (lèvent `ValidationException` sur entrée invalide) :
+Analyseurs typés pour les formes courantes de paramètres de requête (lèvent `ValidationException` en cas d'entrée invalide) :
 
 ```python
 from nene2.http import query_array, query_bool, query_comma_separated, query_int, query_string
@@ -101,7 +101,7 @@ Conteneur de valeurs à portée de requête pour l'injection de dépendances (vo
 
 ### `PaginationDep`
 
-Alias `Depends()` FastAPI pour `PaginationQueryParser` — préféré à l'analyse manuelle.
+Alias `Depends()` FastAPI pour `PaginationQueryParser` — à préférer à l'analyse manuelle.
 
 ---
 
@@ -133,8 +133,8 @@ class MyAsyncUseCase:
 assert isinstance(MyAsyncUseCase(), AsyncUseCaseProtocol)
 ```
 
-> **Note** : les vérifications `isinstance` vérifient uniquement la présence de l'attribut.
-> La distinction async/sync est appliquée statiquement par `mypy --strict`.
+> **Note** : `isinstance` vérifie uniquement la présence de l'attribut.
+> La distinction async/sync est garantie statiquement par `mypy --strict`.
 
 ---
 
@@ -188,7 +188,7 @@ app.add_middleware(
 
 | Méthode | Signature | Objectif |
 |---|---|---|
-| `handles` | `(exc: Exception) -> bool` | Retourner `True` si ce handler possède l'exception |
+| `handles` | `(exc: Exception) -> bool` | Retourner `True` si ce handler prend en charge l'exception |
 | `handle` | `(exc: Exception) -> Response` | Convertir l'exception en réponse HTTP |
 
 ### Autres middleware
@@ -199,7 +199,7 @@ app.add_middleware(
 | `RequestIdMiddleware` | `nene2.middleware.request_id` | Générer / propager `X-Request-ID` |
 | `RequestLoggingMiddleware` | `nene2.middleware.request_logging` | Journalisation structurée des requêtes / réponses |
 | `RequestSizeLimitMiddleware` | `nene2.middleware.request_size_limit` | Rejeter les corps de requête trop volumineux |
-| `ThrottleMiddleware` | `nene2.middleware.throttle` | Limitation de débit par fenêtre fixe par IP |
+| `ThrottleMiddleware` | `nene2.middleware.throttle` | Limitation de débit à fenêtre fixe, par IP |
 
 #### Arguments `add_middleware`
 
@@ -257,13 +257,13 @@ if settings.cors_enabled:
 
 > **Règle CORS + Auth** : Enregistrez toujours `CORSMiddleware` *après* les middlewares d'auth.
 > Dans l'ordre inverse de Starlette, "dernier enregistré = le plus externe" signifie que CORS
-> englobe l'auth, de sorte que les requêtes preflight de navigateur (`OPTIONS`) sont traitées
+> englobe l'auth, de sorte que les requêtes preflight des navigateurs (`OPTIONS`) sont traitées
 > avant l'authentification.
 
 ### `setup_middlewares()`
 
 Enregistre la pile middleware complète de nene2 dans le bon ordre LIFO (y compris CORS optionnel).
-Préférez ceci aux appels `add_middleware` manuels quand vous n'avez pas besoin de middleware personnalisé.
+Préférez cette fonction aux appels `add_middleware` manuels quand vous n'avez pas besoin de middleware personnalisé.
 
 ```python
 from nene2.middleware import setup_middlewares
@@ -278,18 +278,18 @@ setup_middlewares(
 )
 ```
 
-Voir le [guide how-to middleware-stack](../how-to/middleware-stack.md).
+Voir le [guide pratique sur la pile middleware](../how-to/middleware-stack.md).
 
 ### `SimpleDomainHandler`
 
-Helper pour construire `DomainExceptionHandlerProtocol` à partir d'un type d'exception et d'un code statut.
+Helper pour construire une implémentation de `DomainExceptionHandlerProtocol` à partir d'un type d'exception et d'un code de statut.
 
 ### Stockage de limitation de débit
 
 | Symbole | Rôle |
 |---|---|
 | `RateLimitStorageProtocol` | Stockage enfichable pour les compteurs de throttle |
-| `InMemoryRateLimitStorage` | Implémentation en processus par défaut |
+| `InMemoryRateLimitStorage` | Implémentation par défaut, interne au processus |
 | `ThrottleMiddleware` | Accepte un `storage=` optionnel pour les backends personnalisés |
 
 ---
@@ -298,7 +298,7 @@ Helper pour construire `DomainExceptionHandlerProtocol` à partir d'un type d'ex
 
 ### `LocalTokenVerifier`
 
-Vérifie les tokens contre une liste statique en utilisant `secrets.compare_digest`.
+Compare les tokens à une liste statique en utilisant `secrets.compare_digest`.
 
 ```python
 from nene2.auth import LocalTokenVerifier
@@ -314,8 +314,8 @@ Contrats structurels pour les vérificateurs et émetteurs personnalisés (p. ex
 
 ### `TokenVerificationException`
 
-Levez ceci depuis un vérificateur pour signaler un token invalide.
-`BearerTokenMiddleware` le mappe vers `401 Unauthorized`.
+Levez cette exception depuis un vérificateur pour signaler un token invalide.
+`BearerTokenMiddleware` la convertit en `401 Unauthorized`.
 
 ### `CompositeAuthMiddleware`
 
@@ -398,7 +398,7 @@ result = mgr.transactional(
 
 #### Combiner `transactional()` avec le schéma Repository
 
-Quand un UseCase doit effectuer plusieurs écritures atomiques, définissez des variantes `_in_tx`
+Quand un UseCase doit effectuer plusieurs écritures de façon atomique, définissez des variantes `_in_tx`
 sur l'interface du repository qui acceptent un `executor` explicite. Le UseCase passe l'executor
 lié à la transaction depuis le callback vers chaque méthode `_in_tx`.
 
@@ -528,7 +528,7 @@ Méthodes :
 ### `McpHttpClientProtocol`
 
 Contrat structurel pour les clients HTTP MCP personnalisés. Implémentez `get()`, `post()`,
-`put()`, `delete()` retournant `McpHttpResponse`, et `has_authentication() -> bool`.
+`put()` et `delete()`, qui retournent chacune une `McpHttpResponse`, ainsi que `has_authentication() -> bool`.
 
 ---
 
@@ -567,7 +567,7 @@ raise ValidationException(errors)
 ### `TtlCache[V]`
 
 Cache en mémoire thread-safe avec expiration TTL par clé. Utilisez-le pour les clés d'idempotence,
-les lookups à courte durée de vie, ou les auxiliaires de limitation de débit.
+les lookups à courte durée de vie, ou les données auxiliaires de limitation de débit.
 
 ```python
 from nene2.cache import TtlCache
@@ -577,7 +577,7 @@ cache.set("key", "value")
 cache.get("key")  # str | None
 ```
 
-Voir le [guide how-to lifespan-and-app-state](../how-to/lifespan-and-app-state.md) pour le câblage `app.state`.
+Voir le [guide pratique sur lifespan et app.state](../how-to/lifespan-and-app-state.md) pour le câblage `app.state`.
 
 ---
 
@@ -594,4 +594,4 @@ if not verify_hmac_signature(body, signature_header, secret.get_secret_value()):
     return problem_details_response("unauthorized", "Unauthorized", 401, "Invalid signature.")
 ```
 
-Voir le [guide how-to webhook](../how-to/webhook.md).
+Voir le [guide pratique sur les webhooks](../how-to/webhook.md).

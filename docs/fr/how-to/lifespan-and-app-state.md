@@ -31,7 +31,7 @@ app = FastAPI(lifespan=lifespan)
 ## 2. Accès typé à app.state
 
 `app.state` est un objet `starlette.datastructures.State` auquel des attributs arbitraires
-peuvent être ajoutés dynamiquement. Comme il n'a pas d'annotations de type, la vérification
+peuvent être ajoutés dynamiquement. Comme ces attributs n'ont pas d'annotations de type, la vérification
 de type ne s'applique pas lors de l'accès.
 
 **Recommandé : définir des fonctions d'accès typées**
@@ -80,7 +80,7 @@ with TestClient(app) as client:
 ```
 
 Notez que si un autre test a exécuté `with TestClient(app)` en premier, `app.state` peut
-persister et il peut fonctionner même sans `with`. C'est un bug dépendant de l'ordre des tests,
+persister et le test peut passer par hasard même sans `with`. C'est un bug dépendant de l'ordre des tests,
 donc utilisez toujours un bloc `with`.
 
 **Schéma de fixture pytest** :
@@ -97,13 +97,13 @@ def client() -> Generator[TestClient, None, None]:
         yield c
 ```
 
-Faites du type de retour `Generator[TestClient, None, None]` (juste `TestClient` est une erreur de type).
+Déclarez `Generator[TestClient, None, None]` comme type de retour (annoter simplement `TestClient` provoque une erreur de type).
 
 ---
 
 ## 4. Gérer un TtlCache via app.state
 
-Stocker `nene2.cache.TtlCache` dans `app.state` évite une variable globale dans les tests.
+Stocker `nene2.cache.TtlCache` dans `app.state` évite de partager une variable globale entre les tests.
 
 ```python
 from contextlib import asynccontextmanager

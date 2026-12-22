@@ -18,7 +18,7 @@ BEARER_TOKENS=["token1","token2","token3"]
 
 - Chaque requête doit inclure `Authorization: Bearer <token>`
 - Les tokens sont comparés avec `secrets.compare_digest` (protection contre les attaques temporelles)
-- Les tokens invalides retournent `401 Unauthorized` (RFC 9457 Problem Details)
+- Les tokens invalides entraînent une réponse `401 Unauthorized` (RFC 9457 Problem Details)
 
 ### Exemple
 
@@ -38,7 +38,7 @@ API_KEYS=["key1","key2"]
 ### Comportement
 
 - Chaque requête doit inclure `X-Api-Key: <key>`
-- Les clés invalides retournent `401 Unauthorized`
+- Les clés invalides entraînent une réponse `401 Unauthorized`
 
 ### Exemple
 
@@ -54,7 +54,7 @@ vérifications (condition ET). Un Bearer token seul ou une clé API seule entra�
 ## Authentification exclusive (Bearer Token OU clé API)
 
 Si vous souhaitez accepter **soit** un Bearer token, **soit** une clé API — selon ce qui est présent
-— les middlewares intégrés ne peuvent pas exprimer cela. Implémentez un middleware personnalisé qui
+— les middlewares intégrés ne le permettent pas. Implémentez un middleware personnalisé qui
 réutilise les vérificateurs existants :
 
 ```python
@@ -134,7 +134,7 @@ Passez votre vérificateur directement à `BearerTokenMiddleware`.
 
 ## Charger les tokens depuis les variables d'environnement
 
-Utilisez `LocalTokenVerifier.from_env()` pour éviter d'écrire le code de découpage et nettoyage à chaque fois :
+Utilisez `LocalTokenVerifier.from_env()` pour éviter d'écrire à chaque fois le même code de découpage et de nettoyage :
 
 ```dotenv
 # .env
@@ -154,7 +154,7 @@ Une variable non définie ou vide produit une allowlist vide — toutes les requ
 
 ## Exclure des chemins de l'authentification
 
-Utilisez `exclude_paths` pour contourner l'auth pour les health checks et la doc de l'API :
+Utilisez `exclude_paths` pour dispenser d'authentification les health checks et la doc de l'API :
 
 ```python
 app.add_middleware(
@@ -168,7 +168,7 @@ app.add_middleware(
 
 ## Serveur MCP — échec rapide sur token manquant
 
-Quand un serveur MCP appelle une API protégée par Bearer via `HttpxMcpClient`, validez le token
+Quand un serveur MCP appelle une API protégée par Bearer via `HttpxMcpClient`, vérifiez que le token est défini
 au démarrage plutôt que de découvrir un token manquant lors de l'appel :
 
 ```python

@@ -55,7 +55,7 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 
 - SQLAlchemy Core (sans ORM) avec des requêtes paramétrées
 - Les requêtes sont exécutées via `SqlAlchemyQueryExecutor`
-- Schéma de table : l'application exemple utilise un `src/example/schema.py` centralisé ; pour les nouveaux projets, définissez `ensure_schema()` dans le `sqlalchemy_repository.py` de chaque domaine et appelez-les toutes depuis `create_app()`
+- Schéma de table : l'application exemple utilise un `src/example/schema.py` centralisé ; pour les nouveaux projets, définissez `ensure_schema()` dans le `sqlalchemy_repository.py` de chaque domaine et appelez chacune de ces fonctions depuis `create_app()`
 
 ## Pile middleware
 

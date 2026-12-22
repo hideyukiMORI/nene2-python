@@ -1,6 +1,6 @@
 # Guide pratique : versionner son API
 
-Séparer les endpoints en `/v1`, `/v2` en utilisant l'`APIRouter` de FastAPI avec le paramètre `prefix`.
+Séparez les endpoints en `/v1` et `/v2` à l'aide de l'`APIRouter` de FastAPI et de son paramètre `prefix`.
 
 ---
 
@@ -83,7 +83,7 @@ class UserResponseV2(BaseModel):
 
 ## Schéma OpenAPI
 
-Définir `tags=["v1"]` / `tags=["v2"]` sur chaque `APIRouter` les regroupe par version dans
+Définir `tags=["v1"]` / `tags=["v2"]` sur chaque `APIRouter` regroupe les endpoints par version dans
 Swagger UI. `UserResponseV1` / `UserResponseV2` sont définis séparément dans le schéma.
 
 ---

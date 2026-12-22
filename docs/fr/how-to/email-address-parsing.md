@@ -22,7 +22,7 @@ parseaddr("bad @ format")              # → ("", "")
 
 Vérifier si la valeur de retour de `parseaddr()` est vide **ne suffit pas comme vérification
 de sécurité**. Validez les adresses fournies par l'utilisateur avec `EmailStr` de Pydantic ou
-une expression régulière *avant* d'utiliser `parseaddr()`.
+une expression régulière *avant* d'utiliser le résultat de `parseaddr()`.
 
 ```python
 import re
@@ -39,7 +39,7 @@ def validate_and_parse(raw: str) -> tuple[str, str] | None:
 
 ## Se protéger contre l'injection d'en-têtes
 
-Si un `Subject` ou un en-tête `From` contient CR/LF (`\r\n`), une **injection d'en-tête email**
+Si un en-tête `Subject` ou `From` contient CR/LF (`\r\n`), une **injection d'en-tête email**
 peut se produire. `email.message.EmailMessage` l'échappe automatiquement, mais si vous passez
 une chaîne brute à `smtplib.sendmail()`, supprimez CR/LF au préalable.
 
@@ -53,4 +53,4 @@ def sanitize_header(value: str) -> str:
 
 ## Issue liée
 
-- [FT182] #511 : documenter le comportement permissif de `parseaddr()` dans un guide how-to
+- [FT182] #511 : documenter le comportement permissif de `parseaddr()` dans un guide pratique

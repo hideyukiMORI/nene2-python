@@ -5,8 +5,8 @@ Ce guide montre comment écrire un `SqlAlchemyXxxRepository` qui utilise
 
 ## Prérequis
 
-- Un domaine déjà scaffoldé (`entity.py`, `repository.py`, `use_case.py`, `handler.py`)
-- Une application nene2 qui tourne, utilisant `AppSettings` avec `DB_ADAPTER=sqlite` (ou `mysql` / `pgsql`)
+- Un domaine dont la structure est déjà en place (`entity.py`, `repository.py`, `use_case.py`, `handler.py`)
+- Une application nene2 en cours d'exécution, qui utilise `AppSettings` avec `DB_ADAPTER=sqlite` (ou `mysql` / `pgsql`)
 
 ---
 
@@ -35,8 +35,8 @@ def ensure_schema(executor: DatabaseQueryExecutorInterface) -> None:
 ```
 
 > Mettez `ensure_schema()` dans `sqlalchemy_repository.py` (pas dans un `schema.py` séparé),
-> afin que la définition du schéma vive à côté du repository qui possède la table.
-> Pour les applications multi-domaines avec un fichier de schéma partagé, gardez un
+> afin que la définition du schéma se trouve à côté du repository qui possède la table.
+> Pour les applications multi-domaines, au lieu d'un fichier de schéma partagé, gardez un
 > `ensure_schema()` par domaine et appelez-les tous depuis `create_app()`.
 
 ### Helper ligne-vers-entité
@@ -66,10 +66,10 @@ class SqlAlchemyBookRepository(BookRepositoryInterface):
 ```
 
 > Utilisez `dict[str, Any]` — pas `dict[str, object]`.
-> `fetch_one()` / `fetch_all()` retournent `dict[str, Any]`, donc `row["id"]` est `Any`
+> `fetch_one()` / `fetch_all()` retournent `dict[str, Any]`, donc `row["id"]` est de type `Any`,
 > qui est assignable à `int` sous `mypy --strict` sans aucun cast.
 > Utiliser `dict[str, object]` à la place nécessite `# type: ignore[call-overload]`
-> et déclenche des erreurs `unused-ignore` de suivi.
+> et déclenche ensuite des erreurs `unused-ignore`.
 
 ### Implémentation complète
 
@@ -173,7 +173,7 @@ def _build_repository(cfg: AppSettings) -> BookRepositoryInterface:
 >     repo = InMemoryBookRepository()
 > ```
 
-> `StaticPool` est requis pour les bases SQLite en mémoire (`DB_NAME=:memory:`) pour empêcher
+> `StaticPool` est requis pour les bases SQLite en mémoire (`DB_NAME=:memory:`) afin d'empêcher
 > SQLAlchemy d'ouvrir plusieurs connexions — chacune verrait une base de données vide.
 > SQLite basé sur des fichiers et les autres adaptateurs n'en ont pas besoin.
 
@@ -203,9 +203,9 @@ if affected == 0:
     raise BookNotFoundException(book_id)
 ```
 
-> `lastrowid` est garanti être un `int` positif pour les INSERTs d'une seule ligne sur SQLite,
+> `lastrowid` est toujours un `int` positif pour les INSERTs d'une seule ligne sur SQLite,
 > MySQL et PostgreSQL. Il vaut `0` pour les INSERTs multi-lignes ou quand la table n'a pas de
-> colonne `AUTOINCREMENT` / `SERIAL` — évitez ces schémas si vous avez besoin de l'ID en retour.
+> colonne `AUTOINCREMENT` / `SERIAL` — évitez ces cas si vous avez besoin de l'ID en retour.
 
 ---
 
@@ -219,7 +219,7 @@ depuis `nene2.database`.
 
 SQLite stocke `CURRENT_TIMESTAMP` comme une **chaîne brute** (`"2026-05-20 12:34:56"`),
 pas comme un objet Python `datetime`. `datetime.fromisoformat()` analyse la chaîne mais retourne
-un datetime **naïf** (sans fuseau horaire), donc la réponse JSON laisse fuiter un timestamp ambigu.
+un datetime **naïf** (sans fuseau horaire), donc la réponse JSON expose un timestamp ambigu.
 `parse_db_datetime()` gère les trois cas de manière transparente :
 
 | Driver | Valeur brute | Après `parse_db_datetime()` |
@@ -270,8 +270,8 @@ class SqlAlchemyPostRepository(PostRepositoryInterface):
         return _to_post(row)
 ```
 
-> Le garde `if row is None: raise RuntimeError(...)` est nécessaire car `fetch_one()` retourne
-> `dict | None`. La ligne ne peut pas réellement être `None` juste après un INSERT — le garde
+> La vérification `if row is None: raise RuntimeError(...)` est nécessaire car `fetch_one()` retourne
+> `dict | None`. La ligne ne peut pas réellement être `None` juste après un INSERT — la vérification
 > existe pour satisfaire le vérificateur de types. Préférez `RuntimeError` à `assert` : `assert`
 > est supprimé par `python -O` et signalé par la règle S101 de ruff dans le code hors test.
 
@@ -347,13 +347,13 @@ async def delete_comment(post_id: int, comment_id: int) -> None:
 ```
 
 > Le même schéma s'applique à GET et PUT sur les ressources imbriquées :
-> passez toujours `post_id` dans le UseCase et vérifiez `comment.post_id == input_.post_id`.
+> passez toujours `post_id` au UseCase et vérifiez `comment.post_id == input_.post_id`.
 
 ---
 
 ## 6. Utiliser `InMemoryXxxRepository` dans les tests
 
-Ne moquez jamais la base de données. Utilisez l'implémentation en mémoire pour les tests unitaires :
+Ne remplacez jamais la base de données par un mock. Utilisez l'implémentation en mémoire pour les tests unitaires :
 
 ```python
 from bookshelf.repository import InMemoryBookRepository
@@ -423,7 +423,7 @@ class AccountRepositoryInterface(ABC):
 
 ### Implémenter les méthodes `_in_tx` dans le repository SQLAlchemy
 
-Les méthodes `_in_tx` utilisent l'`executor` passé plutôt que `self._executor`, de sorte
+Les méthodes `_in_tx` utilisent l'`executor` reçu en paramètre plutôt que `self._executor`, de sorte
 qu'elles partagent la même connexion et participent à la même transaction.
 
 ```python
@@ -518,7 +518,7 @@ class InMemoryTransactionManager(DatabaseTransactionManagerInterface):
 ### Packages requis
 
 MySQL 8 utilise l'authentification `caching_sha2_password` par défaut.
-Installez **les deux** `pymysql` et `cryptography` — sans `cryptography`, la connexion échoue avec
+Installez **à la fois** `pymysql` et `cryptography` — sans `cryptography`, la connexion échoue avec
 `Authentication plugin 'caching_sha2_password' is not supported`.
 
 ```bash

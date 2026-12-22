@@ -1,6 +1,6 @@
 # Guide pratique : BackgroundTasks
 
-Comment exécuter du travail après la réponse avec les `BackgroundTasks` de FastAPI.
+Comment exécuter des tâches après l'envoi de la réponse avec les `BackgroundTasks` de FastAPI.
 
 ---
 
@@ -30,8 +30,8 @@ def create_order(
 
 ## 2. Garder la séparation avec le UseCase
 
-Pour maintenir l'indépendance HTTP du UseCase, ne passez pas `BackgroundTasks` dedans.
-Recevez le résultat dans la couche handler et ajoutez la tâche aux BackgroundTasks là.
+Pour maintenir l'indépendance HTTP du UseCase, ne lui passez pas `BackgroundTasks`.
+Récupérez le résultat dans la couche handler et ajoutez-y la tâche à BackgroundTasks.
 
 ```python
 # ✅ le UseCase ne sait pas que BackgroundTasks existe
@@ -71,7 +71,7 @@ assert r.status_code == 201
 assert len(executed) == 1  # déjà exécuté
 ```
 
-En production, il s'exécute de façon asynchrone (après la réponse) ; notez qu'il s'exécute
+En production, les tâches s'exécutent de façon asynchrone (après la réponse) ; notez qu'elles s'exécutent
 de façon synchrone dans les tests.
 
 ---
@@ -79,7 +79,7 @@ de façon synchrone dans les tests.
 ## 4. Un échec ne provoque pas de 500
 
 Si une exception est levée dans une tâche `BackgroundTasks`, la réponse a déjà été envoyée,
-donc elle ne devient pas un 500. L'erreur est journalisée.
+donc l'exception ne devient pas un 500. L'erreur est journalisée.
 
 ```python
 def risky_task() -> None:
@@ -89,7 +89,7 @@ def risky_task() -> None:
 background_tasks.add_task(risky_task)
 ```
 
-Pour du travail important, ne comptez pas sur BackgroundTasks — utilisez une file de jobs (Celery, ARQ, etc.).
+Pour les traitements importants, ne comptez pas sur BackgroundTasks — utilisez une file de jobs (Celery, ARQ, etc.).
 
 ---
 

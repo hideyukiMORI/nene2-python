@@ -1,7 +1,7 @@
 # Implémenter un nouveau domaine
 
-Ce tutoriel vous guide dans l'ajout du domaine `Tag` de zéro.
-En construisant chaque couche dans l'ordre, vous découvrirez comment l'architecture propre de nene2-python s'articule.
+Ce tutoriel vous guide dans l'ajout du domaine `Tag` en partant de zéro.
+En construisant chaque couche dans l'ordre, vous découvrirez comment la Clean Architecture de nene2-python s'articule.
 
 > **Prérequis** : Terminez d'abord [Premiers pas](getting-started.md).
 
@@ -145,10 +145,10 @@ def test_create_tag() -> None:
 
 ## Terminé
 
-Le domaine Tag que vous venez de créer correspond au domaine Comment dans `src/example/comment/`.
+Le domaine Tag que vous venez de créer suit le même schéma que le domaine Comment dans `src/example/comment/`.
 Consultez `src/example/tag/` pour l'implémentation de référence complète.
 
 ## Étapes suivantes
 
-- [Ajouter un nouveau domaine](../how-to/add-new-domain.md) — une checklist pour des ajouts de domaine de qualité production
+- [Ajouter un nouveau domaine](../how-to/add-new-domain.md) — une checklist pour ajouter des domaines de qualité production
 - [Vue d'ensemble de l'architecture](../explanation/architecture.md) — comprendre le rôle de chaque couche

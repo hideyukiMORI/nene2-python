@@ -5,7 +5,7 @@ Schémas pour retourner des réponses avec FastAPI + nene2.
 **Le schéma par défaut est "retourner une instance du modèle de réponse"** (§1). Vous ne
 retournez une `JSONResponse` directement que dans des cas particuliers — statut/en-têtes
 personnalisés / streaming / mélange succès et erreur (§3 et suivants). L'implémentation de
-référence `src/example/*/handler.py` est uniformément celle du premier cas.
+référence `src/example/*/handler.py` utilise partout le schéma par défaut.
 
 ---
 
@@ -37,7 +37,7 @@ async def get_note(note_id: int) -> NoteResponse:
 > validation de son contenu** (`response_model` est utilisé uniquement pour la génération du
 > schéma OpenAPI ; le corps est envoyé tel quel). Pour les routes normales, retournez l'instance
 > du modèle pour que la validation s'applique. Utilisez `JSONResponse` uniquement pour les cas
-> particuliers de §3 et suivants. CLAUDE.md impose aussi "déclarer `response_model` ; pas de
+> particuliers décrits aux §3 et suivants. CLAUDE.md impose aussi "déclarer `response_model` ; pas de
 > retours `Any`."
 
 ---
@@ -45,7 +45,7 @@ async def get_note(note_id: int) -> NoteResponse:
 ## 2. Dataclass de domaine vs. modèle de réponse Pydantic : deux définitions
 
 Dans nene2, la couche domaine et la couche HTTP sont séparées, donc deux classes avec les mêmes
-champs apparaissent.
+champs coexistent.
 
 ```python
 # Couche domaine : dataclass frozen (valeurs de retour DB, I/O du UseCase)
@@ -60,7 +60,7 @@ class NoteResponse(BaseModel):
     title: str = Field(description="Title")
 ```
 
-**Pourquoi deux ?** Un `dataclass` est un objet valeur exprimant les invariants du domaine ;
+**Pourquoi deux ?** Une `dataclass` est un objet valeur exprimant les invariants du domaine ;
 un `Pydantic BaseModel` est la définition de sérialisation/schéma de la frontière HTTP. Ils
 ont des responsabilités différentes.
 
@@ -80,7 +80,7 @@ async def get_note(note_id: int) -> NoteResponse:
 
 Quand le même endpoint retourne une `JSONResponse` en cas de succès et une
 `problem_details_response()` en cas d'erreur, les types de retour diffèrent. Les deux sont des
-instances ou sous-classes de `JSONResponse`, donc le type de retour peut être unifié comme
+instances de `JSONResponse` ou d'une de ses sous-classes, donc le type de retour peut être unifié en
 `JSONResponse`.
 
 ```python
@@ -96,7 +96,7 @@ def get_note(note_id: int) -> JSONResponse:
 ## 4. Le paramètre `response: Response` est incompatible avec JSONResponse
 
 Ajouter des en-têtes via le paramètre `response: Response` de FastAPI et retourner une
-`JSONResponse` directement **ne peuvent pas être mélangés**.
+`JSONResponse` directement **ne fonctionnent pas ensemble**.
 
 ```python
 # ❌ les en-têtes définis via response: Response ne sont pas reflétés dans une JSONResponse
@@ -111,8 +111,8 @@ def get_item(item_id: int) -> JSONResponse:
     return JSONResponse({"item_id": item_id}, headers={"X-Custom": "value"})
 ```
 
-Le paramètre `response: Response` ne fonctionne que quand FastAPI génère automatiquement l'objet
-réponse (c'est-à-dire quand vous retournez un `dict`).
+Le paramètre `response: Response` ne fonctionne que lorsque FastAPI génère automatiquement l'objet
+réponse (p. ex. quand vous retournez un `dict` ou une instance de modèle).
 
 ---
 
@@ -120,7 +120,7 @@ réponse (c'est-à-dire quand vous retournez un `dict`).
 
 Quand vous passez `model_dump()` directement à `JSONResponse`, les objets Python comme
 `datetime` ne peuvent pas être sérialisés par `json.dumps` et vous obtenez une erreur 500.
-Spécifier `mode="json"` fait que Pydantic convertit en types compatibles JSON.
+Avec `mode="json"`, Pydantic convertit les valeurs en types compatibles JSON.
 
 ```python
 from pydantic import BaseModel
@@ -139,7 +139,7 @@ return JSONResponse(line.model_dump())
 return JSONResponse(line.model_dump(mode="json"))
 ```
 
-**Quand cela pose problème** : les routes normales utilisant `response_model=` s'en sortent
+**Quand cela pose problème** : les routes normales utilisant `response_model=` fonctionnent
 bien car FastAPI convertit automatiquement. Faites attention aux routes qui retournent
 `JSONResponse` directement (207 Multi-Status, réponses personnalisées, `/preview` contenant des
 modèles imbriqués, etc.).
