@@ -178,7 +178,7 @@ if affected == 0:
     raise BookNotFoundException(book_id)
 ```
 
-> 对于 SQLite、MySQL、PostgreSQL 上的单行 INSERT，`lastrowid` 保证是正整数。多行 INSERT 或无 `AUTOINCREMENT` / `SERIAL` 列时为 `0` — 如需取回 ID，请避免这些用法。
+> 对于 SQLite、MySQL、PostgreSQL 上的单行 INSERT，`lastrowid` 保证是正整数。多行 INSERT 或无 `AUTOINCREMENT` / `SERIAL` 列时，它不是可靠的行 ID — 如需取回 ID，请避免这些用法。
 
 ---
 
@@ -466,7 +466,7 @@ class InMemoryTransactionManager(DatabaseTransactionManagerInterface):
 
 ---
 
-## 6. 使用 MySQL 8
+## 8. 使用 MySQL 8
 
 ### 所需包
 

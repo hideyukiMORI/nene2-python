@@ -1,4 +1,4 @@
-# Guide pratique : configurer correctement la pile middleware
+# Guide pratique : configurer correctement la pile de middlewares
 
 ## Recommandé : utiliser `setup_middlewares()`
 
@@ -95,7 +95,7 @@ ne change pas le format des réponses 413/429. La présence de `X-Request-Id` d�
 
 ---
 
-## Quand certains middleware ne sont pas utilisés
+## Quand certains middlewares ne sont pas utilisés
 
 Même si vous omettez certains middlewares, les autres suivent la même règle d'ordre :
 

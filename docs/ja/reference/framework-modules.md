@@ -1,8 +1,6 @@
 # フレームワークモジュールリファレンス
 
-`src/nene2/` パッケージが提供するコアモジュールの一覧です。
-
-> **v1.8.79 以降の API**（`TtlCache`、`setup_middlewares()`、`CompositeAuthMiddleware`、ETag、query ヘルパー等）の英語詳細は [英語版 framework-modules.md](../../reference/framework-modules.md) を参照してください。以下はコア API の日本語要約です。
+`nene2` パッケージの公開 API の一覧です。
 
 ---
 
@@ -11,6 +9,20 @@
 ### `PaginationQueryParser`
 
 クエリパラメータ `limit` と `offset` を解析します。
+
+**FastAPI Depends（推奨）**:
+
+```python
+from typing import Annotated
+from fastapi import Depends
+from nene2.http import PaginationQueryParser
+
+@router.get("/items")
+def list_items(pagination: Annotated[PaginationQueryParser, Depends()]) -> JSONResponse:
+    result = use_case.execute(pagination.limit, pagination.offset)
+```
+
+**レガシー（Request ベース）**:
 
 ```python
 from nene2.http import PaginationQueryParser
@@ -60,6 +72,37 @@ class MyHealthCheck:
 `HealthStatus` フィールド: `status: str`（`"ok"` または `"error"`）、`checks: dict[str, str]`。
 `is_healthy` プロパティは `status == "ok"` のとき `True`。
 
+### ETag と条件付きリクエスト
+
+```python
+from nene2.http import check_not_modified, check_precondition, generate_etag
+
+etag = generate_etag({"id": 1, "title": "Hello"})
+# If-None-Match が一致すると 304 を返す（GET）
+check_not_modified(request, etag)
+# If-Match が一致しないと 412 を返す（PUT/PATCH/DELETE）
+check_precondition(request, etag)
+```
+
+### クエリパラメータのヘルパー
+
+よく使うクエリの形式に対応した、型付きのパーサーです（入力が不正な場合は `ValidationException` を raise します）:
+
+```python
+from nene2.http import query_array, query_bool, query_comma_separated, query_int, query_string
+
+limit = query_int(request, "limit", default=20, minimum=1, maximum=100)
+tags = query_comma_separated(request, "tags", max_items=10)
+```
+
+### `RequestScopedContext[T]`
+
+依存性注入に使う、リクエストスコープの値ホルダー（アプリスコープの状態については [lifespan-and-app-state](../how-to/lifespan-and-app-state.md) を参照）。
+
+### `PaginationDep`
+
+`PaginationQueryParser` 用の FastAPI `Depends()` エイリアス。手動での解析よりこちらを推奨します。
+
 ---
 
 ## nene2.use_case
@@ -98,7 +141,7 @@ assert isinstance(MyAsyncUseCase(), AsyncUseCaseProtocol)
 
 ### `AppSettings`
 
-環境変数から設定を読み込む Pydantic Settings クラス。
+環境変数と `.env` から設定を読み込む Pydantic Settings クラス。
 
 ```python
 from nene2.config import AppSettings
@@ -115,8 +158,37 @@ cfg_test = AppSettings(throttle_enabled=False)        # テスト用オーバー
 
 ### `ErrorHandlerMiddleware`
 
-全例外をキャッチし RFC 9457 Problem Details に変換します。
+未処理の例外をすべてキャッチし、RFC 9457 Problem Details レスポンスに変換します。
 ドメイン例外ハンドラーは `DomainExceptionHandlerProtocol` を実装して登録します。
+
+```python
+from starlette.responses import Response
+from nene2.http import problem_details_response
+from nene2.middleware import ErrorHandlerMiddleware
+from nene2.middleware.domain_exception import DomainExceptionHandlerProtocol
+
+class NoteNotFoundExceptionHandler:
+    def handles(self, exc: Exception) -> bool:
+        return isinstance(exc, NoteNotFoundException)
+
+    def handle(self, exc: Exception) -> Response:
+        assert isinstance(exc, NoteNotFoundException)
+        return problem_details_response("not-found", "Not Found", 404, str(exc))
+
+# 登録 — domain_handlers にリストで渡す:
+app.add_middleware(
+    ErrorHandlerMiddleware,
+    debug=settings.app_debug,
+    domain_handlers=[NoteNotFoundExceptionHandler()],
+)
+```
+
+`DomainExceptionHandlerProtocol` には 2 つのメソッドが必要です:
+
+| メソッド | シグネチャ | 目的 |
+|---|---|---|
+| `handles` | `(exc: Exception) -> bool` | このハンドラーが担当する例外なら `True` を返す |
+| `handle` | `(exc: Exception) -> Response` | 例外を HTTP レスポンスに変換する |
 
 ### その他のミドルウェア
 
@@ -129,6 +201,8 @@ cfg_test = AppSettings(throttle_enabled=False)        # テスト用オーバー
 | `ThrottleMiddleware` | `nene2.middleware.throttle` | IP ごとの固定ウィンドウ方式のレートリミット |
 
 #### `add_middleware` 引数
+
+Starlette はミドルウェアを**登録と逆の順序**で適用します。最後に登録したものが最外側のレイヤーになります。`ErrorHandlerMiddleware` を最初に登録すると最内側のレイヤーになり、ルートハンドラーで発生した未処理の例外をすべてキャッチできます。
 
 | ミドルウェア | キーワード引数 | デフォルト |
 |---|---|---|
@@ -176,6 +250,38 @@ if settings.cors_enabled:
 > Starlette の逆順ルールにより「最後に登録 = 最外側」となり、CORS が Auth をラップします。
 > これによりブラウザの preflight（`OPTIONS`）リクエストが認証前に処理されます。
 
+### `setup_middlewares()`
+
+nene2 のミドルウェアスタック一式（任意の CORS を含む）を、正しい LIFO 順序で登録します。
+カスタムミドルウェアが不要な場合は、手動で `add_middleware` を呼ぶよりこちらを推奨します。
+
+```python
+from nene2.middleware import setup_middlewares
+
+setup_middlewares(
+    app,
+    debug=settings.app_debug,
+    domain_handlers=[NoteNotFoundExceptionHandler()],
+    throttle_limit=settings.throttle_limit if settings.throttle_enabled else None,
+    max_request_bytes=settings.max_body_size,
+    cors_allowed_origins=settings.cors_origins if settings.cors_enabled else None,
+)
+```
+
+[ミドルウェアスタックの how-to](../how-to/middleware-stack.md) を参照してください。
+
+### `SimpleDomainHandler`
+
+例外の型とステータスコードから `DomainExceptionHandlerProtocol` の実装を作るヘルパー。
+
+### レートリミットのストレージ
+
+| シンボル | 役割 |
+|---|---|
+| `RateLimitStorageProtocol` | スロットルのカウンター用の差し替え可能なストレージ |
+| `InMemoryRateLimitStorage` | 既定のプロセス内実装 |
+| `ThrottleMiddleware` | 独自のバックエンドを使うための `storage=` を任意で受け取る |
+
 ---
 
 ## nene2.auth
@@ -201,6 +307,30 @@ verifier.verify("wrong")    # False
 トークンが無効な場合に verifier から raise します。
 `BearerTokenMiddleware` が自動的に `401 Unauthorized` に変換します。
 
+### `CompositeAuthMiddleware`
+
+複数の認証方式を併用するための、パスの prefix ごとのルール（例: `/api/*` は Bearer、`/internal/*` は API Key）。
+
+```python
+from nene2.auth import CompositeAuthMiddleware, CompositeAuthRule, bearer_check, api_key_check
+
+app.add_middleware(
+    CompositeAuthMiddleware,
+    rules=[
+        CompositeAuthRule(prefix="/api", check=bearer_check(verifier)),
+        CompositeAuthRule(prefix="/internal", check=api_key_check(verifier)),
+    ],
+)
+```
+
+### `LocalTokenIssuer` / `LocalBearerJwtVerifier`
+
+HMAC 署名付き bearer トークンの開発用ヘルパー（`src/example/` の保護ルートを参照）。
+
+### `make_require_auth()`
+
+認証ヘッダーがない場合に 401 Problem Details を返す、FastAPI `Depends()` のファクトリ。
+
 ---
 
 ## nene2.database
@@ -219,20 +349,22 @@ executor.write("INSERT INTO notes (title, body) VALUES (:t, :b)", {"t": "t", "b"
 
 #### `write()` の返り値
 
+`write()` は `int` を返します。その意味は SQL の操作によって異なります:
+
 | 操作 | 返り値 |
 |---|---|
 | `AUTOINCREMENT` / `SERIAL` 付き `INSERT` | `lastrowid` — 新規行の主キー（常に > 0） |
 | 自動採番の主キーがない `INSERT`、または複数行の `INSERT` | `rowcount` — 挿入行数 |
 | `UPDATE` / `DELETE` | `rowcount` — 影響行数（0 は該当なし） |
 
-INSERT 後にエンティティを再構築する場合:
+単一行の INSERT 後にエンティティを再構築するには、`lastrowid` を使います:
 
 ```python
 new_id = executor.write("INSERT INTO notes (title) VALUES (:title)", {"title": "Hello"})
 return Note(id=new_id, title="Hello")
 ```
 
-UPDATE / DELETE で存在しないリソースを検出する場合:
+UPDATE / DELETE で存在しない行を検出するには、`rowcount` を使います:
 
 ```python
 affected = executor.write("UPDATE notes SET title=:title WHERE id=:id", {"title": t, "id": pk})
@@ -287,6 +419,16 @@ class AccountRepositoryInterface(ABC):
 from nene2.database import DatabaseQueryExecutorInterface, DatabaseTransactionManagerInterface
 
 class TransferUseCase:
+    def __init__(
+        self,
+        transaction_manager: DatabaseTransactionManagerInterface,
+        account_repo: AccountRepositoryInterface,
+        transfer_repo: TransferRepositoryInterface,
+    ) -> None:
+        self._tx = transaction_manager
+        self._accounts = account_repo
+        self._transfers = transfer_repo
+
     def execute(self, input_: TransferInput) -> Transfer:
         def _run(executor: DatabaseQueryExecutorInterface) -> Transfer:
             source = self._accounts.find_by_id_in_tx(executor, input_.from_account_id)
@@ -297,14 +439,14 @@ class TransferUseCase:
 
             self._accounts.update_balance_in_tx(executor, input_.from_account_id, -input_.amount_cents)
             self._accounts.update_balance_in_tx(executor, input_.to_account_id, input_.amount_cents)
-            return self._transfers.create_in_tx(executor, ...)
+            return self._transfers.create_in_tx(executor, input_.from_account_id, input_.to_account_id, input_.amount_cents)
 
         return self._tx.transactional(_run)
 ```
 
 `transactional()` は内部で `engine.begin()` を使用します — コールバック内で例外が発生した場合、自動的にロールバックされます。
 
-詳細なパターンと InMemory テスト実装は [sqlalchemy-repository.md](../how-to/sqlalchemy-repository.md) を参照してください。
+**InMemory でのテスト:** `DatabaseTransactionManagerInterface` を、no-op の executor を渡してコールバックを直接呼び出す形で実装します。InMemory リポジトリの `_in_tx` メソッドは executor を無視し、自身のインメモリストアを操作します。詳細なパターンと実装例は [sqlalchemy-repository.md](../how-to/sqlalchemy-repository.md) を参照してください。
 
 ### `DatabaseHealthCheck`
 
@@ -314,10 +456,10 @@ class TransferUseCase:
 from nene2.database import DatabaseHealthCheck
 from nene2.http import HealthStatus
 
-health = DatabaseHealthCheck(engine)
+health = DatabaseHealthCheck(executor)
 status: HealthStatus = health.check()
 # status.status → "ok" または "error"
-# status.checks → {"db": "ok"} または {"db": "error: <message>"}
+# status.checks → {"database": "ok"} または {"database": "error"}
 ```
 
 ### `DatabaseConnectionException`
@@ -337,7 +479,7 @@ from nene2.mcp import LocalMcpServer
 
 server = LocalMcpServer("my-server", instructions="...")
 
-@server.tool("ノート一覧を取得する。")
+@server.tool("List all notes.")
 def list_notes(limit: int = 20, offset: int = 0) -> list[dict]: ...
 
 server.run(transport="stdio")
@@ -378,7 +520,7 @@ response.request_id()      # str | None — X-Request-ID ヘッダーの値
 
 ### `setup_logging()`
 
-structlog を初期化します。`app_env` に応じてレンダラーを切り替えます。
+structlog を初期化します。ConsoleRenderer（ローカル）と JSON（本番）を切り替えます。
 
 ```python
 from nene2.log import setup_logging
@@ -401,3 +543,38 @@ from nene2.validation.exceptions import ValidationError, ValidationException
 errors = [ValidationError("body", "Body must not be empty.", "required")]
 raise ValidationException(errors)
 ```
+
+---
+
+## nene2.cache
+
+### `TtlCache[V]`
+
+キーごとに TTL で失効する、スレッドセーフなインメモリキャッシュ。冪等キー、短期間だけ保持する参照結果、レートリミットの補助データなどに使います。
+
+```python
+from nene2.cache import TtlCache
+
+cache: TtlCache[str] = TtlCache(ttl_seconds=60.0)
+cache.set("key", "value")
+cache.get("key")  # str | None
+```
+
+`app.state` への組み込みについては、[lifespan と app.state の how-to](../how-to/lifespan-and-app-state.md) を参照してください。
+
+---
+
+## nene2.security
+
+### `verify_hmac_signature()`
+
+webhook エンドポイント向けの、タイミング安全な HMAC 検証。
+
+```python
+from nene2.security import verify_hmac_signature
+
+if not verify_hmac_signature(body, secret.get_secret_value(), signature_header):
+    return problem_details_response("unauthorized", "Unauthorized", 401, "Invalid signature.")
+```
+
+[webhook の how-to](../how-to/webhook.md) を参照してください。

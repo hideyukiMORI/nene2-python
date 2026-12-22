@@ -11,7 +11,7 @@ concurrency is made in the UseCase or the HTTP handler layer.
 | Use case | Recommended | FT |
 |---|---|---|
 | Wait on I/O inside a FastAPI handler | `async def` + `await` | FT192 |
-| Run a sync UseCase non-blockingly | `AsyncUseCaseProtocol` | FT6, FT14 |
+| Run a UseCase without blocking the event loop | `AsyncUseCaseProtocol` | FT6, FT14 |
 | Offload CPU-bound work to a thread | `asyncio.to_thread()` or `ThreadPoolExecutor` | FT188, FT191 |
 | Offload CPU-bound work to a process | `ProcessPoolExecutor` / `multiprocessing` | FT190, FT191 |
 | Run an external command in the background | `subprocess` (`shell=False` + allowlist) | FT189 |
@@ -21,7 +21,7 @@ concurrency is made in the UseCase or the HTTP handler layer.
 
 ## asyncio (FT192)
 
-FastAPI routes are `async def` by default. To parallelize multiple I/O operations:
+FastAPI routes can be `async def`. To parallelize multiple I/O operations:
 
 ```python
 import asyncio
@@ -33,7 +33,7 @@ async def execute(self, input_: ListNotesInput) -> ListNotesOutput:
     return ListNotesOutput(items=items, total=total, ...)
 ```
 
-**Note**: Pydantic v2 truncates `float` to `int`. Make numeric bounds explicit with
+**Note**: For an `int` field, Pydantic v2 rejects a `float` with a fractional part. Make numeric bounds explicit with
 `Field(ge=..., le=...)`.
 
 ---
@@ -65,7 +65,7 @@ Under the GIL, threading is unsuited to CPU parallelism, but it is useful as a b
 |---|---|
 | UseCase | `AsyncUseCaseProtocol` or purely synchronous (testable with InMemory repositories) |
 | HTTP | `async def` handlers, `BackgroundTasks` ([background-tasks.md](background-tasks.md)) |
-| Middleware | sync ASGI; don't put blocking work inside middleware |
+| Middleware | async ASGI; don't put blocking work inside middleware |
 | MCP | expose the UseCase as a tool directly — concurrency stays inside the UseCase |
 
 Detailed reports: [FT188](../field-trials/2026-05-field-trial-188.md) · [FT189](../field-trials/2026-05-field-trial-189.md) · [FT190](../field-trials/2026-05-field-trial-190.md) · [FT191](../field-trials/2026-05-field-trial-191.md) · [FT192](../field-trials/2026-05-field-trial-192.md)

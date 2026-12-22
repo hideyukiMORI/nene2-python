@@ -97,7 +97,7 @@ tags = query_comma_separated(request, "tags", max_items=10)
 
 ### `RequestScopedContext[T]`
 
-Request-scoped value holder for dependency injection (see [lifespan-and-app-state](../how-to/lifespan-and-app-state.md)).
+Request-scoped value holder for dependency injection (for app-scoped state, see [lifespan-and-app-state](../how-to/lifespan-and-app-state.md)).
 
 ### `PaginationDep`
 
@@ -458,10 +458,10 @@ Implements `HealthCheckProtocol` — verifies the database connection and return
 from nene2.database import DatabaseHealthCheck
 from nene2.http import HealthStatus
 
-health = DatabaseHealthCheck(engine)
+health = DatabaseHealthCheck(executor)
 status: HealthStatus = health.check()
 # status.status → "ok" or "error"
-# status.checks → {"db": "ok"} or {"db": "error: <message>"}
+# status.checks → {"database": "ok"} or {"database": "error"}
 ```
 
 ### `DatabaseConnectionException`
@@ -575,7 +575,7 @@ Timing-safe HMAC verification for webhook endpoints.
 ```python
 from nene2.security import verify_hmac_signature
 
-if not verify_hmac_signature(body, signature_header, secret.get_secret_value()):
+if not verify_hmac_signature(body, secret.get_secret_value(), signature_header):
     return problem_details_response("unauthorized", "Unauthorized", 401, "Invalid signature.")
 ```
 

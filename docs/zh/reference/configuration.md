@@ -44,8 +44,8 @@
 | `CORS_ENABLED` | `false` | 启用 CORS middleware |
 | `CORS_ORIGINS` | `[]` | 允许的来源（JSON 数组） |
 | `CORS_ALLOW_CREDENTIALS` | `false` | 允许凭据 |
-| `CORS_ALLOW_METHODS` | `GET,POST,PUT,DELETE,OPTIONS` | 允许的方法 |
-| `CORS_ALLOW_HEADERS` | `*` | 允许的头部 |
+| `CORS_ALLOW_METHODS` | `["GET","POST","PUT","DELETE","OPTIONS"]` | 允许的方法 |
+| `CORS_ALLOW_HEADERS` | `["Content-Type","Authorization","X-Api-Key","X-Request-Id"]` | 允许的头部 |
 
 > **禁止使用 `CORS_ORIGINS=*`。** 请始终指定明确的来源。
 
@@ -61,7 +61,7 @@
 > **列表字段在 `.env` 中需要 JSON 数组语法。**
 > 写成 `BEARER_TOKENS=token-1`（纯字符串）会在启动时导致 `JSONDecodeError`。
 > 请始终使用 `BEARER_TOKENS=["token-1","token-2"]`。
-> `API_KEYS` 和 `CORS_ORIGINS` 同理。
+> `API_KEYS`、`CORS_ORIGINS`、`CORS_ALLOW_METHODS` 和 `CORS_ALLOW_HEADERS` 同理。
 
 ## 数据库
 
@@ -70,7 +70,7 @@
 | `DB_ADAPTER` | `sqlite` | `sqlite` / `mysql` / `pgsql` |
 | `DB_NAME` | `:memory:` | SQLite 文件路径或数据库名称 |
 | `DB_HOST` | `localhost` | 数据库主机（SQLite 时忽略） |
-| `DB_PORT` | `3306` | 数据库端口（SQLite 时忽略） |
+| `DB_PORT` | `3306` | 数据库端口（SQLite 时忽略；使用 `pgsql` 时请设为 `5432`） |
 | `DB_USER` | `""` | 数据库用户（SQLite 时忽略） |
 | `DB_PASSWORD` | `""` | 数据库密码 — 存储为 `SecretStr`，不会写入日志 |
 

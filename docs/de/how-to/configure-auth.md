@@ -130,7 +130,7 @@ class JwtTokenVerifier:
 
 ## Tokens aus Umgebungsvariablen laden
 
-Verwenden Sie `LocalTokenVerifier.from_env()`, um nicht jedes Mal den Boilerplate-Code zum Aufteilen und Trimmen schreiben zu müssen:
+Verwenden Sie `LocalTokenVerifier.from_env()`, um nicht jedes Mal den Boilerplate-Code zum Aufteilen und Trimmen schreiben zu müssen. Die Methode liest eine kommagetrennte Liste, nicht das JSON-Array, das `AppSettings` erwartet:
 
 ```dotenv
 # .env

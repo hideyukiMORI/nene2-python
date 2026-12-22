@@ -16,7 +16,7 @@ uv init --name my-api --no-workspace
 
 ## 2. nene2 を依存関係として追加する
 
-GitHub からインストールします（最新の安定版）:
+GitHub からインストールします（デフォルトブランチの最新コミット）:
 
 ```bash
 uv add "nene2-python @ git+https://github.com/hideyukiMORI/nene2-python.git"

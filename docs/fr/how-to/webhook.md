@@ -110,7 +110,7 @@ comparer les signatures.
 
 ---
 
-## 5. Quand utiliser ceci vs. BearerTokenMiddleware
+## 5. Quand utiliser cette approche plutôt que BearerTokenMiddleware
 
 | Schéma | Méthode d'auth | Support nene2 |
 |---|---|---|
@@ -122,12 +122,12 @@ propre vérification de signature. Comme les webhooks sont authentifiés par une
 ne peut pas être utilisé pour eux.
 
 ```python
-from nene2.middleware import BearerTokenMiddleware
+from nene2.auth import BearerTokenMiddleware
 
 app.add_middleware(
     BearerTokenMiddleware,
     verifier=token_verifier,
-    exclude_paths=["/webhooks/"],  # exclure les endpoints webhook
+    exclude_paths=["/webhooks/github"],  # chemins exacts des endpoints webhook
 )
 ```
 

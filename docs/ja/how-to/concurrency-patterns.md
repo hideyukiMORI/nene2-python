@@ -10,7 +10,7 @@ nene2-python では **UseCase 層は HTTP に依存しない**ため、並行処
 | 用途 | 推奨 | FT |
 |---|---|---|
 | FastAPI ハンドラー内の I/O 待ち | `async def` + `await` | FT192 |
-| 同期 UseCase を非ブロッキング実行 | `AsyncUseCaseProtocol` | FT6, FT14 |
+| イベントループをブロックせずに UseCase を実行 | `AsyncUseCaseProtocol` | FT6, FT14 |
 | CPU バウンドをスレッドに逃がす | `asyncio.to_thread()` または `ThreadPoolExecutor` | FT188, FT191 |
 | CPU バウンドをプロセスに逃がす | `ProcessPoolExecutor` / `multiprocessing` | FT190, FT191 |
 | バックグラウンドで外部コマンド | `subprocess`（`shell=False` + allowlist） | FT189 |
@@ -20,7 +20,7 @@ nene2-python では **UseCase 層は HTTP に依存しない**ため、並行処
 
 ## asyncio（FT192）
 
-FastAPI ルートは `async def` が基本。複数 I/O を並列化する場合:
+FastAPI ルートは `async def` にできる。複数 I/O を並列化する場合:
 
 ```python
 import asyncio
@@ -32,7 +32,7 @@ async def execute(self, input_: ListNotesInput) -> ListNotesOutput:
     return ListNotesOutput(items=items, total=total, ...)
 ```
 
-**注意**: Pydantic v2 は `float` を `int` に切り捨て変換する。数値境界は `Field(ge=..., le=...)` で明示する。
+**注意**: `int` フィールドでは、Pydantic v2 は小数部のある `float` を拒否する。数値境界は `Field(ge=..., le=...)` で明示する。
 
 ---
 
@@ -62,7 +62,7 @@ GIL 下では CPU 並列化には不向きだが、**ブロッキング I/O が 
 |---|---|
 | UseCase | `AsyncUseCaseProtocol` または純粋同期（InMemory リポジトリでテスト可能） |
 | HTTP | `async def` ハンドラー、`BackgroundTasks`（[background-tasks.md](background-tasks.md)） |
-| Middleware | 同期 ASGI。ブロッキング処理をミドルウェア内に置かない |
+| Middleware | 非同期 ASGI。ブロッキング処理をミドルウェア内に置かない |
 | MCP | UseCase をそのままツール化 — 並行処理は UseCase 内で完結 |
 
 詳細レポート: [FT188](../../field-trials/2026-05-field-trial-188.md) · [FT189](../../field-trials/2026-05-field-trial-189.md) · [FT190](../../field-trials/2026-05-field-trial-190.md) · [FT191](../../field-trials/2026-05-field-trial-191.md) · [FT192](../../field-trials/2026-05-field-trial-192.md)

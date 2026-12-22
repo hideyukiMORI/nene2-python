@@ -3,7 +3,7 @@
 ## parseaddr() ist ein nachsichtiger Parser
 
 `email.utils.parseaddr()` parst RFC-2822-Formate (`"Name <addr@example.com>"`),
-aber **es löst bei einer fehlerhaften Adresse keine Ausnahme aus — es gibt ein Paar leerer Strings zurück**.
+aber **es löst bei einer fehlerhaften Adresse keine Ausnahme aus — es gibt ein Paar zurück, dessen Adressteil leer oder weiterhin fehlerhaft sein kann**.
 
 ```python
 from email.utils import parseaddr
@@ -12,10 +12,10 @@ from email.utils import parseaddr
 parseaddr("Alice <alice@example.com>")  # → ("Alice", "alice@example.com")
 parseaddr("alice@example.com")          # → ("", "alice@example.com")
 
-# Fehlerhafte Adressen — kein Fehler, gibt ("", "") zurück
-parseaddr("not-an-email")               # → ("", "")
+# Fehlerhafte Adressen — kein Fehler
+parseaddr("not-an-email")               # → ("", "not-an-email")
 parseaddr("")                           # → ("", "")
-parseaddr("bad @ format")              # → ("", "")
+parseaddr("bad @ format")              # → ("", "bad@format")
 ```
 
 ## An der HTTP-Grenze separat validieren
@@ -37,7 +37,7 @@ def validate_and_parse(raw: str) -> tuple[str, str] | None:
 
 ## Schutz vor Header-Injection
 
-Wenn ein `Subject`- oder `From`-Header CR/LF (`\r\n`) enthält, kann **E-Mail-Header-Injection** auftreten. `email.message.EmailMessage` maskiert dies automatisch, aber wenn Sie einen rohen String an `smtplib.sendmail()` übergeben, entfernen Sie CR/LF vorher.
+Wenn ein `Subject`- oder `From`-Header CR/LF (`\r\n`) enthält, kann **E-Mail-Header-Injection** auftreten. `email.message.EmailMessage` weist solche Werte mit einem `ValueError` zurück, aber wenn Sie einen rohen String an `smtplib.sendmail()` übergeben, entfernen Sie CR/LF vorher.
 
 ```python
 import re

@@ -9,7 +9,7 @@
 | 使用场景 | 推荐方案 | FT |
 |---|---|---|
 | 在 FastAPI handler 中等待 I/O | `async def` + `await` | FT192 |
-| 以非阻塞方式运行同步 UseCase | `AsyncUseCaseProtocol` | FT6, FT14 |
+| 在不阻塞事件循环的情况下运行 UseCase | `AsyncUseCaseProtocol` | FT6, FT14 |
 | 将 CPU 密集型工作卸载到线程 | `asyncio.to_thread()` 或 `ThreadPoolExecutor` | FT188, FT191 |
 | 将 CPU 密集型工作卸载到进程 | `ProcessPoolExecutor` / `multiprocessing` | FT190, FT191 |
 | 在后台执行外部命令 | `subprocess`（`shell=False` + 允许列表） | FT189 |
@@ -19,7 +19,7 @@
 
 ## asyncio（FT192）
 
-FastAPI 路由默认为 `async def`。若要并行化多个 I/O 操作：
+FastAPI 路由可以是 `async def`。若要并行化多个 I/O 操作：
 
 ```python
 import asyncio
@@ -31,7 +31,7 @@ async def execute(self, input_: ListNotesInput) -> ListNotesOutput:
     return ListNotesOutput(items=items, total=total, ...)
 ```
 
-**注意**：Pydantic v2 会将 `float` 截断为 `int`。请使用 `Field(ge=..., le=...)` 显式指定数值边界。
+**注意**：对于 `int` 字段，Pydantic v2 会拒绝带有小数部分的 `float`。请使用 `Field(ge=..., le=...)` 显式指定数值边界。
 
 ---
 
@@ -61,7 +61,7 @@ async def execute(self, input_: ListNotesInput) -> ListNotesOutput:
 |---|---|
 | UseCase | `AsyncUseCaseProtocol` 或纯同步（可用 InMemory repository 测试） |
 | HTTP | `async def` handler、`BackgroundTasks`（[background-tasks.md](background-tasks.md)） |
-| Middleware | 同步 ASGI；不要在 middleware 中放置阻塞操作 |
+| Middleware | 异步 ASGI；不要在 middleware 中放置阻塞操作 |
 | MCP | 直接将 UseCase 作为工具暴露 — 并发保留在 UseCase 内部 |
 
 详细报告：[FT188](../field-trials/2026-05-field-trial-188.md) · [FT189](../field-trials/2026-05-field-trial-189.md) · [FT190](../field-trials/2026-05-field-trial-190.md) · [FT191](../field-trials/2026-05-field-trial-191.md) · [FT192](../field-trials/2026-05-field-trial-192.md)

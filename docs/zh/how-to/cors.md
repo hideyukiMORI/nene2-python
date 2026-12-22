@@ -46,7 +46,7 @@ setup_middlewares(app, cors_allowed_origins=origins)
 
 ## 4. 允许凭据（Cookie、Authorization 头）
 
-`setup_middlewares()` 内部不设置 `allow_credentials=True`。如果需要凭据，直接添加 `CORSMiddleware`。
+`setup_middlewares()` 默认不允许凭据。如果需要凭据，请传入 `cors_allow_credentials=True`，或直接添加 `CORSMiddleware`。
 
 ```python
 from starlette.middleware.cors import CORSMiddleware

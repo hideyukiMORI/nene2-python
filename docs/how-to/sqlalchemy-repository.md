@@ -203,7 +203,7 @@ if affected == 0:
 ```
 
 > `lastrowid` is guaranteed to be a positive `int` for single-row INSERTs on SQLite,
-> MySQL, and PostgreSQL. It is `0` for multi-row INSERTs or when the table has no
+> MySQL, and PostgreSQL. It is not a reliable row ID for multi-row INSERTs or when the table has no
 > `AUTOINCREMENT` / `SERIAL` column — avoid those patterns if you need the ID back.
 
 ---
@@ -503,7 +503,7 @@ class InMemoryTransactionManager(DatabaseTransactionManagerInterface):
 
 ---
 
-## 6. Using MySQL 8
+## 8. Using MySQL 8
 
 ### Required packages
 

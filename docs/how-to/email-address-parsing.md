@@ -3,7 +3,7 @@
 ## parseaddr() is a lenient parser
 
 `email.utils.parseaddr()` parses RFC 2822 formats (`"Name <addr@example.com>"`),
-but **it does not raise on a malformed address — it returns a pair of empty strings**.
+but **it does not raise on a malformed address — it returns a pair whose address part may be empty or still malformed**.
 
 ```python
 from email.utils import parseaddr
@@ -12,10 +12,10 @@ from email.utils import parseaddr
 parseaddr("Alice <alice@example.com>")  # → ("Alice", "alice@example.com")
 parseaddr("alice@example.com")          # → ("", "alice@example.com")
 
-# Malformed addresses — no error, returns ("", "")
-parseaddr("not-an-email")               # → ("", "")
+# Malformed addresses — no error
+parseaddr("not-an-email")               # → ("", "not-an-email")
 parseaddr("")                           # → ("", "")
-parseaddr("bad @ format")              # → ("", "")
+parseaddr("bad @ format")              # → ("", "bad@format")
 ```
 
 ## Validate at the HTTP boundary separately
@@ -40,7 +40,7 @@ def validate_and_parse(raw: str) -> tuple[str, str] | None:
 ## Guarding against header injection
 
 If a `Subject` or `From` header contains CR/LF (`\r\n`), **email header
-injection** can occur. `email.message.EmailMessage` escapes this automatically,
+injection** can occur. `email.message.EmailMessage` rejects such values with a `ValueError`,
 but if you pass a raw string to `smtplib.sendmail()`, strip CR/LF beforehand.
 
 ```python

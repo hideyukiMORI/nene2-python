@@ -76,12 +76,14 @@ uv run ruff format --check src/ tests/
 
 ## 命名規則
 
-- エンティティクラス: `PascalCase` (`Note`, `Tag`, `Comment`)
-- UseCase 入力 DTO: `XxxInput` (`CreateNoteInput`)
-- 例外: `XxxNotFoundException` (`NoteNotFoundException`)
-- ハンドラーファクトリ: `make_xxx_router()` (`make_note_router()`)
+| 対象 | 規則 | 例 |
+|---|---|---|
+| エンティティクラス | PascalCase | `Note`, `Tag`, `Comment` |
+| UseCase 入力 DTO | `XxxInput` | `CreateNoteInput` |
+| 例外 | `XxxNotFoundException` | `NoteNotFoundException` |
+| ハンドラーファクトリ | `make_xxx_router()` | `make_note_router()` |
 
 ## 参考実装
 
 - `src/example/note/` — 基本的な CRUD ドメイン
-- `src/example/comment/` — 外部キー (note_id) を持つネストしたドメイン
+- `src/example/comment/` — 外部キー（`note_id`）を持つネストしたドメイン

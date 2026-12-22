@@ -27,13 +27,13 @@ def create_note(title: str, body: str) -> dict:
 
 同一个 `CreateNoteUseCase`，同一个 `CreateNoteInput`，同一个 repository — 只有**边缘**不同。UseCase 的 `Input`/`Output` DTO 就是两个接入面的契约；FastMCP 从函数签名推导工具 schema，FastAPI 从 Pydantic body 和 `response_model` 推导 OpenAPI schema。
 
-## 这带来什么收益
+## 这样做的好处
 
 - 领域只需**编写和测试一次**；从同一代码路径同时交付给应用（HTTP）和智能体（MCP）。
 - 在 UseCase 中修复一个 bug，两个接入面会**同时**得到修复。
 - 新领域的 UseCase 一旦注册为工具，智能体就能立即访问 — `mcp.py` 接入了 15 个工具（Note / Tag / Comment），无需额外的衔接代码。
 
-## 证明（测试，而非断言）
+## 证明（靠测试，而非空口声明）
 
 [`tests/example/test_http_mcp_parity.py`](https://github.com/hideyukiMORI/nene2-python/blob/main/tests/example/test_http_mcp_parity.py) 将 HTTP 应用和 MCP 服务器接入**同一个** SQLite 存储，并断言两个接入面可互换：
 

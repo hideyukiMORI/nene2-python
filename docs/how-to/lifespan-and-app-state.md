@@ -151,7 +151,7 @@ def get_item(
 
 ---
 
-## 5. Values set on app.state disappear after lifespan
+## 5. Set app.state values inside lifespan
 
 Set values on `app.state` inside `lifespan`. The `startup` event (old API) is
 deprecated in FastAPI 0.93+.

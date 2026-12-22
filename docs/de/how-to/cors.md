@@ -46,7 +46,7 @@ setup_middlewares(app, cors_allowed_origins=origins)
 
 ## 4. Credentials erlauben (Cookies, Authorization-Header)
 
-`setup_middlewares()` setzt intern kein `allow_credentials=True`. Wenn Sie Credentials benötigen, fügen Sie `CORSMiddleware` direkt hinzu.
+`setup_middlewares()` erlaubt Credentials standardmäßig nicht. Wenn Sie Credentials benötigen, übergeben Sie `cors_allow_credentials=True` oder fügen Sie `CORSMiddleware` direkt hinzu.
 
 ```python
 from starlette.middleware.cors import CORSMiddleware

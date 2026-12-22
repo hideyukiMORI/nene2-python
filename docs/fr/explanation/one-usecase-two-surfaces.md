@@ -87,7 +87,7 @@ tandis que le centre porte le domaine. La règle pratique pour les implémenteur
 
 ## Voir aussi
 
-- [Philosophie de conception → Prêt pour la livraison LLM](design-philosophy.md)
+- [Philosophie de conception → Prêt à être exposé aux LLM](design-philosophy.md)
 - [Vue d'ensemble de l'architecture](architecture.md)
 - [ADR 0011 — MCP comme dépendance centrale](../adr/0011-mcp-as-core-dependency.md)
 - [Comment configurer le serveur MCP](../howto/mcp-setup.md)

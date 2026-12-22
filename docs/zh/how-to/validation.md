@@ -89,7 +89,7 @@ ValidationError("items.0.quantity", "Enter 1 or more", ValidationCode.OUT_OF_RAN
 
 ## 5. `@model_validator` 错误的字段名为 "request"
 
-在 Pydantic 的 `@model_validator(mode="after")` 中 `raise ValueError(...)` 时，`loc` 为空元组。nene2 的 `ValidationException` 转换将其映射为 `field: "request"`。
+在 Pydantic 的 `@model_validator(mode="after")` 中 `raise ValueError(...)` 时，`loc` 为空元组。nene2 的 `request_validation_error_handler` 将其映射为 `field: "request"`。
 
 ```python
 class RegisterBody(BaseModel):
@@ -136,7 +136,7 @@ app.add_middleware(ErrorHandlerMiddleware)
 
 ## 7. 对外部输入解码失败返回 400
 
-Pydantic 的 `Query()` / `Body()` 在类型转换失败时会返回 422。但对于"以字符串接收并自行解码"的内容 — 如游标（Base64）、Token 等 — 若不捕获解码异常，`ErrorHandlerMiddleware` 会将其作为 500 返回。
+FastAPI 的 `Query()` / `Body()` 在类型转换失败时会返回 422。但对于"以字符串接收并自行解码"的内容 — 如游标（Base64）、Token 等 — 若不捕获解码异常，`ErrorHandlerMiddleware` 会将其作为 500 返回。
 
 ```python
 from fastapi.responses import JSONResponse

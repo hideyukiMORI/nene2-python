@@ -61,9 +61,9 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 リクエストは外側から内側に向かって処理されます:
 
 ```
-BearerTokenMiddleware        認証 (Bearer Token)
-ApiKeyAuthMiddleware         認証 (API Key)
 CORSMiddleware               CORS
+ApiKeyAuthMiddleware         認証 (API Key)
+BearerTokenMiddleware        認証 (Bearer Token)
 ThrottleMiddleware           レートリミット
 RequestSizeLimitMiddleware   ペイロードサイズ制限
 RequestLoggingMiddleware     リクエストロギング

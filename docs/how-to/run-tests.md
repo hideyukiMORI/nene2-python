@@ -135,24 +135,24 @@ def test_handler_logs(caplog: pytest.LogCaptureFixture) -> None:
 
 **Note**: `caplog.records` returns stdlib `LogRecord` objects. Fields bound with `structlog.contextvars.bind_contextvars()` (such as `request_id`) are not directly accessible as `record.request_id` — they appear as part of the formatted message string instead.
 
-## TestClient HTTP メソッドと json パラメーター
+## TestClient HTTP methods and the json parameter
 
-`TestClient` の `.get()`, `.post()`, `.put()`, `.patch()` は `json=` パラメーターを受け付けるが、
-`.delete()` は受け付けない（`TypeError`）。DELETE にボディを付ける場合は `.request()` を使う。
+`TestClient`'s `.get()`, `.post()`, `.put()`, and `.patch()` accept the `json=` parameter,
+but `.delete()` does not (it raises `TypeError`). To send a body with DELETE, use `.request()`.
 
 ```python
-# ✅ GET/POST/PUT/PATCH は json= が使える
+# ✅ GET/POST/PUT/PATCH accept json=
 r = client.post("/items", json={"name": "Alice"})
 r = client.put("/items/1", json={"name": "Bob"})
 
-# ❌ DELETE は json= が使えない
+# ❌ DELETE does not accept json=
 r = client.delete("/items/bulk", json={"ids": [1, 2]})  # TypeError
 
-# ✅ DELETE + ボディは request() を使う
+# ✅ For DELETE with a body, use request()
 r = client.request("DELETE", "/items/bulk", json={"ids": [1, 2]})
 ```
 
-**設計上の注意**: DELETE にリクエストボディを持たせることは RFC 9110 では「推奨されない」（サーバーによっては無視される）。一括削除の代替として `POST /items/bulk-delete` パターンも検討する。
+**Design note**: RFC 9110 discourages sending a request body with DELETE (some servers ignore it). For bulk deletion, also consider the `POST /items/bulk-delete` pattern as an alternative.
 
 ---
 

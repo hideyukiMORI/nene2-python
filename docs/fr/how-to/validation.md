@@ -93,7 +93,7 @@ ValidationError("items.0.quantity", "Enter 1 or more", ValidationCode.OUT_OF_RAN
 ## 5. Une erreur @model_validator a le champ "request"
 
 Quand vous levez `ValueError(...)` dans un `@model_validator(mode="after")` Pydantic,
-`loc` est un tuple vide. La conversion `ValidationException` de nene2 le mappe vers
+`loc` est un tuple vide. Le `request_validation_error_handler` de nene2 le mappe vers
 `field: "request"`.
 
 ```python
@@ -143,7 +143,7 @@ app.add_middleware(ErrorHandlerMiddleware)
 
 ## 7. Retourner 400 pour les échecs de décodage d'entrées externes
 
-Avec `Query()` / `Body()` de Pydantic, un échec de conversion de type devient un 422. Mais
+Avec `Query()` / `Body()` de FastAPI, un échec de conversion de type devient un 422. Mais
 pour les valeurs que vous recevez sous forme de chaîne et décodez vous-même — curseurs (Base64),
 tokens, etc. — si vous n'attrapez pas l'exception de décodage, `ErrorHandlerMiddleware` la
 retourne comme un 500.

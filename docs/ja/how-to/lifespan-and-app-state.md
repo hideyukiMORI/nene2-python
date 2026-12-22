@@ -143,7 +143,7 @@ def get_item(
 
 ---
 
-## 6. app.state に設定した値が lifespan 後に消える
+## 5. app.state の値は lifespan 内で設定する
 
 `app.state` への設定は `lifespan` 内で行う。`startup` イベント（旧 API）は FastAPI 0.93+ では非推奨。
 

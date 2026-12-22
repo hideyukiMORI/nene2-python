@@ -62,7 +62,8 @@ Utilisez `wsl` comme commande pour faire le pont :
       ],
       "env": {
         "DB_ADAPTER": "sqlite",
-        "DB_NAME": "/home/<user>/nene2-python/data/nene2.db"
+        "DB_NAME": "/home/<user>/nene2-python/data/nene2.db",
+        "WSLENV": "DB_ADAPTER:DB_NAME"
       }
     }
   }
@@ -72,6 +73,7 @@ Utilisez `wsl` comme commande pour faire le pont :
 > Tous les chemins doivent être des **chemins Linux WSL** (p. ex. `/home/user/...`), pas des
 > chemins Windows. Le `DB_NAME` doit aussi être un chemin Linux pour que SQLite crée le fichier
 > dans WSL.
+> `WSLENV` liste les variables que `wsl` transmet à WSL ; sans elle, `DB_ADAPTER` et `DB_NAME` n'atteignent pas le serveur.
 
 Pour un projet installé via `uv add git+...` (pas le dépôt nene2-python lui-même) :
 

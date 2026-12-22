@@ -26,7 +26,7 @@ n'ont pas à raisonner sur `deleted_at is not None`.
 
 ---
 
-## Mettre à jour un dataclass frozen : dataclasses.replace()
+## Mettre à jour une dataclass frozen : dataclasses.replace()
 
 ```python
 from dataclasses import replace

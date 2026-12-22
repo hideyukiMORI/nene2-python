@@ -150,7 +150,7 @@ def get_item(
 
 ---
 
-## 5. Les valeurs définies dans app.state disparaissent après lifespan
+## 5. Définir les valeurs de app.state dans lifespan
 
 Définissez les valeurs dans `app.state` à l'intérieur de `lifespan`. L'événement `startup`
 (ancienne API) est déprécié dans FastAPI 0.93+.

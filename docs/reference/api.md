@@ -1,6 +1,6 @@
 # REST API reference
 
-Endpoints provided by the nene2-python example application.
+Endpoints provided by the nene2-python example application. The Notes, Tags, and Comments paths below are relative to the `/examples` prefix (for example, `GET /examples/notes`); `/health` has no prefix.
 
 > Machine-readable schema: run `uv run python src/scripts/export_openapi.py` to generate `docs/openapi.yaml`.  
 > Interactive docs: start the dev server and open `http://localhost:8080/docs`.
@@ -106,10 +106,10 @@ Returns application health status.
 **Response** `200 OK`
 
 ```json
-{"status": "ok", "db": "ok"}
+{"status": "ok", "service": "NENE2", "checks": {"database": "ok"}}
 ```
 
-`db` is `"error"` when the database connection fails.
+When the database connection fails, the response is `503`, `status` is `"degraded"`, and `checks.database` is `"error"`.
 
 ---
 
