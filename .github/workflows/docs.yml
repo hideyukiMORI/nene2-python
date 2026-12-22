@@ -44,6 +44,10 @@ jobs:
       - name: Build VitePress site
         run: npm run docs:build
 
+      - name: Replace site with redirects to ayane.co.jp
+
+        run: node scripts/pages-redirect.mjs .vitepress/dist nene2-python /
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
