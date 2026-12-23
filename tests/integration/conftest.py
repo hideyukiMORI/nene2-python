@@ -31,6 +31,14 @@ Table(
     Column("title", Text, nullable=False),
     Column("body", Text, nullable=False),
 )
+# A table with no auto-generated key: INSERT touches no sequence, so on PostgreSQL
+# ``lastval()`` has nothing to report for it.
+Table(
+    "labels",
+    _metadata,
+    Column("code", Text, primary_key=True),
+    Column("name", Text, nullable=False),
+)
 
 
 def _configured_backends() -> list[str]:
