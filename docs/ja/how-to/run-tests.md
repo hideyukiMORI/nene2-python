@@ -21,26 +21,26 @@ uv run pytest --cov=src --cov-report=html
 
 ```
 tests/
-  nene2/              フレームワークコアの単体テスト
+  nene2/              フレームワークコアのユニットテスト
     use_case/         UseCaseProtocol 準拠テスト
     auth/             認証ミドルウェアとベリファイアー
     database/         TransactionManager テスト
     mcp/              McpHttpClient テスト
-    middleware/       各ミドルウェアの単体テスト
+    middleware/       各ミドルウェアのユニットテスト
   example/
     note/             Note ドメインテスト
-      test_list_notes.py          UseCase 単体テスト
+      test_list_notes.py          UseCase ユニットテスト
       test_note_repository.py     Repository 契約テスト
       test_async_note_use_case.py 非同期 UseCase テスト
     comment/
-      test_comment_use_case.py    UseCase 単体テスト（DB なし）
+      test_comment_use_case.py    UseCase ユニットテスト（DB なし）
       test_comment_repository.py  InMemory + SQLAlchemy の契約テスト
       test_comment_http.py        HTTP 統合テスト（TestClient）
 ```
 
 ## テストの種類
 
-### UseCase 単体テスト
+### UseCase ユニットテスト
 
 DB も HTTP も使わず、InMemory リポジトリを使用。最も高速。
 

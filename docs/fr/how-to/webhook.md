@@ -1,11 +1,11 @@
-# Guide pratique : recevoir des webhooks et vérifier les signatures HMAC-SHA256
+# How-to : Recevoir des webhooks et vérifier les signatures HMAC-SHA256
 
-Un schéma pour recevoir des webhooks de services externes comme GitHub ou Stripe et vérifier
+Un pattern pour recevoir des webhooks de services externes comme GitHub ou Stripe et vérifier
 leurs signatures HMAC-SHA256.
 
 ---
 
-## 1. Schéma de base (style GitHub)
+## 1. Pattern de base (style GitHub)
 
 GitHub envoie la signature dans un en-tête `X-Hub-Signature-256: sha256=<hex>`.
 
@@ -38,9 +38,9 @@ async def github_webhook(request: Request) -> JSONResponse:
 
 ---
 
-## 2. Style Stripe (signature avec timestamp)
+## 2. Style Stripe (signature avec horodatage)
 
-Stripe envoie `Stripe-Signature: t=<timestamp>,v1=<hex>`. Vous calculez le HMAC du timestamp, d'un point (`.`) et
+Stripe envoie `Stripe-Signature: t=<timestamp>,v1=<hex>`. Vous calculez le HMAC de l'horodatage, d'un point (`.`) et
 du corps brut.
 
 ```python
@@ -101,7 +101,7 @@ verify_hmac_signature(
     secret: str,       # le secret partagé
     signature: str,    # la chaîne de signature à vérifier (préfixe autorisé)
     *,
-    prefix: str = "",  # le préfixe de signature (p. ex. "sha256=")
+    prefix: str = "",  # le préfixe de signature (ex. "sha256=")
 ) -> bool
 ```
 
@@ -112,7 +112,7 @@ comparer les signatures.
 
 ## 5. Quand utiliser cette approche plutôt que BearerTokenMiddleware
 
-| Schéma | Méthode d'auth | Support nene2 |
+| Pattern | Méthode d'auth | Support nene2 |
 |---|---|---|
 | Auth de client API | `Authorization: Bearer <token>` | `BearerTokenMiddleware` |
 | Vérification de signature webhook | corps de requête + secret | `verify_hmac_signature()` |

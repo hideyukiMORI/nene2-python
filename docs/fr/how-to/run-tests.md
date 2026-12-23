@@ -162,8 +162,8 @@ r = client.delete("/items/bulk", json={"ids": [1, 2]})  # TypeError
 r = client.request("DELETE", "/items/bulk", json={"ids": [1, 2]})
 ```
 
-**Note de conception** : Avoir un corps de requête dans DELETE est "déconseillé" par la RFC 9110
-(certains serveurs l'ignorent). Pour la suppression en masse, envisagez aussi le schéma
+**Note de conception** : Avoir un corps de requête dans DELETE est « déconseillé » par la RFC 9110
+(certains serveurs l'ignorent). Pour la suppression en masse, envisagez aussi le pattern
 `POST /items/bulk-delete`.
 
 ---

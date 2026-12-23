@@ -84,7 +84,7 @@ each protocol, while the center holds the domain. The practical rule for impleme
 > protect the MCP tool. (This is exactly why the length and non-empty checks were
 > moved into the Input DTOs — see the parity tests.)
 
-## See also
+## Related
 
 - [Design philosophy → LLM Delivery Ready](design-philosophy.md)
 - [Architecture overview](architecture.md)

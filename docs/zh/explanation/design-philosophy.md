@@ -10,23 +10,23 @@ JSON API 契约和 OpenAPI schema 在数据库 schema 之前定义。随时可�
 
 ### 薄 HTTP 层
 
-HTTP Handler 不承载任何业务逻辑。原则是：**解析 → UseCase → 响应** — 三步，仅此而已。领域规则在 UseCase 中实现。
+HTTP 处理器不承载任何业务逻辑。原则是：**解析 → UseCase → 响应**——三步，仅此而已。领域规则在 UseCase 中实现。
 
 ### AI 可读
 
-明确的目录结构、小型类（≤ 150 行）、有类型约束的边界 — 这些设计让 LLM 能够放心地浏览和修改代码库。
+明确的目录结构、小型类（≤ 150 行）、有类型约束的边界——这些设计让 LLM 能够放心地浏览和修改代码库。
 
 ### 安全优先
 
 安全是设计约束，而非事后补救：
-- 所有 HTTP 输入在边界处由 Pydantic 验证
+- 所有 HTTP 输入在边界处由 Pydantic 校验
 - 仅使用参数化查询（防止 SQL 注入）
-- 使用 `secrets.compare_digest` 进行防时序攻击的 Token 比较
-- 每个响应都由 middleware 附加安全响应头
+- 使用 `secrets.compare_digest` 进行防时序攻击的令牌比较
+- 每个响应都由中间件附加安全响应头
 
 ### LLM 交付就绪
 
-由于 UseCase 独立于 HTTP 和数据库，可以直接注册为 MCP 工具。`src/example/mcp.py` 证明了这一点 — 15 个工具，无需任何额外的衔接代码。详情参阅 [一个 UseCase，两个接入面（HTTP + MCP）](one-usecase-two-surfaces.md) 中的并排代码对比，以及守护这一点的一致性测试。
+由于 UseCase 独立于 HTTP 和数据库，可以直接注册为 MCP 工具。`src/example/mcp.py` 证明了这一点——15 个工具，无需任何额外的衔接代码。详情参阅 [一个 UseCase，两个接入面（HTTP + MCP）](one-usecase-two-surfaces.md) 中的并排代码对比，以及守护这一点的一致性测试。
 
 ---
 
@@ -46,11 +46,11 @@ HTTP Handler 不承载任何业务逻辑。原则是：**解析 → UseCase → 
 
 ## Python 独有特性
 
-| 特性 | Python 的优势 |
+| 功能 | Python 的优势 |
 |---|---|
-| `AsyncUseCaseProtocol[I, O]` | PHP 无等价物 — 原生协程协议 |
+| `AsyncUseCaseProtocol[I, O]` | PHP 无等价物——原生协程协议 |
 | OpenAPI 自动生成 | FastAPI 零配置生成 Swagger UI / ReDoc |
-| 原生 async/await | FastAPI + uvicorn — 全程非阻塞 I/O |
+| 原生 async/await | FastAPI + uvicorn——全程非阻塞 I/O |
 | MCP SDK | Anthropic 的 Python SDK 为参考实现 |
 | `mypy --strict` | 实践中比 PHPStan level 8 更严格 |
 
@@ -58,11 +58,11 @@ HTTP Handler 不承载任何业务逻辑。原则是：**解析 → UseCase → 
 
 各项设计决策记录在架构决策记录（ADR）中：
 
-- [ADR-0001: 工具链](../adr/0001-toolchain.md)
-- [ADR-0002: 整洁架构](../adr/0002-clean-architecture.md)
-- [ADR-0003: 安全优先](../adr/0003-security-first.md)
+- [ADR-0001：工具链](../adr/0001-toolchain.md)
+- [ADR-0002：整洁架构](../adr/0002-clean-architecture.md)
+- [ADR-0003：安全优先](../adr/0003-security-first.md)
 - [ADR-0004: AI 优先设计](../adr/0004-ai-first-design.md)
-- [ADR-0005: 日志](../adr/0005-logging.md)
-- [ADR-0006: 限流](../adr/0006-rate-limiting.md)
+- [ADR-0005：日志](../adr/0005-logging.md)
+- [ADR-0006：限流](../adr/0006-rate-limiting.md)
 - [ADR-0009: MCP 设计](../adr/0009-mcp-design.md)
 - [ADR-0010: AsyncUseCase 模式](../adr/0010-async-use-case.md)

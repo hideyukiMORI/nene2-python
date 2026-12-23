@@ -1,6 +1,6 @@
-# How-to: BackgroundTasks
+# ハウツー: BackgroundTasks
 
-FastAPI の `BackgroundTasks` を使ってレスポンス後に処理を実行するパターンを説明する。
+FastAPI の `BackgroundTasks` を使ってレスポンス後に処理を実行するパターンを説明します。
 
 ---
 
@@ -30,7 +30,7 @@ def create_order(
 
 ## 2. UseCase との分離
 
-UseCase を HTTP 非依存に保つため、`BackgroundTasks` は UseCase に渡さない。ハンドラー層で結果を受け取り、そこで BackgroundTasks にタスクを追加する。
+UseCase を HTTP 非依存に保つため、`BackgroundTasks` は UseCase に渡しません。ハンドラー層で結果を受け取り、そこで BackgroundTasks にタスクを追加します。
 
 ```python
 # ✅ UseCase は BackgroundTasks を知らない
@@ -55,7 +55,7 @@ def create_order(
 
 ## 3. TestClient での挙動
 
-`TestClient` では `BackgroundTasks` がレスポンス返却 **前** に同期的に実行される。
+`TestClient` では `BackgroundTasks` がレスポンス返却 **前** に同期的に実行されます。
 
 ```python
 executed: list[str] = []
@@ -75,7 +75,7 @@ assert len(executed) == 1  # すでに実行済み
 
 ## 4. 失敗しても 500 にならない
 
-`BackgroundTasks` 内で例外が発生しても、レスポンスはすでに送信済みのため 500 にはならない。エラーはログに記録される。
+`BackgroundTasks` 内で例外が発生しても、レスポンスはすでに送信済みのため 500 にはなりません。エラーはログに記録されます。
 
 ```python
 def risky_task() -> None:
@@ -85,13 +85,13 @@ def risky_task() -> None:
 background_tasks.add_task(risky_task)
 ```
 
-重要な処理は BackgroundTasks に頼らず、ジョブキュー（Celery・ARQ 等）を使う。
+重要な処理は BackgroundTasks に頼らず、ジョブキュー（Celery・ARQ 等）を使います。
 
 ---
 
 ## 5. async def との組み合わせ
 
-`background_tasks.add_task()` には同期・非同期どちらの関数も渡せる。
+`background_tasks.add_task()` には同期・非同期どちらの関数も渡せます。
 
 ```python
 async def async_notification(email: str) -> None:

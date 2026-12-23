@@ -1,12 +1,12 @@
-# How-to: カスタム認証ミドルウェアと request.state
+# ハウツー: カスタム認証ミドルウェアと request.state
 
-カスタムミドルウェアで認証・認可情報を `request.state` に格納し、ハンドラーで `Depends()` を通じて取得するパターンを説明する。
+カスタムミドルウェアで認証・認可情報を `request.state` に格納し、ハンドラーで `Depends()` を通じて取得するパターンを説明します。
 
 ---
 
 ## 1. AuthUser dataclass の定義
 
-認証済みユーザー情報を表す不変の dataclass を定義する。
+認証済みユーザー情報を表す不変の dataclass を定義します。
 
 ```python
 from dataclasses import dataclass
@@ -21,7 +21,7 @@ class AuthUser:
 
 ## 2. JWT ミドルウェアで request.state に格納
 
-`BaseHTTPMiddleware` を継承してカスタム JWT 検証を実装し、`request.state.user` に `AuthUser` を格納する。
+`BaseHTTPMiddleware` を継承してカスタム JWT 検証を実装し、`request.state.user` に `AuthUser` を格納します。
 
 ```python
 import jwt
@@ -66,9 +66,9 @@ app.add_middleware(JwtAuthMiddleware, secret=SECRET)
 
 ---
 
-## 3. Depends ファクトリで AuthUser を取得
+## 3. Depends ファクトリーで AuthUser を取得
 
-`request.state.user` から `AuthUser` を取得する Depends ファクトリを定義する。
+`request.state.user` から `AuthUser` を取得する Depends ファクトリーを定義します。
 
 ```python
 from fastapi import Request
@@ -78,13 +78,13 @@ def get_current_user(request: Request) -> AuthUser:
     return user
 ```
 
-`type: ignore[attr-defined]` が必要な理由: `request.state` は `starlette.datastructures.State` で動的属性を持つため、mypy は `user` 属性を認識できない。ミドルウェアで設定済みであることが保証されているため安全。
+`type: ignore[attr-defined]` が必要な理由: `request.state` は `starlette.datastructures.State` で動的属性を持つため、mypy は `user` 属性を認識できません。ミドルウェアで設定済みであることが保証されているため安全。
 
 ---
 
 ## 4. ロールベースアクセス制御
 
-`require_admin()` のようにロールを確認する依存関数を定義し、エンドポイントに適用する。
+`require_admin()` のようにロールを確認する依存関数を定義し、エンドポイントに適用します。
 
 ```python
 from typing import Annotated

@@ -8,7 +8,7 @@
 
 ### `PaginationQueryParser`
 
-クエリパラメータ `limit` と `offset` を解析します。
+クエリパラメーター `limit` と `offset` をパースします。
 
 **FastAPI Depends（推奨）**:
 
@@ -84,7 +84,7 @@ check_not_modified(request, etag)
 check_precondition(request, etag)
 ```
 
-### クエリパラメータのヘルパー
+### クエリパラメーターのヘルパー
 
 よく使うクエリの形式に対応した、型付きのパーサーです（入力が不正な場合は `ValidationException` を raise します）:
 
@@ -101,7 +101,7 @@ tags = query_comma_separated(request, "tags", max_items=10)
 
 ### `PaginationDep`
 
-`PaginationQueryParser` 用の FastAPI `Depends()` エイリアス。手動での解析よりこちらを推奨します。
+`PaginationQueryParser` 用の FastAPI `Depends()` エイリアス。手動でのパースよりこちらを推奨します。
 
 ---
 
@@ -198,7 +198,7 @@ app.add_middleware(
 | `RequestIdMiddleware` | `nene2.middleware.request_id` | X-Request-ID の生成・引き継ぎ |
 | `RequestLoggingMiddleware` | `nene2.middleware.request_logging` | structlog リクエストロギング |
 | `RequestSizeLimitMiddleware` | `nene2.middleware.request_size_limit` | ペイロードサイズ制限 |
-| `ThrottleMiddleware` | `nene2.middleware.throttle` | IP ごとの固定ウィンドウ方式のレートリミット |
+| `ThrottleMiddleware` | `nene2.middleware.throttle` | IP ごとの固定ウィンドウ方式のレート制限 |
 
 #### `add_middleware` 引数
 
@@ -207,15 +207,15 @@ Starlette はミドルウェアを**登録と逆の順序**で適用します。
 | ミドルウェア | キーワード引数 | デフォルト |
 |---|---|---|
 | `ErrorHandlerMiddleware` | `debug: bool`, `domain_handlers: list[DomainExceptionHandlerProtocol] \| None` | `False`, `None` |
-| `SecurityHeadersMiddleware`  | _(なし)_                                                                       | —                   |
-| `RequestIdMiddleware`        | _(なし)_                                                                       | —                   |
-| `RequestLoggingMiddleware`   | _(なし)_                                                                       | —                   |
+| `SecurityHeadersMiddleware`  | _（なし）_                                                                       | —                   |
+| `RequestIdMiddleware`        | _（なし）_                                                                       | —                   |
+| `RequestLoggingMiddleware`   | _（なし）_                                                                       | —                   |
 | `RequestSizeLimitMiddleware` | `max_bytes: int` | `1_048_576` (1 MiB) |
 | `ThrottleMiddleware` | `limit: int`, `window: int` | `60`, `60` |
 
 `ThrottleMiddleware` には `enabled` フラグがありません。有効・無効を切り替えるには、登録処理を `if settings.throttle_enabled:` で囲みます。
 
-> **注意 — `X-Forwarded-For` 偽装**: レートリミットのキーは `X-Forwarded-For` ヘッダーの最初のエントリから生成されますが、クライアントがこのヘッダーを偽装することで制限を回避できます。本番環境では、信頼できるリバースプロキシ（nginx、Caddy、AWS ALB 等）の背後にアプリを配置し、リバースプロキシが `X-Forwarded-For` を上書きするよう設定してください。詳細は [ADR-0006](../../adr/0006-rate-limiting.md) を参照してください。
+> **注意 — `X-Forwarded-For` 偽装**: レート制限のキーは `X-Forwarded-For` ヘッダーの最初のエントリから生成されますが、クライアントがこのヘッダーを偽装することで制限を回避できます。本番環境では、信頼できるリバースプロキシ（nginx、Caddy、AWS ALB 等）の背後にアプリを配置し、リバースプロキシが `X-Forwarded-For` を上書きするよう設定してください。詳細は [ADR-0006](../../adr/0006-rate-limiting.md) を参照してください。
 
 #### 完全な登録順（任意ミドルウェア含む）
 
@@ -228,7 +228,7 @@ app.add_middleware(RequestLoggingMiddleware)
 app.add_middleware(RequestSizeLimitMiddleware, max_bytes=settings.max_body_size)
 if settings.throttle_enabled:
     app.add_middleware(ThrottleMiddleware, limit=settings.throttle_limit, window=settings.throttle_window)
-# Auth ミドルウェア — CORS より前に登録して CORS レイヤーの内側に配置する
+# Auth ミドルウェア — CORS より前に登録して CORS 層の内側に配置する
 if settings.bearer_token_enabled:
     app.add_middleware(BearerTokenMiddleware, verifier=LocalTokenVerifier(settings.bearer_tokens))
 if settings.api_key_enabled:
@@ -268,13 +268,13 @@ setup_middlewares(
 )
 ```
 
-[ミドルウェアスタックの how-to](../how-to/middleware-stack.md) を参照してください。
+[ミドルウェアスタックのハウツー](../how-to/middleware-stack.md) を参照してください。
 
 ### `SimpleDomainHandler`
 
 例外の型とステータスコードから `DomainExceptionHandlerProtocol` の実装を作るヘルパー。
 
-### レートリミットのストレージ
+### レート制限のストレージ
 
 | シンボル | 役割 |
 |---|---|
@@ -329,7 +329,7 @@ HMAC 署名付き Bearer Token の開発用ヘルパー（`src/example/` の保�
 
 ### `make_require_auth()`
 
-認証ヘッダーがない場合に 401 Problem Details を返す、FastAPI `Depends()` のファクトリ。
+認証ヘッダーがない場合に 401 Problem Details を返す、FastAPI `Depends()` のファクトリー。
 
 ---
 
@@ -337,7 +337,7 @@ HMAC 署名付き Bearer Token の開発用ヘルパー（`src/example/` の保�
 
 ### `SqlAlchemyQueryExecutor`
 
-SQLAlchemy Core のラッパー。パラメータ化クエリを実行します。
+SQLAlchemy Core のラッパー。パラメーター化クエリを実行します。
 
 ```python
 from nene2.database import SqlAlchemyQueryExecutor
@@ -347,11 +347,11 @@ rows = executor.fetch_all("SELECT * FROM notes WHERE id = :id", {"id": 1})
 executor.write("INSERT INTO notes (title, body) VALUES (:t, :b)", {"t": "t", "b": "b"})
 ```
 
-#### `write()` の返り値
+#### `write()` の戻り値
 
 `write()` は `int` を返します。その意味は SQL の操作によって異なります:
 
-| 操作 | 返り値 |
+| 操作 | 戻り値 |
 |---|---|
 | `AUTOINCREMENT` / `SERIAL` 付き `INSERT` | `lastrowid` — 新規行の主キー（常に > 0） |
 | 自動採番の主キーがない `INSERT`、または複数行の `INSERT` | `rowcount` — 挿入行数 |
@@ -388,7 +388,7 @@ result = mgr.transactional(
 
 #### `transactional()` とリポジトリパターンの組み合わせ（`_in_tx` パターン）
 
-UseCase で複数の書き込みを原子的に行う場合は、`executor` を引数で受け取る `_in_tx` サフィックス付きのメソッドをリポジトリインターフェースに定義します。UseCase は、`transactional()` のコールバックに渡された `executor` を各 `_in_tx` メソッドに渡します。
+UseCase で複数の書き込みをアトミックに行う場合は、`executor` を引数で受け取る `_in_tx` サフィックス付きのメソッドをリポジトリインターフェースに定義します。UseCase は、`transactional()` のコールバックに渡された `executor` を各 `_in_tx` メソッドに渡します。
 
 **リポジトリインターフェース:**
 
@@ -446,7 +446,7 @@ class TransferUseCase:
 
 `transactional()` は内部で `engine.begin()` を使用します — コールバック内で例外が発生した場合、自動的にロールバックされます。
 
-**InMemory でのテスト:** `DatabaseTransactionManagerInterface` を、no-op の executor を渡してコールバックを直接呼び出す形で実装します。InMemory リポジトリの `_in_tx` メソッドは executor を無視し、自身のインメモリストアを操作します。詳細なパターンと実装例は [sqlalchemy-repository.md](../how-to/sqlalchemy-repository.md) を参照してください。
+**InMemory でのテスト:** `DatabaseTransactionManagerInterface` を、ノーオペレーションの executor を渡してコールバックを直接呼び出す形で実装します。InMemory リポジトリの `_in_tx` メソッドは executor を無視し、自身のインメモリストアを操作します。詳細なパターンと実装例は [sqlalchemy-repository.md](../how-to/sqlalchemy-repository.md) を参照してください。
 
 ### `DatabaseHealthCheck`
 
@@ -502,7 +502,7 @@ response.request_id()      # str | None — X-Request-ID ヘッダーの値
 
 ### `McpHttpResponse`
 
-`HttpxMcpClient` メソッドの返り値の型。
+`HttpxMcpClient` メソッドの戻り値の型。
 
 フィールド: `status_code: int`、`headers: dict[str, str]`、`body: str`（生のレスポンステキスト）。
 
@@ -550,7 +550,7 @@ raise ValidationException(errors)
 
 ### `TtlCache[V]`
 
-キーごとに TTL で失効する、スレッドセーフなインメモリキャッシュ。冪等性キー、短期間だけ保持する参照結果、レートリミットの補助データなどに使います。
+キーごとに TTL で失効する、スレッドセーフなインメモリキャッシュ。冪等性キー、短期間だけ保持する参照結果、レート制限の補助データなどに使います。
 
 ```python
 from nene2.cache import TtlCache
@@ -560,7 +560,7 @@ cache.set("key", "value")
 cache.get("key")  # str | None
 ```
 
-`app.state` への組み込みについては、[lifespan と app.state の how-to](../how-to/lifespan-and-app-state.md) を参照してください。
+`app.state` への組み込みについては、[lifespan と app.state のハウツー](../how-to/lifespan-and-app-state.md) を参照してください。
 
 ---
 
@@ -568,7 +568,7 @@ cache.get("key")  # str | None
 
 ### `verify_hmac_signature()`
 
-webhook エンドポイント向けの、タイミング安全な HMAC 検証。
+Webhook エンドポイント向けの、タイミング安全な HMAC 検証。
 
 ```python
 from nene2.security import verify_hmac_signature
@@ -577,4 +577,4 @@ if not verify_hmac_signature(body, secret.get_secret_value(), signature_header):
     return problem_details_response("unauthorized", "Unauthorized", 401, "Invalid signature.")
 ```
 
-[webhook の how-to](../how-to/webhook.md) を参照してください。
+[Webhook のハウツー](../how-to/webhook.md) を参照してください。

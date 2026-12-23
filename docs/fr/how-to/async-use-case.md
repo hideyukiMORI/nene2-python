@@ -1,4 +1,4 @@
-# Guide pratique : intégrer AsyncUseCase avec FastAPI
+# How-to : Intégrer AsyncUseCase avec FastAPI
 
 ## Implémentation basique de AsyncUseCaseProtocol
 
@@ -31,7 +31,7 @@ class FetchUserUseCase:
 
 ## Intégration avec FastAPI Depends
 
-Passer une fonction factory à `Depends()` est le schéma standard.
+Passer une fonction factory à `Depends()` est le pattern standard.
 
 ```python
 from fastapi import Depends, FastAPI
@@ -111,7 +111,7 @@ async def dashboard(
 présence d'un attribut `execute` (il ne distingue pas sync d'async).
 
 ```python
-# isinstance() renvoie True même pour un UseCase sync (faux positif)
+# isinstance() retourne True même pour un UseCase sync (faux positif)
 isinstance(sync_use_case, AsyncUseCaseProtocol)  # → True
 
 # la bonne façon de vérifier l'async
@@ -125,7 +125,7 @@ La sûreté du typage est garantie par l'analyse statique de `mypy --strict`. Vo
 
 ## Le problème des appels DB synchrones bloquants
 
-Effectuer un appel DB synchrone (p. ex. l'API sync de SQLAlchemy) dans un handler `async def`
+Effectuer un appel DB synchrone (ex. l'API sync de SQLAlchemy) dans un handler `async def`
 bloque la boucle d'événements et paralyse les autres requêtes.
 
 ```python

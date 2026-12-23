@@ -2,13 +2,13 @@
 
 使用 FastAPI + nene2 返回响应的模式。
 
-**默认模式是"返回响应模型的实例"**（§1）。仅在特殊情况下才手动返回 `JSONResponse` — 如自定义状态码/头部/流式响应/混合成功与错误（§3 起）。参考实现 `src/example/*/handler.py` 统一使用默认模式。
+**默认模式是“返回响应模型的实例”**（§1）。仅在特殊情况下才手动返回 `JSONResponse`——如自定义状态码/响应头/流式响应/混合成功与错误（§3 起）。参考实现 `src/example/*/handler.py` 统一使用默认模式。
 
 ---
 
 ## 1. 默认模式：返回响应模型实例
 
-handler 声明 `response_model` 并**返回该类型的实例**。FastAPI 验证内容并按声明的 schema 序列化（确保 OpenAPI 和响应体一致）。
+处理器声明 `response_model` 并**返回该类型的实例**。FastAPI 校验内容并按声明的 schema 序列化（确保 OpenAPI 和响应体一致）。
 
 ```python
 from fastapi import APIRouter
@@ -22,13 +22,13 @@ class NoteResponse(BaseModel):
     title: str = Field(description="Title")
 
 
-# ✅ 默认：返回模型实例 → FastAPI 验证 + 序列化
+# ✅ 默认：返回模型实例 → FastAPI 校验 + 序列化
 @router.get("/notes/{note_id}", response_model=NoteResponse)
 async def get_note(note_id: int) -> NoteResponse:
     return NoteResponse(note_id=note_id, title="Hello")
 ```
 
-> 即使设置了 `response_model`，**直接返回 `JSONResponse` 也会跳过其内容的验证**（`response_model` 仅用于 OpenAPI schema 生成，响应体原样发送）。对于普通路由，返回模型实例以确保验证生效。仅在 §3 起的特殊情况使用 `JSONResponse`。CLAUDE.md 同样要求"声明 `response_model`；禁止返回 `Any`"。
+> 即使设置了 `response_model`，**直接返回 `JSONResponse` 也会跳过其内容的校验**（`response_model` 仅用于 OpenAPI schema 生成，响应体原样发送）。对于普通路由，返回模型实例以确保校验生效。仅在 §3 起的特殊情况使用 `JSONResponse`。CLAUDE.md 同样要求“声明 `response_model`；禁止返回 `Any`”。
 
 ---
 
@@ -43,7 +43,7 @@ class Note:
     note_id: int
     title: str
 
-# HTTP 层：Pydantic 模型（OpenAPI schema 生成、验证）
+# HTTP 层：Pydantic 模型（OpenAPI schema 生成、校验）
 class NoteResponse(BaseModel):
     note_id: int = Field(description="Note ID")
     title: str = Field(description="Title")
@@ -51,7 +51,7 @@ class NoteResponse(BaseModel):
 
 **为何需要两个？** `dataclass` 是表达领域不变量的值对象；Pydantic `BaseModel` 是 HTTP 边界的序列化/schema 定义，两者职责不同。
 
-在 handler 中显式转换，并**返回模型实例**（§1 的默认模式）：
+在处理器中显式转换，并**返回模型实例**（§1 的默认模式）：
 
 ```python
 @router.get("/notes/{note_id}", response_model=NoteResponse)
@@ -64,7 +64,7 @@ async def get_note(note_id: int) -> NoteResponse:
 
 ## 3. 混合使用 problem_details_response() 和 JSONResponse
 
-当同一 endpoint 在成功时返回 `JSONResponse`，在错误时返回 `problem_details_response()` 时，两者的返回类型不同。由于两者都是 `JSONResponse` 的实例或子类，可以将返回类型统一为 `JSONResponse`。
+当同一端点在成功时返回 `JSONResponse`，在错误时返回 `problem_details_response()` 时，两者的返回类型不同。由于两者都是 `JSONResponse` 的实例或子类，可以将返回类型统一为 `JSONResponse`。
 
 ```python
 @app.get("/notes/{note_id}", response_model=NoteResponse)
@@ -78,7 +78,7 @@ def get_note(note_id: int) -> JSONResponse:
 
 ## 4. `response: Response` 参数与 JSONResponse 不兼容
 
-通过 FastAPI 的 `response: Response` 参数添加头部与直接返回 `JSONResponse`，**两者无法同时使用**。
+通过 FastAPI 的 `response: Response` 参数添加响应头与直接返回 `JSONResponse`，**两者无法同时使用**。
 
 ```python
 # ❌ 通过 response: Response 设置的头部不会反映在 JSONResponse 中
@@ -124,7 +124,7 @@ return JSONResponse(line.model_dump(mode="json"))
 
 ## 6. 204 No Content 与 response_model
 
-在 `204 No Content` 的 endpoint 上指定 `response_model` 会导致 FastAPI 断言错误。
+在 `204 No Content` 的端点上指定 `response_model` 会导致 FastAPI 断言错误。
 
 ```python
 # ❌ 204 上不能指定 response_model

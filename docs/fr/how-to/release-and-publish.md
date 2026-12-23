@@ -18,7 +18,7 @@ Le workflow de publication utilise Trusted Publishing et les GitHub Environments
 2. **Dépôt GitHub → Settings → Environments** : `testpypi` et `pypi` existent
    (ajoutez des reviewers requis sur `pypi` pour imposer une approbation manuelle si vous le souhaitez).
 
-Le package est **publié** — `pip install nene2-python` installe la dernière version
+Le paquet est **publié** — `pip install nene2-python` installe la dernière version
 (v1.8.163+) directement depuis PyPI.
 
 ## Procédure de release (par release)
@@ -67,6 +67,6 @@ par `[tool.hatch.build.targets.wheel] packages = ["src/nene2"]`).
 - **Granularité du CHANGELOG** : les résumés d'une ligne par version se trouvent dans le tableau de jalons de
   [`docs/todo/current.md`](../todo/current.md) ; `CHANGELOG.md` enregistre les entrées agrégées
   à raison d'une par release.
-- Cette procédure correspond au **trial "flux de publication" de classe FT7** (#541) : le flux
+- Cette procédure correspond au **Field Trial « flux de publication » de classe FT7** (#541) : le flux
   est pleinement opérationnel — v1.8.163 a été publiée sur PyPI par ce biais et est installable
   via `pip install nene2-python`.

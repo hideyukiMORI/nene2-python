@@ -25,7 +25,7 @@ nene2-python suit la Clean Architecture. Les dépendances vont de l'extérieur v
 
 ### HTTP Handler
 
-- **Responsabilité unique** : parser la requête, appeler un UseCase, retourner une réponse
+- **Responsabilité unique** : analyser la requête, appeler un UseCase, retourner une réponse
 - Utilise le `BaseModel` de Pydantic pour la validation du corps de la requête (à la frontière HTTP uniquement)
 - Ne contient aucune logique de domaine
 - Exposé via une fonction factory `make_xxx_router()`
@@ -87,7 +87,7 @@ app.include_router(make_note_router(
 ))
 ```
 
-## Structure d'un package de domaine
+## Structure d'un paquet de domaine
 
 ```
 src/example/<domain>/
@@ -95,7 +95,7 @@ src/example/<domain>/
   entity.py              — @dataclass(frozen=True, slots=True)
   repository.py          — ABC + implémentation InMemory
   exceptions.py          — XxxNotFoundException + ExceptionHandler
-  use_case.py            — 5 UseCases + DTOs Input/Output
+  use_case.py            — 5 UseCases + DTO Input/Output
   handler.py             — factory de router FastAPI
   sqlalchemy_repository.py — backend SQL
 ```

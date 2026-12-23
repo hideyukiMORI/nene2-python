@@ -1,12 +1,12 @@
-# How-to: ドメインイベントパターン
+# ハウツー: ドメインイベントパターン
 
-UseCase 実行後のサイドエフェクト（メール送信・ログ・通知）を、ドメインイベントと BackgroundTasks で分離するパターンを説明する。
+UseCase 実行後のサイドエフェクト（メール送信・ログ・通知）を、ドメインイベントと BackgroundTasks で分離するパターンを説明します。
 
 ---
 
 ## 1. 基本パターン: BackgroundTasks でイベントを非同期実行
 
-FastAPI の `BackgroundTasks` でレスポンス後に処理を実行する。
+FastAPI の `BackgroundTasks` でレスポンス後に処理を実行します。
 
 ```python
 from fastapi import BackgroundTasks, FastAPI
@@ -76,7 +76,7 @@ event_bus.subscribe(UserCreatedEvent, on_user_created)
 
 ## 3. BackgroundTasks と EventBus の組み合わせ
 
-HTTP ハンドラーで BackgroundTasks を使い、EventBus のハンドラーをバックグラウンドで実行する。
+HTTP ハンドラーで BackgroundTasks を使い、EventBus のハンドラーをバックグラウンドで実行します。
 
 ```python
 @app.post("/users", status_code=201)
@@ -97,7 +97,7 @@ def create_user(
 
 ## 4. テストでのイベント確認
 
-テストでは BackgroundTasks の完了を待つ必要はない。TestClient では同期的にすぐ実行されるためである。
+テストでは BackgroundTasks の完了を待つ必要はありません。TestClient では同期的にすぐ実行されるためです。
 
 ```python
 # TestClient では BackgroundTasks がレスポンス返却前に同期実行される
@@ -116,14 +116,14 @@ assert executed[0].email == "alice@example.com"
 ## 注意点
 
 - `EventBus` はモジュールレベルのグローバル変数になりやすい。テスト間でハンドラーが蓄積する場合は `autouse` fixture でリセットする。
-- UseCase 内でイベントを発行する場合、`EventBus` はコンストラクタ引数として UseCase に渡し（コンストラクタインジェクション）、グローバル参照を避ける。
+- UseCase 内でイベントを発行する場合、`EventBus` はコンストラクター引数として UseCase に渡し（コンストラクターインジェクション）、グローバル参照を避ける。
 
 ---
 
 ## 5. dataclass 継承でデフォルト引数の後に必須引数を置く
 
 基底クラスに `default_factory` フィールドがある場合、サブクラスで必須フィールドを追加すると
-Python の dataclass の仕様により `TypeError` になる。`kw_only=True`（Python 3.10+）で解決できる。
+Python の dataclass の仕様により `TypeError` になります。`kw_only=True`（Python 3.10+）で解決できます。
 
 ```python
 # ❌ エラー: 'order_id' は 'occurred_at' の後に来る必須フィールド
@@ -146,5 +146,5 @@ class OrderPlaced(DomainEvent):
     total_amount: int
 ```
 
-`kw_only=True` を指定すると、そのフィールドは `__init__` でキーワード引数専用になる。
-サブクラスの必須引数は通常の位置引数として定義でき、`occurred_at` はオプション扱いになる。
+`kw_only=True` を指定すると、そのフィールドは `__init__` でキーワード引数専用になります。
+サブクラスの必須引数は通常の位置引数として定義でき、`occurred_at` はオプション扱いになります。

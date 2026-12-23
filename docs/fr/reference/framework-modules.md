@@ -1,6 +1,6 @@
 # Référence des modules du framework
 
-API publique du package `nene2`.
+API publique du paquet `nene2`.
 
 ---
 
@@ -160,7 +160,7 @@ Voir la [référence de configuration](configuration.md) pour tous les champs.
 ### `ErrorHandlerMiddleware`
 
 Capture toutes les exceptions non gérées et les convertit en réponses Problem Details.
-Enregistrez les handlers d'exceptions de domaine via `DomainExceptionHandlerProtocol`.
+Enregistrez les gestionnaires d'exceptions de domaine via `DomainExceptionHandlerProtocol`.
 
 ```python
 from starlette.responses import Response
@@ -186,7 +186,7 @@ app.add_middleware(
 
 `DomainExceptionHandlerProtocol` nécessite deux méthodes :
 
-| Méthode | Signature | Objectif |
+| Méthode | Signature | Rôle     |
 |---|---|---|
 | `handles` | `(exc: Exception) -> bool` | Retourner `True` si ce handler prend en charge l'exception |
 | `handle` | `(exc: Exception) -> Response` | Convertir l'exception en réponse HTTP |
@@ -207,7 +207,7 @@ Starlette applique le middleware dans l'**ordre inverse d'enregistrement** — l
 devient la couche la plus externe. Enregistrez `ErrorHandlerMiddleware` en premier pour qu'il
 soit la couche la plus interne et capture toutes les exceptions non gérées des handlers de route.
 
-| Middleware | Arguments nommés | Défaut |
+| Middleware | Arguments nommés | Valeur par défaut |
 |---|---|---|
 | `ErrorHandlerMiddleware` | `debug: bool`, `domain_handlers: list[DomainExceptionHandlerProtocol] \| None` | `False`, `None` |
 | `SecurityHeadersMiddleware` | *(aucun)* | — |
@@ -216,7 +216,7 @@ soit la couche la plus interne et capture toutes les exceptions non gérées des
 | `RequestSizeLimitMiddleware` | `max_bytes: int` | `1_048_576` (1 Mio) |
 | `ThrottleMiddleware` | `limit: int`, `window: int` | `60`, `60` |
 
-`ThrottleMiddleware` n'a pas de flag `enabled` — encapsulez son enregistrement dans `if settings.throttle_enabled:` pour le rendre optionnel.
+`ThrottleMiddleware` n'a pas de flag `enabled` — encapsulez son enregistrement dans `if settings.throttle_enabled:` pour le rendre facultatif.
 
 > **Note — spoofing de `X-Forwarded-For`** : La clé de limitation de débit est dérivée du
 > premier élément de l'en-tête `X-Forwarded-For`, que les clients peuvent falsifier. En
@@ -224,7 +224,7 @@ soit la couche la plus interne et capture toutes les exceptions non gérées des
 > Caddy, AWS ALB, etc.) qui réécrit `X-Forwarded-For` avant que la requête n'atteigne
 > l'application. Voir [ADR-0006](../adr/0006-rate-limiting.md) pour les détails.
 
-#### Ordre d'enregistrement complet avec middleware optionnel
+#### Ordre d'enregistrement complet avec middleware facultatif
 
 ```python
 # Ordre d'enregistrement : le plus interne en premier, le plus externe en dernier.
@@ -256,13 +256,13 @@ if settings.cors_enabled:
 ```
 
 > **Règle CORS + Auth** : Enregistrez toujours `CORSMiddleware` *après* les middlewares d'auth.
-> Dans l'ordre inverse de Starlette, "dernier enregistré = le plus externe" signifie que CORS
+> Dans l'ordre inverse de Starlette, « dernier enregistré = le plus externe » signifie que CORS
 > englobe l'auth, de sorte que les requêtes preflight des navigateurs (`OPTIONS`) sont traitées
 > avant l'authentification.
 
 ### `setup_middlewares()`
 
-Enregistre la pile middleware complète de nene2 dans le bon ordre LIFO (y compris CORS optionnel).
+Enregistre la pile middleware complète de nene2 dans le bon ordre LIFO (y compris CORS facultatif).
 Préférez cette fonction aux appels `add_middleware` manuels quand vous n'avez pas besoin de middleware personnalisé.
 
 ```python
@@ -290,7 +290,7 @@ Helper pour construire une implémentation de `DomainExceptionHandlerProtocol` �
 |---|---|
 | `RateLimitStorageProtocol` | Stockage enfichable pour les compteurs de throttle |
 | `InMemoryRateLimitStorage` | Implémentation par défaut, interne au processus |
-| `ThrottleMiddleware` | Accepte un `storage=` optionnel pour les backends personnalisés |
+| `ThrottleMiddleware` | Accepte un `storage=` facultatif pour les backends personnalisés |
 
 ---
 
@@ -310,7 +310,7 @@ verifier.verify("wrong")    # False
 
 ### `TokenVerifierProtocol` / `TokenIssuerProtocol`
 
-Contrats structurels pour les vérificateurs et émetteurs personnalisés (p. ex. JWT).
+Contrats structurels pour les vérificateurs et émetteurs personnalisés (ex. JWT).
 
 ### `TokenVerificationException`
 
@@ -319,7 +319,7 @@ Levez cette exception depuis un vérificateur pour signaler un token invalide.
 
 ### `CompositeAuthMiddleware`
 
-Règles par préfixe de chemin pour l'auth mixte (p. ex. Bearer sur `/api/*`, clé API sur `/internal/*`).
+Règles par préfixe de chemin pour l'auth mixte (ex. Bearer sur `/api/*`, clé d'API sur `/internal/*`).
 
 ```python
 from nene2.auth import CompositeAuthMiddleware, CompositeAuthRule, bearer_check, api_key_check
@@ -396,7 +396,7 @@ result = mgr.transactional(
 )
 ```
 
-#### Combiner `transactional()` avec le schéma Repository
+#### Combiner `transactional()` avec le pattern Repository
 
 Quand un UseCase doit effectuer plusieurs écritures de façon atomique, définissez des variantes `_in_tx`
 sur l'interface du repository qui acceptent un `executor` explicite. Le UseCase passe l'executor

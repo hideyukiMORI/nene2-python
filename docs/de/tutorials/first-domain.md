@@ -1,6 +1,6 @@
-# Eine neue Domain implementieren
+# Eine neue Domäne implementieren
 
-Dieses Tutorial führt Sie Schritt für Schritt durch das Hinzufügen der `Tag`-Domain.
+Dieses Tutorial führt Sie Schritt für Schritt durch das Hinzufügen der `Tag`-Domäne.
 Indem Sie jede Schicht der Reihe nach aufbauen, sehen Sie, wie die Teile der Clean Architecture von nene2-python ineinandergreifen.
 
 > **Voraussetzung**: Schließen Sie zuerst [Erste Schritte](getting-started.md) ab.
@@ -15,7 +15,7 @@ PUT    /tags/{tag_id}  — Tag aktualisieren
 DELETE /tags/{tag_id}  — Tag löschen
 ```
 
-## Schritt 1: Entity
+## Schritt 1: Entität
 
 Erstellen Sie `src/example/tag/entity.py`.
 
@@ -76,7 +76,7 @@ class InMemoryTagRepository(TagRepositoryInterface):
     # ... weitere Methoden
 ```
 
-## Schritt 4: UseCase
+## Schritt 4: Use-Case
 
 `src/example/tag/use_case.py` enthält die Geschäftslogik — keine HTTP- oder Datenbankimporte.
 
@@ -145,10 +145,10 @@ def test_create_tag() -> None:
 
 ## Fertig
 
-Die Tag-Domain, die Sie soeben erstellt haben, folgt demselben Muster wie die Comment-Domain unter `src/example/comment/`.
+Die Tag-Domäne, die Sie soeben erstellt haben, folgt demselben Muster wie die Comment-Domäne unter `src/example/comment/`.
 Die vollständige Referenzimplementierung finden Sie unter `src/example/tag/`.
 
 ## Nächste Schritte
 
-- [Neue Domain hinzufügen](../how-to/add-new-domain.md) — eine Checkliste, um neue Domains produktionsreif hinzuzufügen
+- [Neue Domäne hinzufügen](../how-to/add-new-domain.md) — eine Checkliste, um neue Domänen produktionsreif hinzuzufügen
 - [Architekturübersicht](../explanation/architecture.md) — die Rolle jeder Schicht verstehen

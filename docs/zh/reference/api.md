@@ -1,6 +1,6 @@
 # REST API 参考
 
-nene2-python 示例应用提供的 endpoint。下文中 Notes、Tags 和 Comments 的路径均相对于 `/examples` 前缀（例如 `GET /examples/notes`）；`/health` 没有前缀。
+nene2-python 示例应用提供的端点。下文中 Notes、Tags 和 Comments 的路径均相对于 `/examples` 前缀（例如 `GET /examples/notes`）；`/health` 没有前缀。
 
 > 机器可读 schema：运行 `uv run python src/scripts/export_openapi.py` 生成 `docs/openapi.yaml`。
 > 交互式文档：启动开发服务器后打开 `http://localhost:8080/docs`。
@@ -129,9 +129,9 @@ Comments 嵌套在 Note 下。
 | 状态码 | type | 原因 |
 |---|---|---|
 | 400 | `bad-request` | 请求格式错误 |
-| 401 | `unauthorized` | 身份验证失败 |
+| 401 | `unauthorized` | 认证失败 |
 | 404 | `not-found` | 资源不存在 |
 | 413 | `payload-too-large` | 请求体超过大小限制 |
-| 422 | `validation-failed` | 输入验证错误 |
+| 422 | `validation-failed` | 输入校验错误 |
 | 429 | `too-many-requests` | 超出限流上限 |
 | 500 | `internal-server-error` | 未处理的服务器错误 |

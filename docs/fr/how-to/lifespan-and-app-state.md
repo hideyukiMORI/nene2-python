@@ -1,11 +1,11 @@
-# Guide pratique : lifespan et app.state
+# How-to : Lifespan et app.state
 
-Schémas de gestion des ressources avec le gestionnaire de contexte `lifespan` de FastAPI et
+Patterns de gestion des ressources avec le gestionnaire de contexte `lifespan` de FastAPI et
 `app.state`.
 
 ---
 
-## 1. Schéma lifespan de base
+## 1. Pattern lifespan de base
 
 Les ressources qui sont initialisées au démarrage de l'application et nettoyées à l'arrêt —
 connexions DB, caches, clients externes — sont gérées avec `lifespan`.
@@ -83,7 +83,7 @@ Notez que si un autre test a exécuté `with TestClient(app)` en premier, `app.s
 persister et le test peut passer par hasard même sans `with`. C'est un bug dépendant de l'ordre des tests,
 donc utilisez toujours un bloc `with`.
 
-**Schéma de fixture pytest** :
+**Pattern de fixture pytest** :
 
 ```python
 from collections.abc import Generator
@@ -143,7 +143,7 @@ def get_item(
 
 **Variable globale vs. app.state** :
 
-| Approche | Pour | Contre |
+| Approche | Avantage | Inconvénient |
 |---|---|---|
 | Variable globale | Simple | État partagé entre les tests |
 | `app.state` | Réinitialisable par test avec un `TestClient` indépendant | Nécessite `type: ignore` |

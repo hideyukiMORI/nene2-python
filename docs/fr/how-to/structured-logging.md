@@ -1,6 +1,6 @@
-# Guide pratique : journalisation structurée (structlog)
+# How-to : Journalisation structurée (structlog)
 
-Comment configurer structlog avec `nene2.log` et `RequestLoggingMiddleware`, et le schéma
+Comment configurer structlog avec `nene2.log` et `RequestLoggingMiddleware`, et le pattern
 pour propaguer le contexte de requête.
 
 ---
@@ -21,11 +21,11 @@ app.add_middleware(RequestLoggingMiddleware)
 app.add_middleware(RequestIdMiddleware)
 ```
 
-Avec `app_env="local"` vous obtenez une sortie console colorée ; sinon des logs JSON.
+Avec `app_env="local"` vous obtenez une sortie console colorée ; sinon des journaux JSON.
 
 ---
 
-## 2. Émettre des logs dans un endpoint
+## 2. Émettre des journaux dans un endpoint
 
 ```python
 import structlog
@@ -40,12 +40,12 @@ def create_order(body: OrderRequest) -> JSONResponse:
 ```
 
 `RequestLoggingMiddleware` lie `request_id`, `method` et `path` au début de la requête via
-`structlog.contextvars.bind_contextvars()`, de sorte que chaque log émis dans l'endpoint les contient
+`structlog.contextvars.bind_contextvars()`, de sorte que chaque entrée de journal émise dans l'endpoint les contient
 automatiquement.
 
 ---
 
-## 3. Capturer les logs structlog dans pytest
+## 3. Capturer les journaux structlog dans pytest
 
 Appelez `configure_for_testing()` en haut du fichier de test ou dans `conftest.py`.
 
@@ -78,4 +78,4 @@ headers = {"X-Request-Id": "550e8400-e29b-41d4-a716-446655440000"}
 
 Pour fixer un identifiant de requête dans les tests, générez-en un avec `uuid.uuid4()` ou utilisez
 une chaîne UUID v4 fixe (troisième groupe `4xxx`, quatrième groupe `[89ab]xxx`). Cette restriction au format UUID v4
-est intentionnelle, comme défense contre l'injection de logs.
+est intentionnelle, comme défense contre l'injection dans les journaux.

@@ -1,6 +1,6 @@
 # Configurer l'authentification
 
-nene2-python prend en charge l'authentification par Bearer Token et par clé API, toutes deux
+nene2-python prend en charge l'authentification par Bearer Token et par clé d'API, toutes deux
 implémentées sous forme de middleware et activées via des variables d'environnement.
 
 ## Bearer Token
@@ -26,7 +26,7 @@ BEARER_TOKENS=["token1","token2","token3"]
 curl -H "Authorization: Bearer token1" http://localhost:8080/notes
 ```
 
-## Clé API
+## Clé d'API
 
 ### Activation
 
@@ -49,11 +49,11 @@ curl -H "X-Api-Key: key1" http://localhost:8080/notes
 ## Utiliser les deux simultanément (condition ET)
 
 Quand les deux middlewares sont ajoutés via `add_middleware`, les requêtes doivent passer **les deux**
-vérifications (condition ET). Un Bearer token seul ou une clé API seule entraîne une réponse 401.
+vérifications (condition ET). Un Bearer token seul ou une clé d'API seule entraîne une réponse 401.
 
-## Authentification au choix (Bearer Token OU clé API)
+## Authentification au choix (Bearer Token OU clé d'API)
 
-Si vous souhaitez accepter **soit** un Bearer token, **soit** une clé API — selon ce qui est présent
+Si vous souhaitez accepter **soit** un Bearer token, **soit** une clé d'API — selon ce qui est présent
 — les middlewares intégrés ne le permettent pas. Implémentez un middleware personnalisé qui
 réutilise les vérificateurs existants :
 
@@ -110,7 +110,7 @@ from example.app import create_app
 client = TestClient(create_app(AppSettings(bearer_token_enabled=False)))
 ```
 
-## TokenVerifier personnalisé (p. ex. JWT)
+## TokenVerifier personnalisé (ex. JWT)
 
 Implémentez `TokenVerifierProtocol` et levez `TokenVerificationException` en cas d'échec.
 
@@ -150,7 +150,7 @@ app.add_middleware(
 )
 ```
 
-Une variable non définie ou vide produit une allowlist vide — toutes les requêtes sont refusées.
+Une variable non définie ou vide produit une liste blanche vide — toutes les requêtes sont refusées.
 
 ## Exclure des chemins de l'authentification
 
@@ -181,9 +181,9 @@ if not token:
 client = HttpxMcpClient(token)
 ```
 
-## TokenIssuer personnalisé (p. ex. JWT)
+## TokenIssuer personnalisé (ex. JWT)
 
-Implémentez `TokenIssuerProtocol` pour émettre des tokens (p. ex. pour un endpoint de login).
+Implémentez `TokenIssuerProtocol` pour émettre des tokens (ex. pour un endpoint de login).
 
 ```python
 from nene2.auth import TokenIssuerProtocol

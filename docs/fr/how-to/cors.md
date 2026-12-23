@@ -1,4 +1,4 @@
-# Guide pratique : configurer CORS
+# How-to : Configurer CORS
 
 Comment activer CORS via le paramètre `cors_allowed_origins` de `setup_middlewares()`.
 
@@ -41,14 +41,14 @@ setup_middlewares(app, cors_allowed_origins=origins)
 ```
 
 **`allow_origins=["*"]` est interdit.** Conformément à la politique de sécurité de CLAUDE.md,
-une origine wildcard ne doit pas être utilisée — même en développement.
+une origine joker ne doit pas être utilisée — même en développement.
 
 ---
 
-## 4. Autoriser les credentials (cookies, en-tête Authorization)
+## 4. Autoriser les identifiants (cookies, en-tête Authorization)
 
-`setup_middlewares()` n'autorise pas les credentials par défaut. Si vous avez besoin
-de credentials, passez `cors_allow_credentials=True`, ou ajoutez `CORSMiddleware` directement.
+`setup_middlewares()` n'autorise pas les identifiants par défaut. Si vous avez besoin
+d'identifiants, passez `cors_allow_credentials=True`, ou ajoutez `CORSMiddleware` directement.
 
 ```python
 from starlette.middleware.cors import CORSMiddleware

@@ -4,7 +4,7 @@ Dieser Leitfaden zeigt, wie Sie ein `SqlAlchemyXxxRepository` schreiben, das `Sq
 
 ## Voraussetzungen
 
-- Eine bereits erstellte Domain (`entity.py`, `repository.py`, `use_case.py`, `handler.py`)
+- Eine bereits erstellte Domäne (`entity.py`, `repository.py`, `use_case.py`, `handler.py`)
 - Eine laufende nene2-App mit `AppSettings` und `DB_ADAPTER=sqlite` (oder `mysql` / `pgsql`)
 
 ---
@@ -32,9 +32,9 @@ def ensure_schema(executor: DatabaseQueryExecutorInterface) -> None:
     )
 ```
 
-> Legen Sie `ensure_schema()` in `sqlalchemy_repository.py` (nicht in eine separate `schema.py`), damit die Schema-Definition neben dem Repository liegt, das die Tabelle besitzt. Behalten Sie bei Multi-Domain-Apps statt einer gemeinsamen Schema-Datei ein `ensure_schema()` pro Domain bei und rufen Sie alle aus `create_app()` auf.
+> Legen Sie `ensure_schema()` in `sqlalchemy_repository.py` (nicht in eine separate `schema.py`), damit die Schema-Definition neben dem Repository liegt, das die Tabelle besitzt. Behalten Sie bei Multi-Domänen-Apps statt einer gemeinsamen Schema-Datei ein `ensure_schema()` pro Domäne bei und rufen Sie alle aus `create_app()` auf.
 
-### Zeile-zu-Entity-Helfer
+### Zeile-zu-Entitäts-Helfer
 
 `fetch_one` / `fetch_all` geben `dict[str, Any]` zurück. Verwenden Sie eine private statische Methode, um das Mapping zu zentralisieren und jede Abfragemethode schlank zu halten.
 
@@ -172,7 +172,7 @@ def _build_repository(cfg: AppSettings) -> BookRepositoryInterface:
 | `INSERT` | `lastrowid` — der automatisch generierte ganzzahlige Primärschlüssel der neuen Zeile |
 | `UPDATE` / `DELETE` | `rowcount` — Anzahl der betroffenen Zeilen (0, wenn nichts zutraf) |
 
-Verwenden Sie `lastrowid`, um die Entity nach INSERT zu rekonstruieren:
+Verwenden Sie `lastrowid`, um die Entität nach INSERT zu rekonstruieren:
 
 ```python
 new_id = self._executor.write("INSERT INTO ...", {...})
@@ -193,7 +193,7 @@ if affected == 0:
 
 ## 4. Entities mit `datetime`-Feldern
 
-Wenn Ihre Entity ein `created_at: datetime`-Feld hat, das durch ein datenbankgeneriertes `DEFAULT CURRENT_TIMESTAMP` befüllt wird, verwenden Sie `parse_db_datetime()` aus `nene2.database`.
+Wenn Ihre Entität ein `created_at: datetime`-Feld hat, das durch ein datenbankgeneriertes `DEFAULT CURRENT_TIMESTAMP` befüllt wird, verwenden Sie `parse_db_datetime()` aus `nene2.database`.
 
 ### Warum es benötigt wird
 
@@ -265,7 +265,7 @@ def save(self, title: str, body: str) -> Post:
 
 ### JSON-Serialisierung
 
-`datetime.isoformat()` ergibt bei einem datetime mit UTC-Zeitzone `"2026-05-20T12:34:56+00:00"`. Geben Sie den Wert im Antwort-Dict als String zurück:
+`datetime.isoformat()` ergibt bei einem datetime mit UTC-Zeitzone `"2026-05-20T12:34:56+00:00"`. Geben Sie den Wert im Response-Dict als String zurück:
 
 ```python
 def _post_dict(post: Post) -> dict[str, object]:
@@ -279,9 +279,9 @@ def _post_dict(post: Post) -> dict[str, object]:
 
 ---
 
-## 5. Verschachtelte Ressourcen — Besitzervalidierung in DELETE
+## 5. Verschachtelte Ressourcen — Eigentümerprüfung in DELETE
 
-Bei verschachtelten Ressourcen (z. B. `DELETE /posts/{post_id}/comments/{comment_id}`) validieren Sie immer im UseCase, dass die untergeordnete Ressource zur übergeordneten gehört, nicht nur in der Datenbank.
+Bei verschachtelten Ressourcen (z. B. `DELETE /posts/{post_id}/comments/{comment_id}`) validieren Sie immer im Use-Case, dass die untergeordnete Ressource zur übergeordneten gehört, nicht nur in der Datenbank.
 
 ### Falsch — ignoriert `post_id`
 
@@ -294,7 +294,7 @@ async def delete_comment(post_id: int, comment_id: int) -> None:
 
 Damit löscht `DELETE /posts/1/comments/5` den Kommentar 5 selbst dann, wenn er zu Post 2 gehört.
 
-### Korrekt — Besitz im UseCase validieren
+### Korrekt — Eigentümerschaft im Use-Case validieren
 
 ```python
 # use_case.py
@@ -316,7 +316,7 @@ async def delete_comment(post_id: int, comment_id: int) -> None:
     delete_use_case.execute(DeleteCommentInput(post_id, comment_id))
 ```
 
-> Dasselbe Muster gilt für GET und PUT bei verschachtelten Ressourcen: Übergeben Sie `post_id` immer an den UseCase und prüfen Sie `comment.post_id == input_.post_id`.
+> Dasselbe Muster gilt für GET und PUT bei verschachtelten Ressourcen: Übergeben Sie `post_id` immer an den Use-Case und prüfen Sie `comment.post_id == input_.post_id`.
 
 ---
 
@@ -362,7 +362,7 @@ def _make_repo() -> SqlAlchemyBookRepository:
 
 ## 7. Atomare Mehrfach-Schreiboperationen mit `transactional()`
 
-Wenn ein UseCase atomar in mehrere Tabellen schreiben muss, verwenden Sie `SqlAlchemyTransactionManager.transactional()` zusammen mit `_in_tx`-Repository-Methoden.
+Wenn ein Use-Case atomar in mehrere Tabellen schreiben muss, verwenden Sie `SqlAlchemyTransactionManager.transactional()` zusammen mit `_in_tx`-Repository-Methoden.
 
 ### `_in_tx`-Methoden im Interface definieren
 
@@ -422,7 +422,7 @@ class SqlAlchemyAccountRepository(AccountRepositoryInterface):
         )
 ```
 
-### Den UseCase mit `SqlAlchemyTransactionManager` verbinden
+### Den Use-Case mit `SqlAlchemyTransactionManager` verbinden
 
 ```python
 from nene2.database import SqlAlchemyTransactionManager
@@ -471,7 +471,7 @@ class InMemoryTransactionManager(DatabaseTransactionManagerInterface):
     def rollback(self) -> None: pass
 ```
 
-> **Rollback bei Ausnahmen**: `SqlAlchemyTransactionManager.transactional()` verwendet `engine.begin()` — jede Ausnahme innerhalb des Callbacks löst einen automatischen Rollback aus. Domain-Ausnahmen (`AccountNotFoundException` usw.) werden nach dem Rollback normal weitergereicht.
+> **Rollback bei Ausnahmen**: `SqlAlchemyTransactionManager.transactional()` verwendet `engine.begin()` — jede Ausnahme innerhalb des Callbacks löst einen automatischen Rollback aus. Domänenausnahmen (`AccountNotFoundException` usw.) werden nach dem Rollback normal weitergereicht.
 
 ---
 

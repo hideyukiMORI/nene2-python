@@ -1,6 +1,6 @@
-# How-to: ソフトデリート（論理削除）
+# ハウツー: ソフトデリート（論理削除）
 
-`deleted_at: datetime | None` フィールドで論理削除を実装するパターン。
+`deleted_at: datetime | None` フィールドでソフトデリートを実装するパターン。
 
 ---
 
@@ -21,7 +21,7 @@ class Article:
         return self.deleted_at is not None
 ```
 
-`is_deleted` プロパティでビジネスロジックをドメインに閉じ込め、呼び出し側が `deleted_at is not None` を意識しないようにする。
+`is_deleted` プロパティでビジネスロジックをドメインに閉じ込め、呼び出し元が `deleted_at is not None` を意識しないようにします。
 
 ---
 
@@ -33,7 +33,7 @@ from dataclasses import replace
 article = replace(article, deleted_at=datetime.now(UTC))
 ```
 
-`frozen=True` な dataclass は直接フィールドを変更できないが、`replace()` で新しいインスタンスを作れる。
+`frozen=True` な dataclass は直接フィールドを変更できないが、`replace()` で新しいインスタンスを作れます。
 
 ---
 
@@ -44,11 +44,11 @@ article = replace(article, deleted_at=datetime.now(UTC))
 def delete_article(article_id: int) -> None:
     article = _store.get(article_id)
     if article is None or article.is_deleted:
-        return  # 冪等: 既に削除済みや存在しない場合も 204
+        return  # 冪等: すでに削除済みや存在しない場合も 204
     _store[article_id] = replace(article, deleted_at=datetime.now(UTC))
 ```
 
-RFC 9110 に従い、DELETE は冪等にする。存在しないリソースや削除済みリソースへの DELETE も 204 を返す。
+RFC 9110 に従い、DELETE は冪等にします。存在しないリソースや削除済みリソースへの DELETE も 204 を返します。
 
 ---
 
@@ -67,27 +67,27 @@ def get_article(article_id: int) -> ArticleResponse | JSONResponse:
     article = _store.get(article_id)
     if article is None or article.is_deleted:
         return problem_details_response("not-found", "Not Found", 404, "Article not found.")
-    return ArticleResponse.from_domain(article)  # 成功時はモデルを返す（既定パターン）
+    return ArticleResponse.from_domain(article)  # 成功時はモデルを返す（デフォルトパターン）
 ```
 
 ---
 
 ## deleted_at をレスポンスから除外する
 
-`ArticleResponse` に `deleted_at` フィールドを定義しないだけでよい。
-Pydantic は定義されていないフィールドをシリアライズしない。
+`ArticleResponse` に `deleted_at` フィールドを定義しないだけで十分です。
+Pydantic は定義されていないフィールドをシリアライズしません。
 
 ```python
 class ArticleResponse(BaseModel):
     article_id: int
     title: str
-    # deleted_at は含めない → 公開 API に論理削除の実装詳細が漏れない
+    # deleted_at は含めない → 公開 API にソフトデリートの実装詳細が漏れない
 ```
 
-管理用エンドポイントのみ `deleted_at` を返す設計が推奨される。
+管理用エンドポイントのみ `deleted_at` を返す設計が推奨されます。
 
 ---
 
-## 参照
+## 関連
 
 - FT110: `docs/field-trials/2026-05-field-trial-110.md`

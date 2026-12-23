@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: "NENE2"
-  text: "Python API Framework"
+  text: "Python-API-Framework"
   tagline: FastAPI · Clean Architecture · MCP · mypy --strict · Von Anfang an KI-bereit.
   actions:
     - theme: brand
@@ -19,7 +19,7 @@ hero:
 features:
   - icon: 🐍
     title: Python 3.12+ nativ
-    details: Python 3.12 generische Syntax, eingefrorene Dataclasses und Pydantic v2. mypy --strict bei jedem Commit erzwungen.
+    details: Generische Syntax von Python 3.12, eingefrorene Dataclasses und Pydantic v2. mypy --strict bei jedem Commit erzwungen.
 
   - icon: ⚡
     title: FastAPI + async
@@ -27,15 +27,15 @@ features:
 
   - icon: 🤖
     title: MCP integriert
-    details: UseCases werden über LocalMcpServer als MCP-Werkzeuge bereitgestellt — ohne zusätzliche Konfiguration.
+    details: Use-Cases werden über LocalMcpServer als MCP-Tools bereitgestellt — ohne zusätzliche Konfiguration.
 
   - icon: 🏛️
     title: Clean Architecture
-    details: HTTP Handler → UseCase → RepositoryInterface → SQLAlchemy. Jede Schicht mit InMemory-Repositories testbar.
+    details: HTTP-Handler → Use-Case → RepositoryInterface → SQLAlchemy. Jede Schicht mit InMemory-Repositorys testbar.
 
   - icon: 🛡️
     title: Sicherheit zuerst
-    details: RFC 9457 Problem Details, Bearer + API Key Authentifizierung, Rate Limiting, Sicherheits-Header — sofort einsatzbereit.
+    details: RFC 9457 Problem Details, Bearer + API-Schlüssel-Authentifizierung, Rate-Limiting, Sicherheits-Header — sofort einsatzbereit.
 
   - icon: 📄
     title: OpenAPI automatisch generiert

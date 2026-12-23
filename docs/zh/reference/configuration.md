@@ -14,12 +14,12 @@
 
 | 变量 | 默认值 | 描述 |
 |---|---|---|
-| `SECURITY_HEADERS_ENABLED` | `true` | 在每个响应中添加安全头 |
+| `SECURITY_HEADERS_ENABLED` | `true` | 在每个响应中添加安全响应头 |
 | `MAX_BODY_SIZE` | `1048576` | 最大请求体大小（字节，默认 1 MiB） |
 
-启用时添加的安全头：
+启用时添加的安全响应头：
 
-| 头部 | 值 |
+| 响应头 | 值 |
 |---|---|
 | `X-Content-Type-Options` | `nosniff` |
 | `X-Frame-Options` | `DENY` |
@@ -41,7 +41,7 @@
 
 | 变量 | 默认值 | 描述 |
 |---|---|---|
-| `CORS_ENABLED` | `false` | 启用 CORS middleware |
+| `CORS_ENABLED` | `false` | 启用 CORS 中间件 |
 | `CORS_ORIGINS` | `[]` | 允许的来源（JSON 数组） |
 | `CORS_ALLOW_CREDENTIALS` | `false` | 允许凭据 |
 | `CORS_ALLOW_METHODS` | `["GET","POST","PUT","DELETE","OPTIONS"]` | 允许的方法 |
@@ -49,14 +49,14 @@
 
 > **禁止使用 `CORS_ORIGINS=*`。** 请始终指定明确的来源。
 
-## 身份验证
+## 认证
 
 | 变量 | 默认值 | 描述 |
 |---|---|---|
-| `BEARER_TOKEN_ENABLED` | `false` | 启用 Bearer Token 认证 |
-| `BEARER_TOKENS` | `[]` | 有效 Token — JSON 数组格式：`["tok-1","tok-2"]` |
+| `BEARER_TOKEN_ENABLED` | `false` | 启用 Bearer 令牌认证 |
+| `BEARER_TOKENS` | `[]` | 有效令牌——JSON 数组格式：`["tok-1","tok-2"]` |
 | `API_KEY_ENABLED` | `false` | 启用 API Key 认证 |
-| `API_KEYS` | `[]` | 有效 API Key — JSON 数组格式：`["key-1","key-2"]` |
+| `API_KEYS` | `[]` | 有效 API Key——JSON 数组格式：`["key-1","key-2"]` |
 
 > **列表字段在 `.env` 中需要 JSON 数组语法。**
 > 写成 `BEARER_TOKENS=token-1`（纯字符串）会在启动时导致 `JSONDecodeError`。
@@ -72,7 +72,7 @@
 | `DB_HOST` | `localhost` | 数据库主机（SQLite 时忽略） |
 | `DB_PORT` | `3306` | 数据库端口（SQLite 时忽略；使用 `pgsql` 时请设为 `5432`） |
 | `DB_USER` | `""` | 数据库用户（SQLite 时忽略） |
-| `DB_PASSWORD` | `""` | 数据库密码 — 存储为 `SecretStr`，不会写入日志 |
+| `DB_PASSWORD` | `""` | 数据库密码——存储为 `SecretStr`，不会写入日志 |
 
 ### 生成的 `db_url`
 
@@ -86,7 +86,7 @@
 | `mysql` | `mydb` | `mysql+pymysql://user:pass@localhost:3306/mydb` |
 | `pgsql` | `mydb` | `postgresql+psycopg2://user:pass@localhost:5432/mydb` |
 
-> 对于内存 SQLite（`DB_NAME=:memory:`），向 `create_engine()` 传入 `poolclass=StaticPool`，确保所有连接共享同一个内存数据库。详见 [SQLAlchemy repository 操作指南](../how-to/sqlalchemy-repository.md)。
+> 对于内存 SQLite（`DB_NAME=:memory:`），向 `create_engine()` 传入 `poolclass=StaticPool`，确保所有连接共享同一个内存数据库。详见 [SQLAlchemy 仓储操作指南](../how-to/sqlalchemy-repository.md)。
 
 ## `.env` 示例
 

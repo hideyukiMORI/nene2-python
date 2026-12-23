@@ -98,7 +98,7 @@ def export_users_csv() -> StreamingResponse:
 
 ## 4. `response_model` 不可用
 
-`StreamingResponse` 与 `response_model` 参数不兼容。该模型会出现在 OpenAPI schema 中，但不会执行任何验证。
+`StreamingResponse` 与 `response_model` 参数不兼容。该模型会出现在 OpenAPI schema 中，但不会执行任何校验。
 
 ```python
 # ❌ 不要在 StreamingResponse 上指定 response_model
@@ -112,7 +112,7 @@ def stream() -> StreamingResponse: ...
 
 ---
 
-## 5. 与 middleware 共存
+## 5. 与中间件共存
 
 nene2 的 `RequestIdMiddleware` 和 `SecurityHeadersMiddleware` 也适用于 `StreamingResponse`。即使在流式传输期间，响应头也会包含 `X-Request-Id`。
 

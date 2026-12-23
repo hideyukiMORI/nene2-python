@@ -1,6 +1,6 @@
-# Guide pratique : suppression douce (suppression logique)
+# How-to : Suppression logique (soft delete)
 
-Un schéma pour la suppression logique en utilisant un champ `deleted_at: datetime | None`.
+Un pattern pour la suppression logique en utilisant un champ `deleted_at: datetime | None`.
 
 ---
 

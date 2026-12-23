@@ -1,10 +1,10 @@
-# Guide pratique : BackgroundTasks
+# How-to : BackgroundTasks
 
 Comment exécuter des tâches après l'envoi de la réponse avec les `BackgroundTasks` de FastAPI.
 
 ---
 
-## 1. Schéma de base
+## 1. Pattern de base
 
 ```python
 from fastapi import BackgroundTasks, FastAPI

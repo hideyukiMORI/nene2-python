@@ -5,15 +5,15 @@ via des variables d'environnement ou un fichier `.env`.
 
 ## Noyau
 
-| Variable | Défaut | Description |
+| Variable | Valeur par défaut | Description |
 |---|---|---|
-| `APP_ENV` | `local` | Environnement d'exécution : `local` / `test` / `production` |
+| `APP_ENV` | `local` | Runtime : `local` / `test` / `production` |
 | `APP_DEBUG` | `false` | Inclure les messages d'exception dans les réponses 500 quand `true` |
 | `APP_NAME` | `nene2-python` | Nom de l'application |
 
 ## Sécurité
 
-| Variable | Défaut | Description |
+| Variable | Valeur par défaut | Description |
 |---|---|---|
 | `SECURITY_HEADERS_ENABLED` | `true` | Ajouter les en-têtes de sécurité à chaque réponse |
 | `MAX_BODY_SIZE` | `1048576` | Taille maximale du corps de requête en octets (défaut 1 Mio) |
@@ -30,7 +30,7 @@ En-têtes de sécurité ajoutés lorsque l'option est activée :
 
 ## Limitation de débit
 
-| Variable | Défaut | Description |
+| Variable | Valeur par défaut | Description |
 |---|---|---|
 | `THROTTLE_ENABLED` | `true` | Activer la limitation de débit |
 | `THROTTLE_LIMIT` | `60` | Nombre maximal de requêtes par fenêtre |
@@ -41,11 +41,11 @@ Utilise un algorithme à fenêtre fixe indexé sur l'IP du client. Tout dépasse
 
 ## CORS
 
-| Variable | Défaut | Description |
+| Variable | Valeur par défaut | Description |
 |---|---|---|
 | `CORS_ENABLED` | `false` | Activer le middleware CORS |
 | `CORS_ORIGINS` | `[]` | Origines autorisées (tableau JSON) |
-| `CORS_ALLOW_CREDENTIALS` | `false` | Autoriser les credentials |
+| `CORS_ALLOW_CREDENTIALS` | `false` | Autoriser les identifiants |
 | `CORS_ALLOW_METHODS` | `["GET","POST","PUT","DELETE","OPTIONS"]` | Méthodes autorisées |
 | `CORS_ALLOW_HEADERS` | `["Content-Type","Authorization","X-Api-Key","X-Request-Id"]` | En-têtes autorisés |
 
@@ -53,12 +53,12 @@ Utilise un algorithme à fenêtre fixe indexé sur l'IP du client. Tout dépasse
 
 ## Authentification
 
-| Variable | Défaut | Description |
+| Variable | Valeur par défaut | Description |
 |---|---|---|
 | `BEARER_TOKEN_ENABLED` | `false` | Activer l'auth par Bearer Token |
 | `BEARER_TOKENS` | `[]` | Tokens valides — format tableau JSON : `["tok-1","tok-2"]` |
-| `API_KEY_ENABLED` | `false` | Activer l'auth par clé API |
-| `API_KEYS` | `[]` | Clés API valides — format tableau JSON : `["key-1","key-2"]` |
+| `API_KEY_ENABLED` | `false` | Activer l'auth par clé d'API |
+| `API_KEYS` | `[]` | Clés d'API valides — format tableau JSON : `["key-1","key-2"]` |
 
 > **Les champs de liste nécessitent la syntaxe de tableau JSON dans `.env`.**
 > Écrire `BEARER_TOKENS=token-1` (chaîne brute) provoque un `JSONDecodeError` au démarrage.
@@ -67,7 +67,7 @@ Utilise un algorithme à fenêtre fixe indexé sur l'IP du client. Tout dépasse
 
 ## Base de données
 
-| Variable | Défaut | Description |
+| Variable | Valeur par défaut | Description |
 |---|---|---|
 | `DB_ADAPTER` | `sqlite` | `sqlite` / `mysql` / `pgsql` |
 | `DB_NAME` | `:memory:` | Chemin du fichier SQLite ou nom de la DB |
@@ -118,4 +118,4 @@ DB_USER=myuser
 DB_PASSWORD=supersecret
 ```
 
-> Commitez `.env.example` avec des valeurs vides. Gardez le vrai `.env` dans `.gitignore`.
+> Committez `.env.example` avec des valeurs vides. Gardez le vrai `.env` dans `.gitignore`.

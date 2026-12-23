@@ -2,7 +2,7 @@
 
 ## parseaddr() 是宽松解析器
 
-`email.utils.parseaddr()` 解析 RFC 2822 格式（`"Name <addr@example.com>"`），但**对于格式错误的地址不会抛出异常 — 它返回一个二元组，其中的地址部分可能为空，也可能仍然格式错误**。
+`email.utils.parseaddr()` 解析 RFC 2822 格式（`"Name <addr@example.com>"`），但**对于格式错误的地址不会抛出异常——它返回一个二元组，其中的地址部分可能为空，也可能仍然格式错误**。
 
 ```python
 from email.utils import parseaddr
@@ -17,9 +17,9 @@ parseaddr("")                           # → ("", "")
 parseaddr("bad @ format")              # → ("", "bad@format")
 ```
 
-## 在 HTTP 边界单独验证
+## 在 HTTP 边界单独校验
 
-检查 `parseaddr()` 的返回值是否为空**不足以作为安全校验**。在使用 `parseaddr()` 的结果之前，请先用 Pydantic 的 `EmailStr` 或正则表达式验证用户提供的地址。
+检查 `parseaddr()` 的返回值是否为空**不足以作为安全校验**。在使用 `parseaddr()` 的结果之前，请先用 Pydantic 的 `EmailStr` 或正则表达式校验用户提供的地址。
 
 ```python
 import re
@@ -36,7 +36,7 @@ def validate_and_parse(raw: str) -> tuple[str, str] | None:
 
 ## 防范邮件头注入
 
-如果 `Subject` 或 `From` 头部包含 CR/LF（`\r\n`），可能发生**邮件头注入**。`email.message.EmailMessage` 会以 `ValueError` 拒绝这类值，但如果您将原始字符串传给 `smtplib.sendmail()`，请提前去除 CR/LF。
+如果 `Subject` 或 `From` 头部包含 CR/LF（`\r\n`），可能发生**邮件头注入**。`email.message.EmailMessage` 会以 `ValueError` 拒绝这类值，但如果你将原始字符串传给 `smtplib.sendmail()`，请提前去除 CR/LF。
 
 ```python
 import re

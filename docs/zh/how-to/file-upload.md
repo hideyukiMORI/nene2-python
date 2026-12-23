@@ -22,13 +22,13 @@ async def upload_file(file: UploadFile) -> JSONResponse:
     }, status_code=201)
 ```
 
-**`await file.read()` 要求使用 `async def`。** 不能在 `def`（同步）handler 中使用。
+**`await file.read()` 要求使用 `async def`。** 不能在 `def`（同步）处理器中使用。
 
 ---
 
-## 2. 验证内容类型
+## 2. 校验内容类型
 
-FastAPI 不会自动验证 `content_type`，需手动检查。
+FastAPI 不会自动校验 `content_type`，需手动检查。
 
 ```python
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
@@ -48,7 +48,7 @@ async def upload_image(file: UploadFile) -> JSONResponse:
 
 ---
 
-## 3. 通过魔术字节（文件签名）验证
+## 3. 通过魔术字节（文件签名）校验
 
 Content-Type 头可以被伪造。通过文件的起始字节（魔术字节）验证文件格式。
 
@@ -91,7 +91,7 @@ async def upload_image_secure(file: UploadFile) -> JSONResponse:
 setup_middlewares(app, max_request_bytes=10 * 1024 * 1024)  # 10 MB
 ```
 
-若要按 endpoint 限制，可手动检查：
+若要按端点限制，可手动检查：
 
 ```python
 MAX_SIZE = 5 * 1024 * 1024  # 5 MB

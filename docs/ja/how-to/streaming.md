@@ -1,12 +1,12 @@
-# How-to: ストリーミングレスポンス
+# ハウツー: ストリーミングレスポンス
 
-`StreamingResponse` を使った SSE・NDJSON・CSV のストリーミングパターンを説明する。
+`StreamingResponse` を使った SSE・NDJSON・CSV のストリーミングパターンを説明します。
 
 ---
 
 ## 1. Server-Sent Events (SSE)
 
-リアルタイム通知や進捗更新に使う。
+リアルタイム通知や進捗更新に使います。
 
 ```python
 import asyncio
@@ -35,13 +35,13 @@ async def stream_events(topic: str) -> StreamingResponse:
     )
 ```
 
-SSE フォーマット: 各メッセージは `data: ...\n\n`（改行2つ）で終わる。
+SSE フォーマット: 各メッセージは `data: ...\n\n`（改行 2 つ）で終わります。
 
 ---
 
 ## 2. NDJSON (Newline Delimited JSON)
 
-大量データのストリーミング転送に使う。
+大量データのストリーミング転送に使います。
 
 ```python
 import json
@@ -98,7 +98,7 @@ def export_users_csv() -> StreamingResponse:
 
 ## 4. `response_model` は使えない
 
-`StreamingResponse` は `response_model` パラメーターと互換性がない。指定したモデルは OpenAPI スキーマに現れるが、バリデーションは行われない。
+`StreamingResponse` は `response_model` パラメーターと互換性がありません。指定したモデルは OpenAPI スキーマに現れるが、バリデーションは行われません。
 
 ```python
 # ❌ StreamingResponse に response_model は指定しない
@@ -114,14 +114,14 @@ def stream() -> StreamingResponse: ...
 
 ## 5. ミドルウェアとの共存
 
-nene2 の `RequestIdMiddleware`・`SecurityHeadersMiddleware` は `StreamingResponse` にも適用される。ストリーミング中でもレスポンスヘッダーに `X-Request-Id` が付く。
+nene2 の `RequestIdMiddleware`・`SecurityHeadersMiddleware` は `StreamingResponse` にも適用されます。ストリーミング中でもレスポンスヘッダーに `X-Request-Id` が付きます。
 
 ---
 
 ## 6. テスト
 
 `client.stream()` コンテキスト内では `r.text` / `r.content` は使えない（`ResponseNotRead`）。
-`r.iter_lines()` / `r.iter_text()` / `r.iter_bytes()` でチャンクを収集する。
+`r.iter_lines()` / `r.iter_text()` / `r.iter_bytes()` でチャンクを収集します。
 
 ```python
 def test_sse_stream() -> None:

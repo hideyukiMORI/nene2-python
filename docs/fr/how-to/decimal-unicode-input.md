@@ -1,4 +1,4 @@
-# Guide pratique : le module decimal et les entrées Unicode
+# How-to : Le module decimal et les entrées Unicode
 
 ## Le Decimal de Python accepte les chiffres Unicode pleine largeur
 

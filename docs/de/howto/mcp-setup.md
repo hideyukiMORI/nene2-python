@@ -1,8 +1,8 @@
-# MCP-Einrichtungsanleitung — Claude Desktop-Integration
+# MCP-Einrichtungsanleitung — Claude-Desktop-Integration
 
 ## Übersicht
 
-`example/mcp.py` stellt alle Note-, Tag- und Comment-UseCases (15 Tools) als MCP-Tools bereit. Nach der Konfiguration können Claude Desktop und die `claude`-CLI CRUD-Operationen direkt ausführen.
+`example/mcp.py` stellt alle Note-, Tag- und Comment-Use-Cases (15 Tools) als MCP-Tools bereit. Nach der Konfiguration können Claude Desktop und die `claude`-CLI CRUD-Operationen direkt ausführen.
 
 ## Voraussetzungen
 

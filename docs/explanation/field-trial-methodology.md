@@ -120,7 +120,7 @@ not apply to a greenfield Python framework.
 | Decision | Action |
 |---|---|
 | `fix-in-framework` | Change framework/example code in the same FT PR. |
-| `document` | Behaviour is correct; add or clarify docs / CLAUDE.md. |
+| `document` | Behavior is correct; add or clarify docs / CLAUDE.md. |
 | `keep` | Accept as-is and record the rationale. |
 | `defer` | Track as a follow-up Issue with a stated reason — the only case where an Issue outlives the FT PR (CLAUDE.md §12). |
 

@@ -35,7 +35,7 @@ features:
 
   - icon: 🛡️
     title: セキュリティファースト
-    details: RFC 9457 Problem Details、Bearer + API Key 認証、レートリミット、セキュリティヘッダー、リクエストサイズ制限 — すべて即使用可能。
+    details: RFC 9457 Problem Details、Bearer + API Key 認証、レート制限、セキュリティヘッダー、リクエストサイズ制限 — すべて即使用可能。
 
   - icon: 📄
     title: OpenAPI 自動生成

@@ -1,6 +1,6 @@
-# How-to: CORS 設定
+# ハウツー: CORS 設定
 
-`setup_middlewares()` の `cors_allowed_origins` パラメーターで CORS を有効化する方法を説明する。
+`setup_middlewares()` の `cors_allowed_origins` パラメーターで CORS を有効化する方法を説明します。
 
 ---
 
@@ -13,7 +13,7 @@ app = FastAPI()
 setup_middlewares(app, cors_allowed_origins=["https://example.com"])
 ```
 
-`cors_allowed_origins` を省略すると（デフォルト `None`）、CORS ミドルウェアは追加されない。
+`cors_allowed_origins` を省略すると（デフォルト `None`）、CORS ミドルウェアは追加されません。
 
 ---
 
@@ -46,7 +46,7 @@ setup_middlewares(app, cors_allowed_origins=origins)
 
 ## 4. credentials（Cookie・Authorization ヘッダー）を許可
 
-`setup_middlewares()` はデフォルトでは credentials を許可しない。credentials が必要な場合は `cors_allow_credentials=True` を渡すか、`CORSMiddleware` を直接追加する。
+`setup_middlewares()` はデフォルトでは credentials を許可しません。credentials が必要な場合は `cors_allow_credentials=True` を渡すか、`CORSMiddleware` を直接追加します。
 
 ```python
 from starlette.middleware.cors import CORSMiddleware
@@ -68,7 +68,7 @@ app.add_middleware(
 
 ## 5. CORS とプリフライトリクエスト
 
-`OPTIONS` リクエスト（プリフライト）は `CORSMiddleware` が自動で処理する。`@app.options(...)` を定義する必要はない。
+`OPTIONS` リクエスト（プリフライト）は `CORSMiddleware` が自動で処理します。`@app.options(...)` を定義する必要はありません。
 
 ---
 

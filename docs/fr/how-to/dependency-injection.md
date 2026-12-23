@@ -1,4 +1,4 @@
-# Guide pratique : les schémas FastAPI Depends
+# How-to : Les patterns FastAPI Depends
 
 Comment utiliser `Depends()` de FastAPI, et la convention consistant à adopter partout le style `Annotated`.
 

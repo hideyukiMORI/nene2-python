@@ -1,15 +1,15 @@
-# Guide pratique : schémas de réponse
+# How-to : Patterns de réponse
 
-Schémas pour retourner des réponses avec FastAPI + nene2.
+Patterns pour retourner des réponses avec FastAPI + nene2.
 
-**Le schéma par défaut est "retourner une instance du modèle de réponse"** (§1). Vous ne
+**Le pattern par défaut est « retourner une instance du modèle de réponse »** (§1). Vous ne
 retournez une `JSONResponse` directement que dans des cas particuliers — statut/en-têtes
 personnalisés / streaming / mélange succès et erreur (§3 et suivants). L'implémentation de
-référence `src/example/*/handler.py` utilise partout le schéma par défaut.
+référence `src/example/*/handler.py` utilise partout le pattern par défaut.
 
 ---
 
-## 1. Schéma par défaut : retourner une instance du modèle de réponse
+## 1. Pattern par défaut : retourner une instance du modèle de réponse
 
 Le handler déclare `response_model` et **retourne une instance de ce type**. FastAPI valide
 le contenu et le sérialise exactement selon le schéma déclaré (ainsi OpenAPI et le corps de
@@ -37,8 +37,8 @@ async def get_note(note_id: int) -> NoteResponse:
 > validation de son contenu** (`response_model` est utilisé uniquement pour la génération du
 > schéma OpenAPI ; le corps est envoyé tel quel). Pour les routes normales, retournez l'instance
 > du modèle pour que la validation s'applique. Utilisez `JSONResponse` uniquement pour les cas
-> particuliers décrits aux §3 et suivants. CLAUDE.md impose aussi "déclarer `response_model` ; pas de
-> retours `Any`."
+> particuliers décrits aux §3 et suivants. CLAUDE.md impose aussi « déclarer `response_model` ; pas de
+> retours `Any`. »
 
 ---
 
@@ -60,11 +60,11 @@ class NoteResponse(BaseModel):
     title: str = Field(description="Title")
 ```
 
-**Pourquoi deux ?** Une `dataclass` est un objet valeur exprimant les invariants du domaine ;
+**Pourquoi deux ?** Une `dataclass` est un value object exprimant les invariants du domaine ;
 un `Pydantic BaseModel` est la définition de sérialisation/schéma de la frontière HTTP. Ils
 ont des responsabilités différentes.
 
-Convertissez explicitement dans le handler et **retournez l'instance du modèle** (le schéma
+Convertissez explicitement dans le handler et **retournez l'instance du modèle** (le pattern
 par défaut du §1) :
 
 ```python
@@ -112,7 +112,7 @@ def get_item(item_id: int) -> JSONResponse:
 ```
 
 Le paramètre `response: Response` ne fonctionne que lorsque FastAPI génère automatiquement l'objet
-réponse (p. ex. quand vous retournez un `dict` ou une instance de modèle).
+réponse (ex. quand vous retournez un `dict` ou une instance de modèle).
 
 ---
 

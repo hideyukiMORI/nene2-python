@@ -66,11 +66,11 @@ app.add_middleware(ErrorHandlerMiddleware)  # äußerste
 Wenn ein Handler eine Ausnahme auslöst:
 
 1. `ErrorHandlerMiddleware.dispatch` fängt die Ausnahme ab
-2. sie gibt eine **völlig neue Response direkt** über `problem_details_response(...)` zurück
-3. diese Response **durchläuft nicht** die innere `RequestId`-Middleware
+2. sie gibt eine **völlig neue Antwort direkt** über `problem_details_response(...)` zurück
+3. diese Antwort **durchläuft nicht** die innere `RequestId`-Middleware
 4. Ergebnis: **der 500-Fehler hat keine `X-Request-Id`**
 
-Aus demselben Grund erhalten Fehlerantworten keine Sicherheitsheader, wenn `SecurityHeadersMiddleware` innerhalb von `ErrorHandlerMiddleware` liegt.
+Aus demselben Grund erhalten Fehlerantworten keine Sicherheits-Header, wenn `SecurityHeadersMiddleware` innerhalb von `ErrorHandlerMiddleware` liegt.
 
 ### Das korrekte Stack-Diagramm
 

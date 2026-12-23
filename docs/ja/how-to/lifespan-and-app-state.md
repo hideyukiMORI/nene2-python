@@ -1,12 +1,12 @@
-# How-to: Lifespan と app.state
+# ハウツー: Lifespan と app.state
 
-FastAPI の `lifespan` コンテキストマネージャーと `app.state` を使ったリソース管理パターンを説明する。
+FastAPI の `lifespan` コンテキストマネージャーと `app.state` を使ったリソース管理パターンを説明します。
 
 ---
 
 ## 1. Lifespan の基本パターン
 
-DB 接続・キャッシュ・外部クライアントなど、アプリ起動時に初期化して終了時にクリーンアップするリソースは `lifespan` で管理する。
+DB 接続・キャッシュ・外部クライアントなど、アプリ起動時に初期化して終了時にクリーンアップするリソースは `lifespan` で管理します。
 
 ```python
 from contextlib import asynccontextmanager
@@ -28,7 +28,7 @@ app = FastAPI(lifespan=lifespan)
 
 ## 2. app.state の型安全なアクセス
 
-`app.state` は `starlette.datastructures.State` オブジェクトで、任意の属性を動的に追加できる。型アノテーションがないため、アクセス時に型チェックが効かない。
+`app.state` は `starlette.datastructures.State` オブジェクトで、任意の属性を動的に追加できます。型アノテーションがないため、アクセス時に型チェックが効きません。
 
 **推奨: 型付きアクセサー関数を定義する**
 
@@ -62,7 +62,7 @@ def get_app_state(request: Request) -> AppState:
 
 ## 3. TestClient と lifespan
 
-`TestClient` を通常どおり（コンテキストマネージャーなしで）使うと、lifespan は実行されない。
+`TestClient` を通常どおり（コンテキストマネージャーなしで）使うと、lifespan は実行されません。
 
 ```python
 # ❌ lifespan が実行されない
@@ -74,7 +74,7 @@ with TestClient(app) as client:
     r = client.get("/")  # lifespan が起動・終了する
 ```
 
-ただし、別のテストが先に `with TestClient(app)` を実行していると `app.state` が残り、`with` なしでも偶然動作することがある。これはテストの実行順に依存するバグなので、常に `with` ブロックを使う。
+ただし、別のテストが先に `with TestClient(app)` を実行していると `app.state` が残り、`with` なしでも偶然動作することがあります。これはテストの実行順に依存するバグなので、常に `with` ブロックを使います。
 
 **pytest fixture パターン**:
 
@@ -96,7 +96,7 @@ def client() -> Generator[TestClient, None, None]:
 
 ## 4. TtlCache を app.state で管理する
 
-`nene2.cache.TtlCache` を `app.state` に格納すると、テスト間でグローバル変数を共有せずに済む。
+`nene2.cache.TtlCache` を `app.state` に格納すると、テスト間でグローバル変数を共有せずに済みます。
 
 ```python
 from contextlib import asynccontextmanager
@@ -145,7 +145,7 @@ def get_item(
 
 ## 5. app.state の値は lifespan 内で設定する
 
-`app.state` への設定は `lifespan` 内で行う。`startup` イベント（旧 API）は FastAPI 0.93+ では非推奨。
+`app.state` への設定は `lifespan` 内で行います。`startup` イベント（旧 API）は FastAPI 0.93+ では非推奨。
 
 ```python
 # ❌ 旧 API（非推奨）

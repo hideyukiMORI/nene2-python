@@ -37,7 +37,7 @@ my-api/
       exceptions.py
       use_case.py
       handler.py
-      sqlalchemy_repository.py   # optionnel — à omettre si InMemory uniquement
+      sqlalchemy_repository.py   # facultatif — à omettre si InMemory uniquement
     app.py                       # factory d'application FastAPI
   .env
   pyproject.toml
@@ -143,7 +143,7 @@ app = create_app()
 > exceptions non gérées des handlers de route.
 
 > **Règle CORS + Auth** : Enregistrez toujours `CORSMiddleware` *après* les middlewares d'auth.
-> Dans l'ordre inverse de Starlette, "dernier enregistré = le plus externe" signifie que CORS
+> Dans l'ordre inverse de Starlette, « dernier enregistré = le plus externe » signifie que CORS
 > englobe l'auth, de sorte que les requêtes preflight des navigateurs (`OPTIONS`) sont traitées
 > avant l'authentification.
 

@@ -1,6 +1,6 @@
-# 操作指南：自定义认证 middleware 与 request.state
+# 操作指南：自定义认证中间件与 request.state
 
-在自定义 middleware 中将认证/授权信息存储到 `request.state`，并在 handler 中通过 `Depends()` 取回的模式。
+在自定义中间件中将认证/授权信息存储到 `request.state`，并在处理器中通过 `Depends()` 取回的模式。
 
 ---
 
@@ -19,7 +19,7 @@ class AuthUser:
 
 ---
 
-## 2. 在 JWT middleware 中存储到 request.state
+## 2. 在 JWT 中间件中存储到 request.state
 
 继承 `BaseHTTPMiddleware` 实现自定义 JWT 验证，并将 `AuthUser` 存储到 `request.state.user`。
 
@@ -78,13 +78,13 @@ def get_current_user(request: Request) -> AuthUser:
     return user
 ```
 
-为何需要 `type: ignore[attr-defined]`：`request.state` 是一个 `starlette.datastructures.State` 对象，其属性是动态的，mypy 无法看到 `user` 属性。由于 middleware 保证该属性始终被设置，这里是安全的。
+为何需要 `type: ignore[attr-defined]`：`request.state` 是一个 `starlette.datastructures.State` 对象，其属性是动态的，mypy 无法看到 `user` 属性。由于中间件保证该属性始终被设置，这里是安全的。
 
 ---
 
 ## 4. 基于角色的访问控制
 
-定义 `require_admin()` 这样的角色检查依赖项，并将其应用到 endpoint 上。
+定义 `require_admin()` 这样的角色检查依赖项，并将其应用到端点上。
 
 ```python
 from typing import Annotated
@@ -108,15 +108,15 @@ def admin_list_users(
 
 | 模式 | 使用方式 | 存储到 `request.state` |
 |---|---|---|
-| `BearerTokenMiddleware` + `make_require_auth()` | 验证/获取 Token 字符串 | 否（通过 Depends） |
-| 自定义 `JwtAuthMiddleware` | 验证 JWT payload，构建 AuthUser | 是（`request.state.user`） |
+| `BearerTokenMiddleware` + `make_require_auth()` | 验证/获取令牌字符串 | 否（通过 Depends） |
+| 自定义 `JwtAuthMiddleware` | 验证 JWT 载荷，构建 AuthUser | 是（`request.state.user`） |
 
-**适合使用自定义 middleware 的场景**：
-- 需要在 handler 中使用 JWT payload（角色、claims）
+**适合使用自定义中间件的场景**：
+- 需要在处理器中使用 JWT 载荷（角色、声明）
 - 需要在整个请求作用域内共享认证结果
 
 **适合使用 `BearerTokenMiddleware` 的场景**：
-- 只需验证 Token 的有效性
+- 只需验证令牌的有效性
 - 需要通过 `TokenVerifierProtocol` 替换验证逻辑
 
 ---

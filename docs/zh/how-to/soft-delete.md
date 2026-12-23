@@ -1,6 +1,6 @@
 # 操作指南：软删除（逻辑删除）
 
-使用 `deleted_at: datetime | None` 字段实现逻辑删除的模式。
+使用 `deleted_at: datetime | None` 字段实现软删除的模式。
 
 ---
 
@@ -21,7 +21,7 @@ class Article:
         return self.deleted_at is not None
 ```
 
-`is_deleted` 属性将业务逻辑封装在领域内，调用方无需判断 `deleted_at is not None`。
+`is_deleted` 属性将业务逻辑封装在领域内，调用者无需判断 `deleted_at is not None`。
 
 ---
 
@@ -37,7 +37,7 @@ article = replace(article, deleted_at=datetime.now(UTC))
 
 ---
 
-## DELETE endpoint（幂等）
+## DELETE 端点（幂等）
 
 ```python
 @app.delete("/articles/{article_id}", status_code=204)
@@ -83,10 +83,10 @@ class ArticleResponse(BaseModel):
     # deleted_at 不包含 → 逻辑删除的实现细节不泄露到公开 API 中
 ```
 
-推荐设计：仅在管理员 endpoint 上返回 `deleted_at`。
+推荐设计：仅在管理员端点上返回 `deleted_at`。
 
 ---
 
-## 参阅
+## 相关内容
 
 - FT110: `docs/field-trials/2026-05-field-trial-110.md`

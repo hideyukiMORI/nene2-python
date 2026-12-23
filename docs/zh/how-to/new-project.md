@@ -1,6 +1,6 @@
 # 使用 nene2 创建新项目
 
-本指南带您创建一个以 nene2 为依赖的新项目，而非克隆本仓库。
+本指南带你创建一个以 nene2 为依赖的新项目，而非克隆本仓库。
 
 ## 前提条件
 
@@ -126,7 +126,7 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
             allow_headers=settings.cors_allow_headers,
         )
 
-    # 将 Pydantic BaseModel 验证错误转换为 RFC 9457 Problem Details
+    # 将 Pydantic BaseModel 校验错误转换为 RFC 9457 Problem Details
     app.add_exception_handler(RequestValidationError, request_validation_error_handler)  # type: ignore[arg-type]
 
     return app
@@ -135,9 +135,9 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
 app = create_app()
 ```
 
-> **Middleware 顺序注意：** Starlette 的 `add_middleware` 以注册顺序的逆序应用 middleware — 最后注册的成为最外层。先注册 `ErrorHandlerMiddleware`，使其成为最内层，捕获路由 handler 抛出的未处理异常。
+> **中间件顺序注意：** Starlette 的 `add_middleware` 以注册顺序的逆序应用中间件——最后注册的成为最外层。先注册 `ErrorHandlerMiddleware`，使其成为最内层，捕获路由处理器抛出的未处理异常。
 
-> **CORS + Auth 规则**：始终在 auth middleware *之后*注册 `CORSMiddleware`。在 Starlette 的逆序中，"最后注册 = 最外层"意味着 CORS 包裹 auth，浏览器预检（`OPTIONS`）请求在认证之前得到处理。
+> **CORS + Auth 规则**：始终在 auth 中间件 *之后*注册 `CORSMiddleware`。在 Starlette 的逆序中，“最后注册 = 最外层”意味着 CORS 包裹 auth，浏览器预检（`OPTIONS`）请求在认证之前得到处理。
 
 ## 6. 运行开发服务器
 

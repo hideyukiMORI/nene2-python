@@ -34,9 +34,9 @@ Comme les UseCases sont indépendants de HTTP et de la base de données, ils peu
 
 | PHP | Python | Notes |
 |---|---|---|
-| `readonly class` | `@dataclass(frozen=True, slots=True)` | Objet valeur immuable |
+| `readonly class` | `@dataclass(frozen=True, slots=True)` | Value object immuable |
 | `ValidationException` + `ValidationError` | Mêmes noms (`nene2.validation`) | 422 + Problem Details |
-| `PaginationQueryParser` | `nene2.http.PaginationQueryParser` | Parsing des paramètres de requête |
+| `PaginationQueryParser` | `nene2.http.PaginationQueryParser` | Analyse des paramètres de requête |
 | `PaginationResponse` | `nene2.http.PaginationResponse` | Réponse paginée |
 | `ProblemDetailsResponseFactory` | `nene2.http.problem_details_response()` | RFC 9457 |
 | `ErrorHandlerMiddleware` | `nene2.middleware.ErrorHandlerMiddleware` | Capture toutes les exceptions |
@@ -63,6 +63,6 @@ Les décisions de conception individuelles sont enregistrées dans des Architect
 - [ADR-0003 : Security First](../adr/0003-security-first.md)
 - [ADR-0004 : AI-First Design](../adr/0004-ai-first-design.md)
 - [ADR-0005 : Logging](../adr/0005-logging.md)
-- [ADR-0006 : Rate Limiting](../adr/0006-rate-limiting.md)
+- [ADR-0006 : Limitation de débit](../adr/0006-rate-limiting.md)
 - [ADR-0009 : MCP Design](../adr/0009-mcp-design.md)
 - [ADR-0010 : AsyncUseCase Pattern](../adr/0010-async-use-case.md)

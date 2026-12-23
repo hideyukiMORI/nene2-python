@@ -1,14 +1,14 @@
-# How-to: レスポンスパターン
+# ハウツー: レスポンスパターン
 
-FastAPI + nene2 でのレスポンス返却パターンをまとめる。
+FastAPI + nene2 でのレスポンス返却パターンをまとめます。
 
-**既定は「レスポンスモデルのインスタンスを返す」**（§1）。`JSONResponse` を手で返すのは
+**デフォルトは「レスポンスモデルのインスタンスを返す」**（§1）。`JSONResponse` を手で返すのは
 カスタム status / ヘッダー / ストリーミング / 成功とエラーの混在など特別な場合に限る（§3 以降）。
-リファレンス実装 `src/example/*/handler.py` はすべて前者に統一されている。
+参照実装 `src/example/*/handler.py` はすべて前者に統一されています。
 
 ---
 
-## 1. 既定パターン: レスポンスモデルのインスタンスを返す
+## 1. デフォルトパターン: レスポンスモデルのインスタンスを返す
 
 ハンドラーは `response_model` を指定し、**その型のインスタンスを返す**。FastAPI が内容を
 検証し、宣言したスキーマどおりにシリアライズする（OpenAPI とレスポンス本体が一致する）。
@@ -25,7 +25,7 @@ class NoteResponse(BaseModel):
     title: str = Field(description="タイトル")
 
 
-# ✅ 既定: モデルインスタンスを返す → FastAPI が検証 + 直列化
+# ✅ デフォルト: モデルインスタンスを返す → FastAPI が検証 + シリアライズ
 @router.get("/notes/{note_id}", response_model=NoteResponse)
 async def get_note(note_id: int) -> NoteResponse:
     return NoteResponse(note_id=note_id, title="Hello")
@@ -34,13 +34,13 @@ async def get_note(note_id: int) -> NoteResponse:
 > ⚠️ `response_model` を指定しても **`JSONResponse` を直接返すと内容は検証されない**
 > （`response_model` は OpenAPI スキーマ生成にのみ使われ、本体はそのまま送られる）。
 > 通常ルートでは検証を効かせるためモデルインスタンスを返すこと。`JSONResponse` は
-> §3 以降の特別な用途に限る。CLAUDE.md も「`response_model` 明示・`Any` 返却禁止」を定める。
+> §3 以降の特別な用途に限ります。CLAUDE.md も「`response_model` 明示・`Any` 返却禁止」を定めます。
 
 ---
 
 ## 2. Domain dataclass と Pydantic レスポンスモデルの二重定義
 
-nene2 ではドメイン層と HTTP 層を分離するため、同じフィールドを持つクラスが 2 つ生まれる。
+nene2 ではドメイン層と HTTP 層を分離するため、同じフィールドを持つクラスが 2 つ生まれます。
 
 ```python
 # ドメイン層: frozen dataclass（DB 返却値・UseCase の入出力）
@@ -57,7 +57,7 @@ class NoteResponse(BaseModel):
 
 **なぜ二重になるか**: `dataclass` はドメインの不変条件を表す値オブジェクト、`Pydantic BaseModel` は HTTP 境界のシリアライズ/スキーマ定義。両者は責務が異なる。
 
-変換はハンドラーで明示的に行い、**モデルインスタンスを返す**（§1 の既定パターン）:
+変換はハンドラーで明示的に行い、**モデルインスタンスを返す**（§1 のデフォルトパターン）:
 
 ```python
 @router.get("/notes/{note_id}", response_model=NoteResponse)
@@ -70,7 +70,7 @@ async def get_note(note_id: int) -> NoteResponse:
 
 ## 3. problem_details_response() と JSONResponse の混在
 
-同じエンドポイントで成功時は `JSONResponse`、エラー時は `problem_details_response()` を返す場合、戻り値の型が異なる。どちらも `JSONResponse` またはそのサブクラスのインスタンスなので、戻り値型は `JSONResponse` で統一できる。
+同じエンドポイントで成功時は `JSONResponse`、エラー時は `problem_details_response()` を返す場合、戻り値の型が異なります。どちらも `JSONResponse` またはそのサブクラスのインスタンスなので、戻り値型は `JSONResponse` で統一できます。
 
 ```python
 @app.get("/notes/{note_id}", response_model=NoteResponse)
@@ -106,8 +106,8 @@ def get_item(item_id: int) -> JSONResponse:
 ## 5. JSONResponse に model_dump() を渡す場合は mode="json" を使う
 
 `JSONResponse` に直接 `model_dump()` を渡すとき、`datetime` などの Python オブジェクトは
-`json.dumps` でシリアライズできず 500 エラーになる。`mode="json"` を指定すると
-Pydantic が JSON 互換な型に変換する。
+`json.dumps` でシリアライズできず 500 エラーになります。`mode="json"` を指定すると
+Pydantic が JSON 互換な型に変換します。
 
 ```python
 from pydantic import BaseModel
@@ -134,7 +134,7 @@ return JSONResponse(line.model_dump(mode="json"))
 
 ## 6. 204 No Content と response_model
 
-`204 No Content` のエンドポイントに `response_model` を指定すると FastAPI でアサーションエラーが発生する。
+`204 No Content` のエンドポイントに `response_model` を指定すると FastAPI でアサーションエラーが発生します。
 
 ```python
 # ❌ 204 に response_model は指定できない

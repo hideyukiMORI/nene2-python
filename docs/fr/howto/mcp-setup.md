@@ -70,7 +70,7 @@ Utilisez `wsl` comme commande pour faire le pont :
 }
 ```
 
-> Tous les chemins doivent être des **chemins Linux WSL** (p. ex. `/home/user/...`), pas des
+> Tous les chemins doivent être des **chemins Linux WSL** (ex. `/home/user/...`), pas des
 > chemins Windows. Le `DB_NAME` doit aussi être un chemin Linux pour que SQLite crée le fichier
 > dans WSL.
 > `WSLENV` liste les variables que `wsl` transmet à WSL ; sans elle, `DB_ADAPTER` et `DB_NAME` n'atteignent pas le serveur.

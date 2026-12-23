@@ -1,11 +1,11 @@
-# Guide pratique : schémas d'événements de domaine
+# How-to : Patterns d'événements de domaine
 
-Un schéma pour séparer les effets de bord après l'exécution d'un UseCase (envoi d'email,
+Un pattern pour séparer les effets de bord après l'exécution d'un UseCase (envoi d'email,
 journalisation, notifications) en utilisant des événements de domaine et BackgroundTasks.
 
 ---
 
-## 1. Schéma de base : exécuter des événements de façon asynchrone avec BackgroundTasks
+## 1. Pattern de base : exécuter des événements de façon asynchrone avec BackgroundTasks
 
 Exécutez des tâches après l'envoi de la réponse avec les `BackgroundTasks` de FastAPI.
 
@@ -26,9 +26,9 @@ def create_user(body: CreateUserBody, background_tasks: BackgroundTasks) -> JSON
 
 ---
 
-## 2. Schéma EventBus : publier des événements de domaine depuis le UseCase
+## 2. Pattern EventBus : publier des événements de domaine depuis le UseCase
 
-Un schéma où le UseCase publie des événements auxquels des handlers s'abonnent. Le UseCase
+Un pattern où le UseCase publie des événements auxquels des handlers s'abonnent. Le UseCase
 ne sait rien de HTTP (pas de BackgroundTasks).
 
 ```python
@@ -154,4 +154,4 @@ class OrderPlaced(DomainEvent):
 
 Avec `kw_only=True`, le champ devient keyword-only dans `__init__`. Les arguments requis d'une
 sous-classe peuvent être définis comme arguments positionnels ordinaires, et `occurred_at` est
-traité comme optionnel.
+traité comme facultatif.

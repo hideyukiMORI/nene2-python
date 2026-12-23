@@ -38,7 +38,7 @@ docker rm -f nene2-pg nene2-mysql
 
 Le job `integration-db` dans [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 fournit PostgreSQL et MySQL comme conteneurs de service et exécute cette suite à chaque push
-et PR — ainsi les régressions spécifiques aux dialectes (p. ex. l'absence de `lastrowid` dans
+et PR — ainsi les régressions spécifiques aux dialectes (ex. l'absence de `lastrowid` dans
 PostgreSQL, à cause de laquelle `save()` retournait autrefois la mauvaise PK, #747) sont détectées automatiquement.
 
 ## Comment le schéma est créé

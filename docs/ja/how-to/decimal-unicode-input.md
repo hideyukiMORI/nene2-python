@@ -1,4 +1,4 @@
-# How-to: decimal モジュールと Unicode 数字入力
+# ハウツー: decimal モジュールと Unicode 数字入力
 
 ## Python の Decimal は Unicode 全角数字を受け入れる
 

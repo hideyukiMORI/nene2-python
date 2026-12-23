@@ -1,7 +1,7 @@
 # Méthodologie des Field Trials — objectif, phases et terminus
 
 Ce document explique **pourquoi** la boucle Field Trial (FT) existe, **comment son objectif
-a évolué au fil du temps**, et **ce qui constitue "terminé"**. Pour le processus opérationnel
+a évolué au fil du temps**, et **ce qui constitue « terminé »**. Pour le processus opérationnel
 (cadence, modèle de rapport, personas de la revue DX), consultez le §12 de CLAUDE.md et
 [`docs/templates/field-trial-report.md`](../templates/field-trial-report.md).
 
@@ -17,7 +17,7 @@ plutôt que de spéculations :
 
 - prouver que l'API du framework est **stable et ergonomique** dans des domaines variés ;
 - faire remonter les **points de friction** (`F-1`, `F-2`, …) sous forme d'observations concrètes et corrigeables ;
-- accumuler des **connaissances en sécurité** grâce aux diagnostics et aux pentests ;
+- accumuler des **connaissances en sécurité** grâce aux diagnostics et aux tests d'intrusion ;
 - maintenir le framework **lisible par les IA** en documentant les décisions.
 
 Le résultat durable de chaque FT est son **rapport dans `docs/field-trials/`** — le bac à
@@ -28,7 +28,7 @@ sable lui-même est jetable (son `.venv` est régénérable avec `uv sync`, et l
 
 ## Phases (l'objectif a évolué)
 
-La boucle FT n'a pas été une activité unique. Son objectif a évolué, et l'issue #540 existe
+La boucle FT n'a pas été une activité unique. Son objectif a évolué, et l'Issue #540 existe
 précisément parce que cette évolution n'avait jamais été consignée.
 
 ### Phase 0 — Boucle de retours sur le framework (FT1–FT6)
@@ -42,14 +42,14 @@ framework**. Les résultats ont été répercutés directement dans `nene2.*`.
 
 Une fois l'API principale stabilisée, la boucle a pivoté pour encapsuler **un module de la
 bibliothèque standard par FT** dans une fine couche HTTP nene2. Chaque FT répond à la question :
-"la forme parse → use-case → response du framework est-elle ergonomique pour *ce* domaine, et
-quels sont les pièges à éviter pour utiliser *ce* module en toute sécurité ?" Cette phase a produit l'essentiel de
+« la forme parse → use-case → response du framework est-elle ergonomique pour *ce* domaine, et
+quels sont les pièges à éviter pour utiliser *ce* module en toute sécurité ? » Cette phase a produit l'essentiel de
 l'[INDEX FT](../field-trials/INDEX.md) et du corpus de guides pratiques.
 
 ### Phase 2 — Approfondissement de la sécurité (FT203+)
 
 À partir de ~FT203, la boucle s'est centrée de plus en plus sur les **primitives de sécurité** et
-sur la série "évitement des primitives dangereuses" : `secrets`/`hashlib`/`hmac` (crypto),
+sur la série « évitement des primitives dangereuses » : `secrets`/`hashlib`/`hmac` (crypto),
 `pickle`/`marshal`/`ast.literal_eval`/`eval` (désérialisation), `subprocess` (injection de commandes),
 `urllib.parse`/`ipaddress` (SSRF), `re` (ReDoS), `zipfile`/`tarfile`/`zlib`/`gzip`/`lzma`
 (zip slip et bombes de décompression), `string.Formatter`/`string.Template` (format-string / SSTI).
@@ -58,7 +58,7 @@ Ces FT ont la valeur la plus durable car ils servent également de **liste de co
 ### Cadence
 
 - **Diagnostic de sécurité** (🔒) à chaque FT où `FT % 3 == 0`.
-- **Pentest cracker** (🔍) à chaque FT où `FT % 4 == 0`.
+- **Test d'intrusion cracker** (🔍) à chaque FT où `FT % 4 == 0`.
 - **Revue DX à 6 personas** à chaque FT.
 
 ---
@@ -79,7 +79,7 @@ se produit :
 1. **Une nouvelle capacité du framework** doit être validée (retour au style Phase 0).
 2. **Une nouvelle dépendance** (stdlib ou bibliothèque tierce) est *adoptée dans le framework ou les
    exemples* — la valider avant de s'y fier.
-3. **Une catégorie de sécurité non couverte** est identifiée (p. ex. une nouvelle classe d'injection).
+3. **Une catégorie de sécurité non couverte** est identifiée (ex. une nouvelle classe d'injection).
 4. **Demande explicite** du mainteneur.
 
 En mode maintenance, l'obligation récurrente est le cycle mensuel
@@ -88,9 +88,9 @@ En mode maintenance, l'obligation récurrente est le cycle mensuel
 ### Comment décider d'arrêter ou de continuer
 
 - Si un FT candidat ne correspond à **aucun** des quatre déclencheurs ci-dessus, préférez
-  **ne pas** l'exécuter — clôturez la boucle et consacrez plutôt ce temps aux issues ouvertes ou
+  **ne pas** l'exécuter — clôturez la boucle et consacrez plutôt ce temps aux Issues ouvertes ou
   aux fonctionnalités du framework.
-- "L'achèvement" est une décision documentée, pas un nombre. Enregistrez la décision dans
+- « L'achèvement » est une décision documentée, pas un nombre. Enregistrez la décision dans
   [`docs/todo/current.md`](../todo/current.md) (et mettez à jour le
   [pied de page de l'INDEX FT](../field-trials/INDEX.md)) lorsque la boucle est mise en pause.
 
@@ -104,13 +104,13 @@ Lorsqu'un FT à la demande est lancé, enregistrez chaque point de friction (F-1
 
 **Types de friction**
 
-| Type | Signification |
+| Nature | Signification |
 |---|---|
 | `docs-gap` | Le framework se comporte correctement, mais la doc/les exemples ne permettaient pas de le découvrir. |
 | `feature-gap` | Une capacité véritablement manquante que l'implémenteur attendait. |
 | `design-trade-off` | La friction est une conséquence acceptée d'un choix de conception délibéré. |
 | `process-gap` | Friction d'outillage/workflow (CI, vérifications, scaffolding), pas l'API elle-même. |
-| `python-idiomatic-trade-off` | Friction spécifique à Python (coercition Pydantic v2, async/await, `uv lock`, mypy strict) sans réponse unique "correcte". |
+| `python-idiomatic-trade-off` | Friction spécifique à Python (coercition Pydantic v2, async/await, `uv lock`, mypy strict) sans réponse unique « correcte ». |
 
 Le dernier type remplace le `legacy-preserved` spécifique à la rénovation de NeNe, qui ne
 s'applique pas à un framework Python greenfield.
@@ -133,7 +133,7 @@ et ce document — ou a perdu de son intérêt une fois la boucle arrivée à so
 
 ## Résumé
 
-| Phase | Plage | Objectif | Statut |
+| Phase | Plage | Rôle     | Statut |
 |---|---|---|---|
 | 0 — Retours sur le framework | FT1–FT6 | Consolider l'API nene2 | ✅ terminé |
 | 1 — Validation stdlib | FT7–~FT202 | Confirmer l'ergonomie + développer la doc | ✅ balayé |

@@ -37,7 +37,7 @@ my-api/
       use_case.py
       handler.py
       sqlalchemy_repository.py   # 任意 — InMemory のみの場合は省略可
-    app.py                       # FastAPI アプリケーションファクトリ
+    app.py                       # FastAPI アプリケーションファクトリー
   .env
   pyproject.toml
 ```
@@ -107,7 +107,7 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
             limit=settings.throttle_limit,
             window=settings.throttle_window,
         )
-    # Auth ミドルウェア — CORS より前に登録して CORS レイヤーの内側に配置する
+    # Auth ミドルウェア — CORS より前に登録して CORS 層の内側に配置する
     if settings.bearer_token_enabled:
         app.add_middleware(BearerTokenMiddleware, verifier=LocalTokenVerifier(settings.bearer_tokens))
     if settings.api_key_enabled:
@@ -124,7 +124,7 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
             allow_headers=settings.cors_allow_headers,
         )
 
-    # Pydantic BaseModel の検証エラーを RFC 9457 Problem Details に変換
+    # Pydantic BaseModel のバリデーションエラーを RFC 9457 Problem Details に変換
     app.add_exception_handler(RequestValidationError, request_validation_error_handler)  # type: ignore[arg-type]
 
     return app
@@ -133,7 +133,7 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
 app = create_app()
 ```
 
-> **ミドルウェア登録順の注意:** Starlette の `add_middleware` は逆順に適用されます — 最後に登録したものが最外側のレイヤーになります。`ErrorHandlerMiddleware` を最初に登録すると最内側のレイヤーになり、ルートハンドラーから送出された未処理の例外をキャッチします。
+> **ミドルウェア登録順の注意:** Starlette の `add_middleware` は逆順に適用されます — 最後に登録したものが最外側のレイヤーになります。`ErrorHandlerMiddleware` を最初に登録すると最内側のレイヤーになり、ルートハンドラーから raise された未処理の例外をキャッチします。
 
 > **CORS + Auth ルール**: `CORSMiddleware` は Auth ミドルウェアの*後に*必ず登録してください。Starlette の逆順ルールにより「最後に登録 = 最外側」となり、CORS が Auth をラップします。これによりブラウザの preflight（`OPTIONS`）リクエストが認証前に処理されます。
 
@@ -151,7 +151,7 @@ PYTHONPATH=src uv run uvicorn app:app --reload --port 8080
 PYTHONPATH=src uv run pytest
 ```
 
-テストのフィクスチャでは `AppSettings(throttle_enabled=False)` を使ってレートリミットを無効化します:
+テストのフィクスチャでは `AppSettings(throttle_enabled=False)` を使ってレート制限を無効化します:
 
 ```python
 from fastapi.testclient import TestClient

@@ -53,7 +53,7 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 
 ### ConcreteRepository
 
-- SQLAlchemy Core (no ORM) with parameterised queries
+- SQLAlchemy Core (no ORM) with parameterized queries
 - Queries are executed via `SqlAlchemyQueryExecutor`
 - Table schema: the example app uses a central `src/example/schema.py`; for new projects, define `ensure_schema()` in each domain's `sqlalchemy_repository.py` and call each from `create_app()`
 

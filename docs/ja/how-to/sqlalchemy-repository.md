@@ -41,7 +41,7 @@ def ensure_schema(executor: DatabaseQueryExecutorInterface) -> None:
 
 ### row → エンティティ 変換ヘルパー
 
-`fetch_one()` / `fetch_all()` の返り値は `dict[str, Any]` です。
+`fetch_one()` / `fetch_all()` の戻り値は `dict[str, Any]` です。
 プライベートな静的メソッドに変換ロジックを集約することで、
 各クエリメソッドをシンプルに保てます。
 
@@ -175,15 +175,15 @@ def _build_repository(cfg: AppSettings) -> BookRepositoryInterface:
 
 > `StaticPool` は SQLite インメモリ DB（`DB_NAME=:memory:`）で必須です。
 > 複数コネクションが開くと各コネクションが別々の空 DB を見てしまうため、
-> `StaticPool` で接続を 1 本に固定します。ファイルベース SQLite や他のアダプタには不要です。
+> `StaticPool` で接続を 1 本に固定します。ファイルベース SQLite や他のアダプターには不要です。
 
 ---
 
-## 3. `write()` の返り値
+## 3. `write()` の戻り値
 
-`executor.write()` の返り値は次のとおりです:
+`executor.write()` の戻り値は次のとおりです:
 
-| 操作 | 返り値 |
+| 操作 | 戻り値 |
 |---|---|
 | `INSERT` | `lastrowid` — 新規行に自動採番された整数の主キー |
 | `UPDATE` / `DELETE` | `rowcount` — 影響を受けた行数（0 件なら `0`） |
@@ -351,7 +351,7 @@ async def delete_comment(post_id: int, comment_id: int) -> None:
 
 ## 6. テストでは `InMemoryXxxRepository` を使う
 
-DB のモックは禁止です。UseCase の単体テストはインメモリ実装を使います。
+DB のモックは禁止です。UseCase のユニットテストはインメモリ実装を使います。
 
 ```python
 from bookshelf.repository import InMemoryBookRepository
@@ -391,7 +391,7 @@ def _make_repo() -> SqlAlchemyBookRepository:
 
 ## 7. `transactional()` を使った複数書き込みのアトミックな実行
 
-複数テーブルへの書き込みを原子的に行う UseCase では、`SqlAlchemyTransactionManager.transactional()` と `_in_tx` リポジトリメソッドを組み合わせます。
+複数テーブルへの書き込みをアトミックに行う UseCase では、`SqlAlchemyTransactionManager.transactional()` と `_in_tx` リポジトリメソッドを組み合わせます。
 
 ### インターフェースに `_in_tx` メソッドを定義する
 
@@ -462,9 +462,9 @@ transaction_manager = SqlAlchemyTransactionManager(engine)
 transfer_use_case = TransferUseCase(transaction_manager, account_repo, transfer_repo)
 ```
 
-### InMemory 版での単体テスト
+### InMemory 版でのユニットテスト
 
-InMemory 実装は executor を無視してインメモリストアに直接書き込みます。`InMemoryTransactionManager` はコールバックを no-op executor で即座に呼び出します。
+InMemory 実装は executor を無視してインメモリストアに直接書き込みます。`InMemoryTransactionManager` はコールバックをノーオペレーションの executor で即座に呼び出します。
 
 ```python
 from nene2.database import DatabaseQueryExecutorInterface, DatabaseTransactionManagerInterface
@@ -508,7 +508,7 @@ class InMemoryTransactionManager(DatabaseTransactionManagerInterface):
 
 ### 必要なパッケージ
 
-MySQL 8 は、既定で `caching_sha2_password` 認証を使います。
+MySQL 8 は、デフォルトで `caching_sha2_password` 認証を使います。
 `pymysql` と `cryptography` の**両方**をインストールしてください。`cryptography` がないと、
 `Authentication plugin 'caching_sha2_password' is not supported` というエラーで接続に失敗します。
 

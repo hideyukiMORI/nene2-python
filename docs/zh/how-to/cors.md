@@ -13,7 +13,7 @@ app = FastAPI()
 setup_middlewares(app, cors_allowed_origins=["https://example.com"])
 ```
 
-若省略 `cors_allowed_origins`（默认 `None`），则不添加 CORS middleware。
+若省略 `cors_allowed_origins`（默认 `None`），则不添加 CORS 中间件。
 
 ---
 
@@ -40,7 +40,7 @@ if os.getenv("APP_ENV") == "local":
 setup_middlewares(app, cors_allowed_origins=origins)
 ```
 
-**禁止使用 `allow_origins=["*"]`。** 根据 CLAUDE.md 安全策略，不得使用通配符来源 — 开发环境也不例外。
+**禁止使用 `allow_origins=["*"]`。** 根据 CLAUDE.md 安全策略，不得使用通配符来源——开发环境也不例外。
 
 ---
 

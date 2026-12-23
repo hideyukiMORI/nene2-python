@@ -100,7 +100,7 @@ tags = query_comma_separated(request, "tags", max_items=10)
 
 ### `PaginationDep`
 
-`PaginationQueryParser` 的 FastAPI `Depends()` 别名 — 建议优先使用它，而非手动解析。
+`PaginationQueryParser` 的 FastAPI `Depends()` 别名——建议优先使用它，而非手动解析。
 
 ---
 
@@ -140,7 +140,7 @@ assert isinstance(MyAsyncUseCase(), AsyncUseCaseProtocol)
 
 ### `AppSettings`
 
-Pydantic Settings 类 — 从环境变量和 `.env` 读取配置。
+Pydantic Settings 类——从环境变量和 `.env` 读取配置。
 
 ```python
 from nene2.config import AppSettings
@@ -188,7 +188,7 @@ app.add_middleware(
 | `handles` | `(exc: Exception) -> bool` | 若此处理器负责该异常则返回 `True` |
 | `handle` | `(exc: Exception) -> Response` | 将异常转换为 HTTP 响应 |
 
-### 其他 middleware
+### 其他中间件
 
 | 类 | 模块 | 职责 |
 |---|---|---|
@@ -200,9 +200,9 @@ app.add_middleware(
 
 #### `add_middleware` 参数
 
-Starlette 以**注册顺序的逆序**应用 middleware — 最后注册的成为最外层。先注册 `ErrorHandlerMiddleware`，使其成为最内层，捕获路由 handler 抛出的所有未处理异常。
+Starlette 以**注册顺序的逆序**应用中间件——最后注册的成为最外层。先注册 `ErrorHandlerMiddleware`，使其成为最内层，捕获路由处理器抛出的所有未处理异常。
 
-| Middleware | 关键字参数 | 默认值 |
+| 中间件 | 关键字参数 | 默认值 |
 |---|---|---|
 | `ErrorHandlerMiddleware` | `debug: bool`, `domain_handlers: list[DomainExceptionHandlerProtocol] \| None` | `False`, `None` |
 | `SecurityHeadersMiddleware` | （无） | — |
@@ -211,11 +211,11 @@ Starlette 以**注册顺序的逆序**应用 middleware — 最后注册的成�
 | `RequestSizeLimitMiddleware` | `max_bytes: int` | `1_048_576`（1 MiB） |
 | `ThrottleMiddleware` | `limit: int`, `window: int` | `60`, `60` |
 
-`ThrottleMiddleware` 没有 `enabled` 标志 — 如需使其可选，请将其注册代码包在 `if settings.throttle_enabled:` 中。
+`ThrottleMiddleware` 没有 `enabled` 标志——如需使其可选，请将其注册代码包在 `if settings.throttle_enabled:` 中。
 
-> **注意 — `X-Forwarded-For` 欺骗**：限流键来自 `X-Forwarded-For` 头的第一个条目，客户端可以伪造。在生产环境中，请始终将应用置于可信任的反向代理（nginx、Caddy、AWS ALB 等）之后，由代理在请求到达应用前重写 `X-Forwarded-For`。详见 [ADR-0006](../adr/0006-rate-limiting.md)。
+> **注意——`X-Forwarded-For` 欺骗**：限流键来自 `X-Forwarded-For` 头的第一个条目，客户端可以伪造。在生产环境中，请始终将应用置于可信任的反向代理（nginx、Caddy、AWS ALB 等）之后，由代理在请求到达应用前重写 `X-Forwarded-For`。详见 [ADR-0006](../adr/0006-rate-limiting.md)。
 
-#### 含可选 middleware 的完整注册顺序
+#### 含可选中间件的完整注册顺序
 
 ```python
 # 注册顺序：最内层优先，最外层最后。
@@ -246,11 +246,11 @@ if settings.cors_enabled:
     )
 ```
 
-> **CORS + Auth 规则**：始终在 auth middleware *之后*注册 `CORSMiddleware`。在 Starlette 的逆序中，"最后注册 = 最外层"意味着 CORS 包裹 auth，浏览器预检（`OPTIONS`）请求在认证之前得到处理。
+> **CORS + Auth 规则**：始终在 auth 中间件 *之后*注册 `CORSMiddleware`。在 Starlette 的逆序中，“最后注册 = 最外层”意味着 CORS 包裹 auth，浏览器预检（`OPTIONS`）请求在认证之前得到处理。
 
 ### `setup_middlewares()`
 
-以正确的 LIFO 顺序注册完整的 nene2 middleware 栈（含可选 CORS）。在不需要自定义 middleware 时，优先使用此函数而非手动 `add_middleware` 调用。
+以正确的 LIFO 顺序注册完整的 nene2 中间件栈（含可选 CORS）。在不需要自定义中间件时，优先使用此函数而非手动 `add_middleware` 调用。
 
 ```python
 from nene2.middleware import setup_middlewares
@@ -285,7 +285,7 @@ setup_middlewares(
 
 ### `LocalTokenVerifier`
 
-使用 `secrets.compare_digest` 将 Token 与静态列表进行比对验证。
+使用 `secrets.compare_digest` 将令牌与静态列表进行比对验证。
 
 ```python
 from nene2.auth import LocalTokenVerifier
@@ -301,7 +301,7 @@ verifier.verify("wrong")    # False
 
 ### `TokenVerificationException`
 
-从 verifier 中抛出以表示 Token 无效。`BearerTokenMiddleware` 将其映射为 `401 Unauthorized`。
+从 verifier 中抛出以表示令牌无效。`BearerTokenMiddleware` 将其映射为 `401 Unauthorized`。
 
 ### `CompositeAuthMiddleware`
 
@@ -321,7 +321,7 @@ app.add_middleware(
 
 ### `LocalTokenIssuer` / `LocalBearerJwtVerifier`
 
-用于 HMAC 签名 Bearer Token 的开发辅助工具（参见 `src/example/` 中的受保护路由）。
+用于 HMAC 签名 Bearer 令牌的开发辅助工具（参见 `src/example/` 中的受保护路由）。
 
 ### `make_require_auth()`
 
@@ -349,9 +349,9 @@ executor.write("INSERT INTO notes (title, body) VALUES (:t, :b)", {"t": "t", "b"
 
 | 操作 | 返回值 |
 |---|---|
-| 带 `AUTOINCREMENT` / `SERIAL` 的 `INSERT` | `lastrowid` — 新行主键（始终 > 0） |
-| 无自增主键或多行 `INSERT` | `rowcount` — 插入的行数 |
-| `UPDATE` / `DELETE` | `rowcount` — 受影响的行数（未匹配时为 0） |
+| 带 `AUTOINCREMENT` / `SERIAL` 的 `INSERT` | `lastrowid`——新行主键（始终 > 0） |
+| 无自增主键或多行 `INSERT` | `rowcount`——插入的行数 |
+| `UPDATE` / `DELETE` | `rowcount`——受影响的行数（未匹配时为 0） |
 
 使用 `lastrowid` 在单行 INSERT 后重建实体：
 
@@ -382,11 +382,11 @@ result = mgr.transactional(
 )
 ```
 
-#### 将 `transactional()` 与 Repository 模式结合
+#### 将 `transactional()` 与仓储模式结合
 
-当 UseCase 需要原子地执行多次写入时，在 repository 接口上定义接受显式 `executor` 的 `_in_tx` 变体方法。UseCase 将回调提供的、与事务绑定的 executor 传给每个 `_in_tx` 方法。
+当 UseCase 需要原子地执行多次写入时，在仓储接口上定义接受显式 `executor` 的 `_in_tx` 变体方法。UseCase 将回调提供的、与事务绑定的 executor 传给每个 `_in_tx` 方法。
 
-**Repository 接口：**
+**仓储接口：**
 
 ```python
 from nene2.database import DatabaseQueryExecutorInterface
@@ -440,13 +440,13 @@ class TransferUseCase:
         return self._tx.transactional(_run)
 ```
 
-`transactional()` 内部使用 `engine.begin()` — 回调内的任何异常都会触发自动回滚。
+`transactional()` 内部使用 `engine.begin()`——回调内的任何异常都会触发自动回滚。
 
-**使用 InMemory 测试：** 实现 `DatabaseTransactionManagerInterface`，使其传入空操作（no-op）executor 并直接调用回调。InMemory repository 上的 `_in_tx` 方法忽略 executor，直接对内存存储操作。
+**使用 InMemory 测试：** 实现 `DatabaseTransactionManagerInterface`，使其传入空操作（no-op）executor 并直接调用回调。InMemory 仓储上的 `_in_tx` 方法忽略 executor，直接对内存存储操作。
 
 ### `DatabaseHealthCheck`
 
-实现 `HealthCheckProtocol` — 验证数据库连接并返回 `HealthStatus`。
+实现 `HealthCheckProtocol`——验证数据库连接并返回 `HealthStatus`。
 
 ```python
 from nene2.database import DatabaseHealthCheck
@@ -460,7 +460,7 @@ status: HealthStatus = health.check()
 
 ### `DatabaseConnectionException`
 
-当数据库不可达时，由 `DatabaseHealthCheck` 或 repository 操作抛出。
+当数据库不可达时，由 `DatabaseHealthCheck` 或仓储操作抛出。
 
 ---
 
@@ -468,7 +468,7 @@ status: HealthStatus = health.check()
 
 ### `LocalMcpServer`
 
-封装 FastMCP — 将 UseCase 函数注册为 MCP 工具。
+封装 FastMCP——将 UseCase 函数注册为 MCP 工具。
 
 ```python
 from nene2.mcp import LocalMcpServer
@@ -503,8 +503,8 @@ response.request_id()      # str | None — X-Request-ID 头的值
 字段：`status_code: int`、`headers: dict[str, str]`、`body: str`（原始响应文本）。
 
 方法：
-- `is_successful() -> bool` — `200 ≤ status_code < 300` 时返回 `True`
-- `request_id() -> str | None` — 返回 `X-Request-ID` 响应头的值，如不存在则返回 `None`
+- `is_successful() -> bool`——`200 ≤ status_code < 300` 时返回 `True`
+- `request_id() -> str | None`——返回 `X-Request-ID` 响应头的值，如不存在则返回 `None`
 
 ### `McpHttpClientProtocol`
 
@@ -564,7 +564,7 @@ cache.get("key")  # str | None
 
 ### `verify_hmac_signature()`
 
-用于 Webhook endpoint 的防时序攻击 HMAC 验证。
+用于 webhook 端点的防时序攻击 HMAC 验证。
 
 ```python
 from nene2.security import verify_hmac_signature

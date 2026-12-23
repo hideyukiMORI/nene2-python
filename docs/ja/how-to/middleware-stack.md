@@ -1,9 +1,9 @@
-# How-to: ミドルウェアスタックの正しい設定
+# ハウツー: ミドルウェアスタックの正しい設定
 
 ## 推奨: `setup_middlewares()` を使う
 
 手動で `add_middleware` を並べる代わりに、フレームワーク提供のヘルパーを使うと
-LIFO 順序ミス（500 に `X-Request-Id` が付かない等）を防げる。
+LIFO 順序ミス（500 に `X-Request-Id` が付かない等）を防げます。
 
 ```python
 from nene2.middleware import setup_middlewares
@@ -24,7 +24,7 @@ setup_middlewares(
 CORS → RequestId → SecurityHeaders → SizeLimit → Throttle → RequestLogging → ErrorHandler
 ```
 
-カスタムミドルウェアが必要な場合のみ、以下の手動登録パターンを使う。
+カスタムミドルウェアが必要な場合のみ、以下の手動登録パターンを使います。
 
 ---
 
@@ -46,7 +46,7 @@ app.add_middleware(RequestIdMiddleware)              # 最外側
 
 ### Starlette の LIFO ルール
 
-`app.add_middleware()` は **後から追加したものが外側**（LIFO）になる。
+`app.add_middleware()` は **後から追加したものが外側**（LIFO）になります。
 
 ```
 add_middleware(A)  →  B(A(Router))
@@ -54,7 +54,7 @@ add_middleware(B)
 ```
 
 リクエストは外側から内側へ（B → A → Router）、
-レスポンスは内側から外側へ（Router → A → B）流れる。
+レスポンスは内側から外側へ（Router → A → B）流れます。
 
 ### ErrorHandler を最外側にすると何が壊れるか
 
@@ -67,13 +67,13 @@ app.add_middleware(ErrorHandlerMiddleware)  # 最外側
 
 ハンドラーが例外を raise したとき:
 
-1. `ErrorHandlerMiddleware.dispatch` が例外を捕捉
+1. `ErrorHandlerMiddleware.dispatch` が例外をキャッチ
 2. `problem_details_response(...)` で **新しい Response を直接 return**
 3. この Response は内側の `RequestId` ミドルウェアを **通過しない**
 4. 結果: **500 エラーに `X-Request-Id` が付かない**
 
 同じ理由で `SecurityHeadersMiddleware` が `ErrorHandlerMiddleware` より内側にあると、
-エラーレスポンスにセキュリティヘッダーが付かない。
+エラーレスポンスにセキュリティヘッダーが付きません。
 
 ### 正しい順序のスタック図
 
@@ -88,7 +88,7 @@ RequestIdMiddleware            ← 全レスポンス（200〜5xx）に X-Reques
 ```
 
 `RequestSizeLimitMiddleware` と `ThrottleMiddleware` は自身で `problem_details_response()` を
-返すため、ErrorHandler の内外に置いても 413/429 の形式は変わらない。
+返すため、ErrorHandler の内外に置いても 413/429 の形式は変わりません。
 ただし `X-Request-Id` が付くかどうかは `RequestIdMiddleware` の位置次第。
 
 ---
@@ -129,7 +129,7 @@ app.add_middleware(RequestIdMiddleware)       # 外側
 **Q: `RequestSizeLimitMiddleware` は ErrorHandler の内外どちらに置くべきか？**
 
 A: 内外どちらでも機能するが、`RequestIdMiddleware` より内側にすることで
-413 レスポンスにも `X-Request-Id` が付く。上記の推奨順序に従えばよい。
+413 レスポンスにも `X-Request-Id` が付きます。上記の推奨順序に従えば十分です。
 
 **Q: カスタムミドルウェアはどこに追加するか？**
 

@@ -13,7 +13,7 @@ Decimal("１.５")   # → Decimal('1.5')
 
 ## 问题：意外输入可能悄然通过
 
-在一个声明了 `price: str = Field(...)` 的金融计算 API 中，如果客户端发送 `"１０００"`，会被当作 `Decimal("１０００")` → `Decimal('1000')` 处理。这本身不是错误，但**当您需要规范化后的输入时**（日志记录、数据库存储等），请在处理前进行 Unicode 规范化。
+在一个声明了 `price: str = Field(...)` 的金融计算 API 中，如果客户端发送 `"１０００"`，会被当作 `Decimal("１０００")` → `Decimal('1000')` 处理。这本身不是错误，但**当你需要规范化后的输入时**（日志记录、数据库存储等），请在处理前进行 Unicode 规范化。
 
 ```python
 import unicodedata
@@ -32,7 +32,7 @@ unicodedata.normalize("NFKC", "１２３")  # → "123"
 unicodedata.normalize("NFKC", "１.５")  # → "1.5"
 ```
 
-## 使用 Pydantic 进行验证
+## 使用 Pydantic 进行校验
 
 建议使用 Pydantic 的 `model_validator` 强制进行输入规范化。
 

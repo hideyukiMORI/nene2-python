@@ -22,7 +22,7 @@ def list_items(pagination: Annotated[PaginationQueryParser, Depends()]) -> JSONR
     result = use_case.execute(pagination.limit, pagination.offset)
 ```
 
-**Legacy (Request-basiert)**:
+**Legacy (requestbasiert)**:
 
 ```python
 from nene2.http import PaginationQueryParser
@@ -96,7 +96,7 @@ tags = query_comma_separated(request, "tags", max_items=10)
 
 ### `RequestScopedContext[T]`
 
-Wertcontainer mit Request-Scope für Dependency Injection (für State mit App-Scope siehe [lifespan-and-app-state](../how-to/lifespan-and-app-state.md)).
+Wert-Container mit Request-Scope für Dependency-Injection (für State mit App-Scope siehe [lifespan-and-app-state](../how-to/lifespan-and-app-state.md)).
 
 ### `PaginationDep`
 
@@ -108,7 +108,7 @@ FastAPI-`Depends()`-Alias für `PaginationQueryParser` — dem manuellen Parsing
 
 ### `UseCaseProtocol[I, O]`
 
-Struktureller Vertrag für synchrone UseCases.
+Struktureller Vertrag für synchrone Use-Cases.
 
 ```python
 from nene2.use_case import UseCaseProtocol
@@ -121,7 +121,7 @@ assert isinstance(MyUseCase(), UseCaseProtocol)
 
 ### `AsyncUseCaseProtocol[I, O]`
 
-Struktureller Vertrag für asynchrone UseCases.
+Struktureller Vertrag für asynchrone Use-Cases.
 
 ```python
 from nene2.use_case import AsyncUseCaseProtocol
@@ -157,7 +157,7 @@ Alle Felder finden Sie in der [Konfigurationsreferenz](configuration.md).
 
 ### `ErrorHandlerMiddleware`
 
-Fängt alle unbehandelten Ausnahmen ab und wandelt sie in Problem-Details-Antworten um. Registrieren Sie Domain-Ausnahme-Handler über `DomainExceptionHandlerProtocol`.
+Fängt alle unbehandelten Ausnahmen ab und wandelt sie in Problem-Details-Antworten um. Registrieren Sie Domänen-Ausnahme-Handler über `DomainExceptionHandlerProtocol`.
 
 ```python
 from starlette.responses import Response
@@ -194,9 +194,9 @@ app.add_middleware(
 |---|---|---|
 | `SecurityHeadersMiddleware` | `nene2.middleware.security_headers` | Sicherheits-Response-Header hinzufügen |
 | `RequestIdMiddleware` | `nene2.middleware.request_id` | `X-Request-ID` generieren / weitergeben |
-| `RequestLoggingMiddleware` | `nene2.middleware.request_logging` | Strukturiertes Anfrage-/Antwort-Logging |
+| `RequestLoggingMiddleware` | `nene2.middleware.request_logging` | Strukturiertes Request-/Response-Logging |
 | `RequestSizeLimitMiddleware` | `nene2.middleware.request_size_limit` | Zu große Request-Bodys ablehnen |
-| `ThrottleMiddleware` | `nene2.middleware.throttle` | Festfenster-Rate-Limiting pro IP |
+| `ThrottleMiddleware` | `nene2.middleware.throttle` | Fixed-Window-Rate-Limiting pro IP |
 
 #### `add_middleware`-Argumente
 
@@ -301,11 +301,11 @@ Strukturelle Verträge für benutzerdefinierte Verifizierer und Aussteller (z. B
 
 ### `TokenVerificationException`
 
-Lösen Sie diese Ausnahme in einem Verifizierer aus, um einen ungültigen Token zu signalisieren. `BearerTokenMiddleware` ordnet sie `401 Unauthorized` zu.
+Lösen Sie diese Ausnahme in einem Verifizierer aus, um ein ungültiges Token zu signalisieren. `BearerTokenMiddleware` ordnet sie `401 Unauthorized` zu.
 
 ### `CompositeAuthMiddleware`
 
-Pfad-Präfix-Regeln für gemischte Auth (z. B. Bearer auf `/api/*`, API-Key auf `/internal/*`).
+Pfad-Präfix-Regeln für gemischte Auth (z. B. Bearer auf `/api/*`, API-Schlüssel auf `/internal/*`).
 
 ```python
 from nene2.auth import CompositeAuthMiddleware, CompositeAuthRule, bearer_check, api_key_check
@@ -353,7 +353,7 @@ executor.write("INSERT INTO notes (title, body) VALUES (:t, :b)", {"t": "t", "b"
 | `INSERT` ohne Auto-PK oder Multi-Row-`INSERT` | `rowcount` — Anzahl der eingefügten Zeilen |
 | `UPDATE` / `DELETE` | `rowcount` — betroffene Zeilen (0, wenn nichts zutraf) |
 
-Verwenden Sie `lastrowid`, um die Entity nach einem einzeiligen INSERT zu rekonstruieren:
+Verwenden Sie `lastrowid`, um die Entität nach einem einzeiligen INSERT zu rekonstruieren:
 
 ```python
 new_id = executor.write("INSERT INTO notes (title) VALUES (:title)", {"title": "Hello"})
@@ -384,7 +384,7 @@ result = mgr.transactional(
 
 #### `transactional()` mit dem Repository-Muster kombinieren
 
-Wenn ein UseCase mehrere Schreibvorgänge atomar ausführen muss, definieren Sie im Repository-Interface `_in_tx`-Varianten, die einen expliziten `executor` entgegennehmen. Der UseCase übergibt den an die Transaktion gebundenen Executor aus dem Callback an jede `_in_tx`-Methode.
+Wenn ein Use-Case mehrere Schreibvorgänge atomar ausführen muss, definieren Sie im Repository-Interface `_in_tx`-Varianten, die einen expliziten `executor` entgegennehmen. Der Use-Case übergibt den an die Transaktion gebundenen Executor aus dem Callback an jede `_in_tx`-Methode.
 
 **Repository-Interface:**
 
@@ -409,7 +409,7 @@ class AccountRepositoryInterface(ABC):
     ) -> None: ...
 ```
 
-**UseCase (Beispiel einer atomaren Überweisung):**
+**Use-Case (Beispiel einer atomaren Überweisung):**
 
 ```python
 from nene2.database import DatabaseQueryExecutorInterface, DatabaseTransactionManagerInterface
@@ -468,7 +468,7 @@ Wird von `DatabaseHealthCheck` oder Repository-Operationen ausgelöst, wenn die 
 
 ### `LocalMcpServer`
 
-Umschließt FastMCP — registriert UseCase-Funktionen als MCP-Tools.
+Umschließt FastMCP — registriert Use-Case-Funktionen als MCP-Tools.
 
 ```python
 from nene2.mcp import LocalMcpServer
@@ -504,7 +504,7 @@ Felder: `status_code: int`, `headers: dict[str, str]`, `body: str` (roher Antwor
 
 Methoden:
 - `is_successful() -> bool` — `True`, wenn `200 ≤ status_code < 300`
-- `request_id() -> str | None` — gibt den Wert des Antwort-Headers `X-Request-ID` oder `None` zurück
+- `request_id() -> str | None` — gibt den Wert des Response-Headers `X-Request-ID` oder `None` zurück
 
 ### `McpHttpClientProtocol`
 

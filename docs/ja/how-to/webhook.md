@@ -1,12 +1,12 @@
-# How-to: Webhook 受信と HMAC-SHA256 署名検証
+# ハウツー: Webhook 受信と HMAC-SHA256 署名検証
 
-GitHub や Stripe などの外部サービスから Webhook を受信し、HMAC-SHA256 署名を検証するパターンを説明する。
+GitHub や Stripe などの外部サービスから Webhook を受信し、HMAC-SHA256 署名を検証するパターンを説明します。
 
 ---
 
 ## 1. 基本パターン（GitHub 方式）
 
-GitHub は `X-Hub-Signature-256: sha256=<hex>` ヘッダーで署名を送る。
+GitHub は `X-Hub-Signature-256: sha256=<hex>` ヘッダーで署名を送ります。
 
 ```python
 from fastapi import FastAPI, Request
@@ -39,7 +39,7 @@ async def github_webhook(request: Request) -> JSONResponse:
 
 ## 2. Stripe 方式（timestamp 付き署名）
 
-Stripe は `Stripe-Signature: t=<timestamp>,v1=<hex>` 形式で送る。タイムスタンプ、ピリオド（`.`）、生のボディを連結したものの HMAC を計算する。
+Stripe は `Stripe-Signature: t=<timestamp>,v1=<hex>` 形式で送ります。タイムスタンプ、ピリオド（`.`）、生のボディを連結したものの HMAC を計算します。
 
 ```python
 import hashlib
@@ -71,8 +71,8 @@ async def stripe_webhook(request: Request) -> JSONResponse:
 
 ## 3. `await request.body()` → `await request.json()` の二重読み取り
 
-署名検証では生バイト（`body()`）が必要だが、その後 JSON としてもパースしたい。
-FastAPI はボディを内部でキャッシュするので、両方呼び出せる。
+署名検証では生バイト（`body()`）が必要ですが、その後 JSON としてもパースしたい場合があります。
+FastAPI はボディを内部でキャッシュするので、両方呼び出せます。
 
 ```python
 @app.post("/webhooks/example")
@@ -83,7 +83,7 @@ async def handler(request: Request) -> JSONResponse:
     return JSONResponse({"size": len(body), "action": payload.get("action")})
 ```
 
-`json.loads(body)` でも動作するが、`await request.json()` の方が Pydantic モデル変換と統一感がある。
+`json.loads(body)` でも動作するが、`await request.json()` の方が Pydantic モデル変換と統一感があります。
 
 ---
 
@@ -101,7 +101,7 @@ verify_hmac_signature(
 ) -> bool
 ```
 
-`hmac.compare_digest()` を使ってタイミング攻撃を防いでいる。署名の比較に `==` を使わないこと。
+`hmac.compare_digest()` を使ってタイミング攻撃を防いでいます。署名の比較に `==` を使わないこと。
 
 ---
 
@@ -113,7 +113,7 @@ verify_hmac_signature(
 | Webhook 署名検証 | リクエストボディ + シークレット | `verify_hmac_signature()` |
 
 Webhook エンドポイントは `BearerTokenMiddleware` の `exclude_paths` に追加し、
-自前の署名検証を行う。Webhook は生のボディに対する署名で認証するため、`BearerTokenMiddleware` は使用できない。
+自前の署名検証を行います。Webhook は生のボディに対する署名で認証するため、`BearerTokenMiddleware` は使用できません。
 
 ```python
 from nene2.auth import BearerTokenMiddleware

@@ -1,8 +1,8 @@
-# How-to: RFC 9457 Problem Details
+# ハウツー: RFC 9457 Problem Details
 
 ## 基本的な使い方
 
-`problem_details_response()` は RFC 9457 準拠の JSON エラーレスポンスを返すファクトリ関数です。
+`problem_details_response()` は RFC 9457 準拠の JSON エラーレスポンスを返すファクトリー関数です。
 
 ```python
 from nene2.http import problem_details_response
@@ -38,7 +38,7 @@ Content-Type は自動で `application/problem+json` になります。
 アプリ起動時に一度だけ `configure_problem_details()` を呼び出します。
 
 ```python
-# app.py などのアプリケーションファクトリ
+# app.py などのアプリケーションファクトリー
 from nene2.http import configure_problem_details
 
 configure_problem_details(base_url="https://api.myapp.com/problems/")

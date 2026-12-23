@@ -1,12 +1,12 @@
 # 操作指南：接收 Webhook 并验证 HMAC-SHA256 签名
 
-接收来自 GitHub 或 Stripe 等外部服务的 Webhook 并验证其 HMAC-SHA256 签名的模式。
+接收来自 GitHub 或 Stripe 等外部服务的 webhook 并验证其 HMAC-SHA256 签名的模式。
 
 ---
 
 ## 1. 基本模式（GitHub 风格）
 
-GitHub 在 `X-Hub-Signature-256: sha256=<hex>` 头部中发送签名。
+GitHub 在 `X-Hub-Signature-256: sha256=<hex>` 请求头中发送签名。
 
 ```python
 from fastapi import FastAPI, Request
@@ -111,7 +111,7 @@ verify_hmac_signature(
 | API 客户端认证 | `Authorization: Bearer <token>` | `BearerTokenMiddleware` |
 | Webhook 签名验证 | 请求体 + 密钥 | `verify_hmac_signature()` |
 
-将 Webhook endpoint 添加到 `BearerTokenMiddleware` 的 `exclude_paths` 中，并自行进行签名验证。因为 Webhook 是通过对原始请求体的签名来认证的，`BearerTokenMiddleware` 无法用于 Webhook endpoint。
+将 webhook 端点添加到 `BearerTokenMiddleware` 的 `exclude_paths` 中，并自行进行签名验证。因为 webhook 是通过对原始请求体的签名来认证的，`BearerTokenMiddleware` 无法用于 webhook 端点。
 
 ```python
 from nene2.auth import BearerTokenMiddleware

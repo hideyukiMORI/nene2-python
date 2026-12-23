@@ -5,7 +5,7 @@
 `example/mcp.py` は Note・Tag・Comment の全 UseCase（15 ツール）を MCP ツールとして公開します。
 Claude Desktop や `claude` CLI から直接 CRUD 操作が可能になります。
 
-## 前提
+## 前提条件
 
 - `uv sync` 完了済み
 - Python 3.12+ 環境

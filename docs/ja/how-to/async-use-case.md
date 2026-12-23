@@ -1,4 +1,4 @@
-# How-to: AsyncUseCase と FastAPI の統合
+# ハウツー: AsyncUseCase と FastAPI の統合
 
 ## AsyncUseCaseProtocol の基本実装
 
@@ -31,7 +31,7 @@ class FetchUserUseCase:
 
 ## FastAPI Depends との統合
 
-ファクトリ関数を `Depends()` に渡すのが標準パターンです。
+ファクトリー関数を `Depends()` に渡すのが標準パターンです。
 
 ```python
 from fastapi import Depends, FastAPI
@@ -134,7 +134,7 @@ async def list_notes() -> JSONResponse:
     return JSONResponse(...)
 ```
 
-**解決策1: `run_in_threadpool` を使ってスレッドプールで実行する**
+**解決策 1: `run_in_threadpool` を使ってスレッドプールで実行する**
 
 ```python
 from nene2.middleware import run_in_threadpool
@@ -145,7 +145,7 @@ async def list_notes() -> JSONResponse:
     return JSONResponse(...)
 ```
 
-**解決策2: `def`（同期）ハンドラーを使う**
+**解決策 2: `def`（同期）ハンドラーを使う**
 
 同期 DB を使う場合は、ハンドラーを `async def` にしないでください。`def` ハンドラーは FastAPI が自動的にスレッドプールで実行します。
 
@@ -157,6 +157,6 @@ def list_notes() -> JSONResponse:
     return JSONResponse(...)
 ```
 
-**解決策3: SQLAlchemy async API に移行する**
+**解決策 3: SQLAlchemy async API に移行する**
 
 長期的には SQLAlchemy の async API（`AsyncSession`）への移行を検討してください。

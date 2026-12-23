@@ -156,7 +156,7 @@ def _build_repository(cfg: AppSettings) -> BookRepositoryInterface:
         executor = SqlAlchemyQueryExecutor(engine)
         ensure_schema(executor)          # crée la table au premier démarrage
         return SqlAlchemyBookRepository(executor)
-    return InMemoryBookRepository()      # fallback pour les tests / dev local
+    return InMemoryBookRepository()      # repli pour les tests / dev local
 ```
 
 > Encapsulez la branche if/else dans une fonction helper comme `_build_repository()` qui
@@ -219,10 +219,10 @@ depuis `nene2.database`.
 
 SQLite stocke `CURRENT_TIMESTAMP` comme une **chaîne brute** (`"2026-05-20 12:34:56"`),
 pas comme un objet Python `datetime`. `datetime.fromisoformat()` analyse la chaîne mais retourne
-un datetime **naïf** (sans fuseau horaire), donc la réponse JSON expose un timestamp ambigu.
+un datetime **naïf** (sans fuseau horaire), donc la réponse JSON expose un horodatage ambigu.
 `parse_db_datetime()` gère les trois cas de manière transparente :
 
-| Driver | Valeur brute | Après `parse_db_datetime()` |
+| Pilote | Valeur brute | Après `parse_db_datetime()` |
 |---|---|---|
 | SQLite | `"2026-05-20 12:34:56"` (str) | `datetime(…, tzinfo=UTC)` |
 | MySQL/PostgreSQL | objet `datetime` naïf | `datetime(…, tzinfo=UTC)` |
@@ -277,7 +277,7 @@ class SqlAlchemyPostRepository(PostRepositoryInterface):
 
 ### Repository InMemory avec datetime
 
-Le `InMemoryXxxRepository` doit générer le timestamp en Python :
+Le `InMemoryXxxRepository` doit générer l'horodatage en Python :
 
 ```python
 from datetime import datetime, timezone
@@ -309,7 +309,7 @@ def _post_dict(post: Post) -> dict[str, object]:
 
 ## 5. Ressources imbriquées — validation de l'appartenance dans DELETE
 
-Quand une ressource est imbriquée sous un parent (p. ex. `DELETE /posts/{post_id}/comments/{comment_id}`),
+Quand une ressource est imbriquée sous un parent (ex. `DELETE /posts/{post_id}/comments/{comment_id}`),
 validez toujours que l'enfant appartient au parent dans le UseCase, pas seulement dans la base de données.
 
 ### Incorrect — ignore `post_id`
@@ -346,7 +346,7 @@ async def delete_comment(post_id: int, comment_id: int) -> None:
     delete_use_case.execute(DeleteCommentInput(post_id, comment_id))
 ```
 
-> Le même schéma s'applique à GET et PUT sur les ressources imbriquées :
+> Le même pattern s'applique à GET et PUT sur les ressources imbriquées :
 > passez toujours `post_id` au UseCase et vérifiez `comment.post_id == input_.post_id`.
 
 ---
@@ -515,7 +515,7 @@ class InMemoryTransactionManager(DatabaseTransactionManagerInterface):
 
 ## 8. Utiliser MySQL 8
 
-### Packages requis
+### Paquets requis
 
 MySQL 8 utilise l'authentification `caching_sha2_password` par défaut.
 Installez **à la fois** `pymysql` et `cryptography` — sans `cryptography`, la connexion échoue avec

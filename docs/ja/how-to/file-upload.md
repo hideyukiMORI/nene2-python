@@ -1,6 +1,6 @@
-# How-to: ファイルアップロード
+# ハウツー: ファイルアップロード
 
-FastAPI の `UploadFile` を使ったファイルアップロードパターンを説明する。
+FastAPI の `UploadFile` を使ったファイルアップロードパターンを説明します。
 
 ---
 
@@ -22,13 +22,13 @@ async def upload_file(file: UploadFile) -> JSONResponse:
     }, status_code=201)
 ```
 
-**`await file.read()` には `async def` が必要**。`def`（同期）ハンドラーでは使えない。
+**`await file.read()` には `async def` が必要**。`def`（同期）ハンドラーでは使えません。
 
 ---
 
-## 2. コンテントタイプの検証
+## 2. コンテンツタイプの検証
 
-FastAPI は `content_type` を自動検証しない。手動でチェックする。
+FastAPI は `content_type` を自動検証しません。手動でチェックします。
 
 ```python
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
@@ -50,7 +50,7 @@ async def upload_image(file: UploadFile) -> JSONResponse:
 
 ## 3. マジックバイト（ファイルシグネチャ）による検証
 
-Content-Type ヘッダーは偽装できる。ファイルの先頭バイト（マジックバイト）でファイル形式を確認する。
+Content-Type ヘッダーは偽装できます。ファイルの先頭バイト（マジックバイト）でファイル形式を確認します。
 
 ```python
 MAGIC_BYTES: dict[bytes, str] = {
@@ -85,7 +85,7 @@ async def upload_image_secure(file: UploadFile) -> JSONResponse:
 
 ## 4. ファイルサイズ制限
 
-`setup_middlewares()` の `max_request_bytes` パラメーターで全リクエストのサイズを制限できる。
+`setup_middlewares()` の `max_request_bytes` パラメーターで全リクエストのサイズを制限できます。
 
 ```python
 setup_middlewares(app, max_request_bytes=10 * 1024 * 1024)  # 10 MB
@@ -125,13 +125,13 @@ def test_upload_image() -> None:
     assert r.status_code == 201
 ```
 
-`files=` パラメーターで `(filename, fileobj, content_type)` のタプルを渡す。
+`files=` パラメーターで `(filename, fileobj, content_type)` のタプルを渡します。
 
 ---
 
 ## 注意: `max_request_bytes` のパラメーター名
 
-`setup_middlewares()` のパラメーター名は `max_request_bytes`（バイト数）。`max_request_size` は存在しない。
+`setup_middlewares()` のパラメーター名は `max_request_bytes`（バイト数）。`max_request_size` は存在しません。
 
 ```python
 # ✅ 正しい

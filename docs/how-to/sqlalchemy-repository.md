@@ -42,7 +42,7 @@ def ensure_schema(executor: DatabaseQueryExecutorInterface) -> None:
 ### Row-to-entity helper
 
 `fetch_one` / `fetch_all` return `dict[str, Any]`.
-Use a private static method to centralise the mapping and keep each query method lean.
+Use a private static method to centralize the mapping and keep each query method lean.
 
 ```python
 from typing import Any
@@ -288,7 +288,7 @@ def save(self, title: str, body: str) -> Post:
     return post
 ```
 
-### JSON serialisation
+### JSON serialization
 
 `datetime.isoformat()` on a UTC-aware datetime produces `"2026-05-20T12:34:56+00:00"`.
 Return it as a string in the response dict:

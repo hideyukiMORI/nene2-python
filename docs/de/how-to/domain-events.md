@@ -1,6 +1,6 @@
-# How-to: Domain-Event-Muster
+# How-to: Domänen-Event-Muster
 
-Ein Muster, um die Nebeneffekte, die auf einen UseCase folgen (E-Mail-Versand, Logging, Benachrichtigungen), mithilfe von Domain-Events und BackgroundTasks auszulagern.
+Ein Muster, um die Nebeneffekte, die auf einen Use-Case folgen (E-Mail-Versand, Logging, Benachrichtigungen), mithilfe von Domänen-Events und BackgroundTasks auszulagern.
 
 ---
 
@@ -25,9 +25,9 @@ def create_user(body: CreateUserBody, background_tasks: BackgroundTasks) -> JSON
 
 ---
 
-## 2. EventBus-Muster: Domain-Events aus dem UseCase veröffentlichen
+## 2. EventBus-Muster: Domänen-Events aus dem Use-Case veröffentlichen
 
-Ein Muster, bei dem der UseCase Events veröffentlicht und Handler diese abonnieren. Der UseCase weiß nichts von HTTP (keine BackgroundTasks).
+Ein Muster, bei dem der Use-Case Events veröffentlicht und Handler diese abonnieren. Der Use-Case weiß nichts von HTTP (keine BackgroundTasks).
 
 ```python
 from dataclasses import dataclass
@@ -55,7 +55,7 @@ class EventBus:
 
 event_bus = EventBus()
 
-# UseCase: HTTP-unabhängig
+# Use-Case: HTTP-unabhängig
 class CreateUserUseCase:
     def __init__(self, event_bus: EventBus) -> None:
         self._event_bus = event_bus
@@ -85,7 +85,7 @@ def create_user(
     background_tasks: BackgroundTasks,
     use_case: CreateUserUseCase = Depends(get_create_user_use_case),
 ) -> JSONResponse:
-    # Der UseCase veröffentlicht das Event synchron (stellt es in den EventBus)
+    # Der Use-Case veröffentlicht das Event synchron (stellt es in den EventBus)
     user = use_case.execute(body.name, body.email)
     # Event-Handler nach der Antwort über BackgroundTasks ausführen
     for handler_call in collected_events:
@@ -113,10 +113,10 @@ assert executed[0].email == "alice@example.com"
 
 ---
 
-## Vorbehalte
+## Einschränkungen
 
 - `EventBus` neigt dazu, eine modulweite globale Variable zu werden. Wenn sich Handler über mehrere Tests hinweg ansammeln, setzen Sie ihn mit einem `autouse`-Fixture zurück.
-- Beim Veröffentlichen von Events innerhalb eines UseCase übergeben Sie `EventBus` als Konstruktor-Argument (Constructor Injection) — vermeiden Sie eine globale Referenz.
+- Beim Veröffentlichen von Events innerhalb eines Use-Case übergeben Sie `EventBus` als Konstruktor-Argument (Constructor-Injection) — vermeiden Sie eine globale Referenz.
 
 ---
 
