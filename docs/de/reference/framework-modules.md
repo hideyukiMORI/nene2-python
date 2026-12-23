@@ -350,8 +350,10 @@ executor.write("INSERT INTO notes (title, body) VALUES (:t, :b)", {"t": "t", "b"
 | Operation | Rückgabewert |
 |---|---|
 | `INSERT` mit `AUTOINCREMENT` / `SERIAL` | `lastrowid` — der Primärschlüssel der neuen Zeile (immer > 0) |
-| `INSERT` ohne Auto-PK oder Multi-Row-`INSERT` | `rowcount` — Anzahl der eingefügten Zeilen |
+| `INSERT` ohne Auto-PK oder Multi-Row-`INSERT` | Treiberabhängig — verlassen Sie sich nicht darauf |
 | `UPDATE` / `DELETE` | `rowcount` — betroffene Zeilen (0, wenn nichts zutraf) |
+
+Bei einem Multi-Row-`INSERT` gibt SQLite die zuletzt erzeugte ID zurück, MySQL die erste. Um eingefügte Zeilen zu zählen, führen Sie eine eigene Abfrage aus, statt den Rückgabewert zu verwenden.
 
 Verwenden Sie `lastrowid`, um die Entität nach einem einzeiligen INSERT zu rekonstruieren:
 

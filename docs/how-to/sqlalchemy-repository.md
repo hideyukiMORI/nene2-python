@@ -204,7 +204,7 @@ if affected == 0:
 
 > `lastrowid` is guaranteed to be a positive `int` for single-row INSERTs on SQLite,
 > MySQL, and PostgreSQL. It is not a reliable row ID for multi-row INSERTs or when the table has no
-> `AUTOINCREMENT` / `SERIAL` column — avoid those patterns if you need the ID back.
+> `AUTOINCREMENT` / `SERIAL` column — avoid those patterns if you need the ID back. On PostgreSQL, which exposes no `lastrowid`, the value comes from `lastval()`.
 
 ---
 

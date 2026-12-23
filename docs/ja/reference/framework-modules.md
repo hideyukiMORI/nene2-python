@@ -354,8 +354,10 @@ executor.write("INSERT INTO notes (title, body) VALUES (:t, :b)", {"t": "t", "b"
 | 操作 | 戻り値 |
 |---|---|
 | `AUTOINCREMENT` / `SERIAL` 付き `INSERT` | `lastrowid` — 新規行の主キー（常に > 0） |
-| 自動採番の主キーがない `INSERT`、または複数行の `INSERT` | `rowcount` — 挿入行数 |
+| 自動採番の主キーがない `INSERT`、または複数行の `INSERT` | ドライバーによって異なります。この値に頼らないでください |
 | `UPDATE` / `DELETE` | `rowcount` — 影響行数（0 は該当なし） |
+
+複数行の `INSERT` では、SQLite は最後に生成された ID を、MySQL は最初に生成された ID を返します。挿入した行数を数えるには、戻り値を使わず、別のクエリを実行してください。
 
 単一行の INSERT 後にエンティティを再構築するには、`lastrowid` を使います:
 

@@ -205,7 +205,7 @@ if affected == 0:
 
 > SQLite、MySQL、PostgreSQL では、単一行の INSERT の `lastrowid` は必ず正の `int` になります。
 > 複数行の INSERT や、テーブルに `AUTOINCREMENT` / `SERIAL` カラムがない場合は、
-> 行 ID として信頼できません。ID が必要な場合は、こうしたパターンを避けてください。
+> 行 ID として信頼できません。ID が必要な場合は、こうしたパターンを避けてください。PostgreSQL は `lastrowid` を公開しないため、値は `lastval()` から取得します。
 
 ---
 

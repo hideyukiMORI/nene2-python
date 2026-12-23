@@ -205,7 +205,7 @@ if affected == 0:
 
 > `lastrowid` est toujours un `int` positif pour les INSERT d'une seule ligne sur SQLite,
 > MySQL et PostgreSQL. Ce n'est pas un ID de ligne fiable pour les INSERT multi-lignes ou quand la table n'a pas de
-> colonne `AUTOINCREMENT` / `SERIAL` — évitez ces cas si vous avez besoin de l'ID en retour.
+> colonne `AUTOINCREMENT` / `SERIAL` — évitez ces cas si vous avez besoin de l'ID en retour. Sur PostgreSQL, qui n'expose pas `lastrowid`, la valeur provient de `lastval()`.
 
 ---
 

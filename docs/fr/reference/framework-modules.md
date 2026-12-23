@@ -364,8 +364,10 @@ executor.write("INSERT INTO notes (title, body) VALUES (:t, :b)", {"t": "t", "b"
 | Opération | Valeur de retour |
 |---|---|
 | `INSERT` avec `AUTOINCREMENT` / `SERIAL` | `lastrowid` — la clé primaire de la nouvelle ligne (toujours > 0) |
-| `INSERT` sans auto-PK, ou `INSERT` multi-lignes | `rowcount` — nombre de lignes insérées |
+| `INSERT` sans auto-PK, ou `INSERT` multi-lignes | Dépend du pilote — ne vous y fiez pas |
 | `UPDATE` / `DELETE` | `rowcount` — lignes affectées (0 si rien ne correspondait) |
+
+Pour un `INSERT` multi-lignes, SQLite renvoie le dernier ID généré et MySQL le premier. Pour compter les lignes insérées, exécutez une requête séparée au lieu d'utiliser la valeur de retour.
 
 Utilisez `lastrowid` pour reconstruire l'entité après un INSERT d'une seule ligne :
 
