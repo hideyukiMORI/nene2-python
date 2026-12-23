@@ -22,7 +22,7 @@ BEARER_TOKENS=["token1","token2","token3"]
 ### Example
 
 ```bash
-curl -H "Authorization: Bearer token1" http://localhost:8080/notes
+curl -H "Authorization: Bearer token1" http://localhost:8080/examples/notes
 ```
 
 ## API Key
@@ -42,7 +42,7 @@ API_KEYS=["key1","key2"]
 ### Example
 
 ```bash
-curl -H "X-Api-Key: key1" http://localhost:8080/notes
+curl -H "X-Api-Key: key1" http://localhost:8080/examples/notes
 ```
 
 ## Using both at once (AND condition)
@@ -132,17 +132,18 @@ Pass your verifier directly to `BearerTokenMiddleware`.
 
 Use `LocalTokenVerifier.from_env()` to avoid writing the split-and-strip boilerplate every time. It reads a comma-separated list, not the JSON array that `AppSettings` expects:
 
-```dotenv
-# .env
-BEARER_TOKENS=token-a,token-b,token-c
+```bash
+export API_TOKENS=token-a,token-b,token-c
 ```
+
+`from_env()` reads the process environment only; it does not load `.env`. Use a different variable name from `BEARER_TOKENS`, because `AppSettings` expects that one to be a JSON array.
 
 ```python
 from nene2.auth import BearerTokenMiddleware, LocalTokenVerifier
 
 app.add_middleware(
     BearerTokenMiddleware,
-    verifier=LocalTokenVerifier.from_env("BEARER_TOKENS"),
+    verifier=LocalTokenVerifier.from_env("API_TOKENS"),
 )
 ```
 
@@ -155,7 +156,7 @@ Use `exclude_paths` to bypass auth for health checks and API docs:
 ```python
 app.add_middleware(
     BearerTokenMiddleware,
-    verifier=LocalTokenVerifier.from_env("BEARER_TOKENS"),
+    verifier=LocalTokenVerifier.from_env("API_TOKENS"),
     exclude_paths=["/docs", "/openapi.json", "/redoc", "/health"],
 )
 ```

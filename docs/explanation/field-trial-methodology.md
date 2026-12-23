@@ -10,7 +10,7 @@ changed over time**, and **what counts as "done"**. For the mechanical process
 ## Why the FT loop exists
 
 A Field Trial implements a real workload on top of nene2-python in an **isolated
-sandbox** (`/home/xi/docker/nene2-python-FT/ftNNN-*/`), runs the full check suite,
+sandbox** (a separate `nene2-python-FT/ftNNN-*/` directory outside this repository), runs the full check suite,
 and records the friction points that an implementer actually hits. The goal is to
 let documentation and design grow from observation rather than speculation:
 

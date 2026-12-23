@@ -6,7 +6,7 @@ Dieses Dokument erläutert **warum** die Field-Trial-Schleife (FT) existiert, **
 
 ## Warum die FT-Schleife existiert
 
-Ein Field Trial implementiert eine echte Arbeitslast auf Basis von nene2-python in einer **isolierten Sandbox** (`/home/xi/docker/nene2-python-FT/ftNNN-*/`), führt die vollständige Prüfsuite aus und dokumentiert die Reibungspunkte, auf die ein Implementierer tatsächlich stößt. Das Ziel ist es, Dokumentation und Design aus der Beobachtung heraus wachsen zu lassen, statt aus Spekulation:
+Ein Field Trial implementiert eine echte Arbeitslast auf Basis von nene2-python in einer **isolierten Sandbox** (einem separaten Verzeichnis `nene2-python-FT/ftNNN-*/` außerhalb dieses Repositorys), führt die vollständige Prüfsuite aus und dokumentiert die Reibungspunkte, auf die ein Implementierer tatsächlich stößt. Das Ziel ist es, Dokumentation und Design aus der Beobachtung heraus wachsen zu lassen, statt aus Spekulation:
 
 - den Nachweis erbringen, dass die Framework-API über verschiedene Domänen hinweg **stabil und ergonomisch** ist;
 - **Reibungspunkte** (`F-1`, `F-2`, …) als konkrete, behebbare Beobachtungen aufdecken;

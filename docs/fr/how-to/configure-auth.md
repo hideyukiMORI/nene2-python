@@ -23,7 +23,7 @@ BEARER_TOKENS=["token1","token2","token3"]
 ### Exemple
 
 ```bash
-curl -H "Authorization: Bearer token1" http://localhost:8080/notes
+curl -H "Authorization: Bearer token1" http://localhost:8080/examples/notes
 ```
 
 ## Clé d'API
@@ -43,7 +43,7 @@ API_KEYS=["key1","key2"]
 ### Exemple
 
 ```bash
-curl -H "X-Api-Key: key1" http://localhost:8080/notes
+curl -H "X-Api-Key: key1" http://localhost:8080/examples/notes
 ```
 
 ## Utiliser les deux simultanément (condition ET)
@@ -136,17 +136,18 @@ Passez votre vérificateur directement à `BearerTokenMiddleware`.
 
 Utilisez `LocalTokenVerifier.from_env()` pour éviter d'écrire à chaque fois le même code de découpage et de nettoyage. Il lit une liste séparée par des virgules, et non le tableau JSON attendu par `AppSettings` :
 
-```dotenv
-# .env
-BEARER_TOKENS=token-a,token-b,token-c
+```bash
+export API_TOKENS=token-a,token-b,token-c
 ```
+
+`from_env()` lit uniquement l'environnement du processus ; il ne charge pas `.env`. Utilisez un autre nom de variable que `BEARER_TOKENS`, car `AppSettings` attend pour celle-ci un tableau JSON.
 
 ```python
 from nene2.auth import BearerTokenMiddleware, LocalTokenVerifier
 
 app.add_middleware(
     BearerTokenMiddleware,
-    verifier=LocalTokenVerifier.from_env("BEARER_TOKENS"),
+    verifier=LocalTokenVerifier.from_env("API_TOKENS"),
 )
 ```
 
@@ -159,7 +160,7 @@ Utilisez `exclude_paths` pour dispenser d'authentification les health checks et 
 ```python
 app.add_middleware(
     BearerTokenMiddleware,
-    verifier=LocalTokenVerifier.from_env("BEARER_TOKENS"),
+    verifier=LocalTokenVerifier.from_env("API_TOKENS"),
     exclude_paths=["/docs", "/openapi.json", "/redoc", "/health"],
 )
 ```
