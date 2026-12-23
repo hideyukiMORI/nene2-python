@@ -10,7 +10,7 @@ a évolué au fil du temps**, et **ce qui constitue « terminé »**. Pour le pr
 ## Pourquoi la boucle FT existe
 
 Un Field Trial implémente une charge de travail réelle sur nene2-python dans un **bac à sable
-isolé** (`/home/xi/docker/nene2-python-FT/ftNNN-*/`), exécute la suite de vérifications
+isolé** (un répertoire `nene2-python-FT/ftNNN-*/` distinct, en dehors de ce dépôt), exécute la suite de vérifications
 complète, et enregistre les points de friction que rencontre réellement un implémenteur.
 L'objectif est de laisser la documentation et la conception évoluer à partir d'observations
 plutôt que de spéculations :

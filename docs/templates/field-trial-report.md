@@ -14,7 +14,7 @@
 
 ## 実装したサンプルアプリ
 
-**場所**: `/home/xi/docker/nene2-python-FT/ftNNN-テーマ名/`
+**場所**: `nene2-python-FT/ftNNN-テーマ名/`
 
 ### 主要機能
 

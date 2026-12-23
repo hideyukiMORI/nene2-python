@@ -22,7 +22,7 @@ BEARER_TOKENS=["token1","token2","token3"]
 ### 示例
 
 ```bash
-curl -H "Authorization: Bearer token1" http://localhost:8080/notes
+curl -H "Authorization: Bearer token1" http://localhost:8080/examples/notes
 ```
 
 ## API Key
@@ -42,7 +42,7 @@ API_KEYS=["key1","key2"]
 ### 示例
 
 ```bash
-curl -H "X-Api-Key: key1" http://localhost:8080/notes
+curl -H "X-Api-Key: key1" http://localhost:8080/examples/notes
 ```
 
 ## 同时使用两种方式（AND 条件）
@@ -132,17 +132,18 @@ class JwtTokenVerifier:
 
 使用 `LocalTokenVerifier.from_env()` 避免每次手写拆分和去空格的样板代码。它读取以逗号分隔的列表，而不是 `AppSettings` 所要求的 JSON 数组：
 
-```dotenv
-# .env
-BEARER_TOKENS=token-a,token-b,token-c
+```bash
+export API_TOKENS=token-a,token-b,token-c
 ```
+
+`from_env()` 只读取进程的环境变量，不会加载 `.env`。请使用不同于 `BEARER_TOKENS` 的变量名，因为 `AppSettings` 要求该变量是 JSON 数组。
 
 ```python
 from nene2.auth import BearerTokenMiddleware, LocalTokenVerifier
 
 app.add_middleware(
     BearerTokenMiddleware,
-    verifier=LocalTokenVerifier.from_env("BEARER_TOKENS"),
+    verifier=LocalTokenVerifier.from_env("API_TOKENS"),
 )
 ```
 
@@ -155,7 +156,7 @@ app.add_middleware(
 ```python
 app.add_middleware(
     BearerTokenMiddleware,
-    verifier=LocalTokenVerifier.from_env("BEARER_TOKENS"),
+    verifier=LocalTokenVerifier.from_env("API_TOKENS"),
     exclude_paths=["/docs", "/openapi.json", "/redoc", "/health"],
 )
 ```

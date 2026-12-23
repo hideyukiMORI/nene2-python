@@ -40,7 +40,7 @@ Reach feature parity with the PHP version of NENE2, then build on it with a fram
 - ~~[#539](https://github.com/hideyukiMORI/nene2-python/issues/539) Unify `response_model` across handlers~~ — ✅ Resolved in v1.8.161
 - ~~[#540](https://github.com/hideyukiMORI/nene2-python/issues/540) Document the purpose and end point of the FT loop~~ — ✅ [field-trial-methodology.md](explanation/field-trial-methodology.md)
 - ~~[#747](https://github.com/hideyukiMORI/nene2-python/issues/747) Integration tests against real PostgreSQL / MySQL databases~~ — ✅ v1.8.164. Verified with CI service containers. Found and fixed an ID generation bug caused by psycopg2 not supporting lastrowid. [Procedure](how-to/run-integration-tests.md)
-- Concurrency how-to — [concurrency-patterns.md](how-to/concurrency-patterns.md) (findings from FT188–192)
+- ~~Concurrency how-to~~ — ✅ [concurrency-patterns.md](how-to/concurrency-patterns.md) (findings from FT188–192)
 - WebSocket support (under consideration)
 - Transitive PyJWT CVE (PYSEC-2025-183, via mcp) — ignored in CI, awaiting a fix
 
@@ -135,7 +135,7 @@ Tracking the PHP version and strengthening Python-specific features:
 - [x] PyPI publishing (#541) — flow up and running, **v1.8.163 published** (`pip install nene2-python`). [Procedure](how-to/release-and-publish.md)
 - [x] Integration tests against real PostgreSQL / MySQL databases (CI Docker service job, #747, v1.8.164) — [Procedure](how-to/run-integration-tests.md)
 - [ ] Consider WebSocket support
-- [ ] Concurrency how-to guide (comparison of threading / asyncio / concurrent.futures and guidance on choosing)
+- [x] Concurrency how-to guide (comparison of threading / asyncio / concurrent.futures and guidance on choosing) — [concurrency-patterns.md](how-to/concurrency-patterns.md)
 
 ---
 

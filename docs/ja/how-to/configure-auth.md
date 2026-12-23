@@ -23,7 +23,7 @@ BEARER_TOKENS=["token1","token2","token3"]
 ### curl での利用
 
 ```bash
-curl -H "Authorization: Bearer token1" http://localhost:8080/notes
+curl -H "Authorization: Bearer token1" http://localhost:8080/examples/notes
 ```
 
 ## API Key 認証
@@ -43,7 +43,7 @@ API_KEYS=["key1","key2"]
 ### curl での利用
 
 ```bash
-curl -H "X-Api-Key: key1" http://localhost:8080/notes
+curl -H "X-Api-Key: key1" http://localhost:8080/examples/notes
 ```
 
 ## 両方を有効化する場合
@@ -134,17 +134,18 @@ class JwtTokenVerifier:
 
 `LocalTokenVerifier.from_env()` を使うと、分割と空白除去の定型コードを毎回書かずに済みます。読み込むのはカンマ区切りのリストで、`AppSettings` が期待する JSON 配列ではありません:
 
-```dotenv
-# .env
-BEARER_TOKENS=token-a,token-b,token-c
+```bash
+export API_TOKENS=token-a,token-b,token-c
 ```
+
+`from_env()` が読むのはプロセスの環境変数だけで、`.env` は読み込みません。`AppSettings` は `BEARER_TOKENS` が JSON 配列であることを期待するため、それとは別の変数名を使ってください。
 
 ```python
 from nene2.auth import BearerTokenMiddleware, LocalTokenVerifier
 
 app.add_middleware(
     BearerTokenMiddleware,
-    verifier=LocalTokenVerifier.from_env("BEARER_TOKENS"),
+    verifier=LocalTokenVerifier.from_env("API_TOKENS"),
 )
 ```
 
@@ -157,7 +158,7 @@ app.add_middleware(
 ```python
 app.add_middleware(
     BearerTokenMiddleware,
-    verifier=LocalTokenVerifier.from_env("BEARER_TOKENS"),
+    verifier=LocalTokenVerifier.from_env("API_TOKENS"),
     exclude_paths=["/docs", "/openapi.json", "/redoc", "/health"],
 )
 ```
