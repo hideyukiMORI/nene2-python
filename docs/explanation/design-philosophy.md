@@ -20,7 +20,7 @@ Explicit directory structure, small classes (â‰¤ 150 lines), typed boundaries â€
 
 Security is a design constraint, not an afterthought:
 - All HTTP inputs validated by Pydantic at the boundary
-- Parameterised queries only (SQL injection prevention)
+- Parameterized queries only (SQL injection prevention)
 - `secrets.compare_digest` for timing-safe token comparison
 - Security headers applied by middleware on every response
 

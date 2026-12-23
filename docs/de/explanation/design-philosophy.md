@@ -4,13 +4,13 @@
 
 nene2-python folgt derselben Designphilosophie wie PHP NENE2.
 
-### API First
+### API-First
 
 Der JSON-API-Vertrag und das OpenAPI-Schema werden vor dem Datenbankschema definiert. Verwenden Sie `uv run python src/scripts/export_openapi.py`, um jederzeit eine statische `openapi.yaml` zu exportieren.
 
 ### Dünne HTTP-Schicht
 
-HTTP-Handler enthalten keine Geschäftslogik. Die Regel lautet: **parse → use-case → response** — drei Schritte, nicht mehr. Domänenregeln gehören in die UseCases.
+HTTP-Handler enthalten keine Geschäftslogik. Die Regel lautet: **parse → use-case → response** — drei Schritte, nicht mehr. Domänenregeln gehören in die Use-Cases.
 
 ### AI-lesbar
 
@@ -22,11 +22,11 @@ Sicherheit ist eine Designanforderung und wird nicht erst nachträglich berücks
 - Alle HTTP-Eingaben werden an der Grenze durch Pydantic validiert
 - Ausschließlich parametrisierte Abfragen (SQL-Injection-Schutz)
 - `secrets.compare_digest` für zeitkonstanten Token-Vergleich
-- Sicherheitsheader werden per Middleware bei jeder Antwort gesetzt
+- Sicherheits-Header werden per Middleware bei jeder Antwort gesetzt
 
 ### LLM Delivery Ready
 
-Da UseCases unabhängig von HTTP und Datenbank sind, können sie direkt als MCP-Tools registriert werden. `src/example/mcp.py` belegt dies — 15 Tools, keinerlei zusätzliche Verdrahtung. Siehe [Ein UseCase, zwei Oberflächen (HTTP + MCP)](one-usecase-two-surfaces.md) für die Gegenüberstellung des Codes und den Paritätstest, der dies absichert.
+Da Use-Cases unabhängig von HTTP und Datenbank sind, können sie direkt als MCP-Tools registriert werden. `src/example/mcp.py` belegt dies — 15 Tools, keinerlei zusätzliche Verdrahtung. Siehe [Ein Use-Case, zwei Oberflächen (HTTP + MCP)](one-usecase-two-surfaces.md) für die Gegenüberstellung des Codes und den Paritätstest, der dies absichert.
 
 ---
 
@@ -63,6 +63,6 @@ Einzelne Designentscheidungen sind in Architecture Decision Records festgehalten
 - [ADR-0003: Security First](../adr/0003-security-first.md)
 - [ADR-0004: AI-First Design](../adr/0004-ai-first-design.md)
 - [ADR-0005: Logging](../adr/0005-logging.md)
-- [ADR-0006: Rate Limiting](../adr/0006-rate-limiting.md)
+- [ADR-0006: Rate-Limiting](../adr/0006-rate-limiting.md)
 - [ADR-0009: MCP Design](../adr/0009-mcp-design.md)
 - [ADR-0010: AsyncUseCase Pattern](../adr/0010-async-use-case.md)

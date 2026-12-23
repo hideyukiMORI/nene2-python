@@ -1,6 +1,6 @@
-# 实现 SQLAlchemy Repository
+# 实现 SQLAlchemy 仓储
 
-本指南展示如何使用 `SqlAlchemyQueryExecutor` 编写 `SqlAlchemyXxxRepository`，实现原生 SQL 持久化 — 无 ORM，无魔法。
+本指南展示如何使用 `SqlAlchemyQueryExecutor` 编写 `SqlAlchemyXxxRepository`，实现原生 SQL 持久化——无 ORM，无魔法。
 
 ## 前提条件
 
@@ -32,7 +32,7 @@ def ensure_schema(executor: DatabaseQueryExecutorInterface) -> None:
     )
 ```
 
-> 将 `ensure_schema()` 放在 `sqlalchemy_repository.py` 中（而非单独的 `schema.py`），使 schema 定义与拥有该表的 repository 放在一起。对于多领域应用，不要使用共享的 schema 文件，而是让每个领域各自保留一个 `ensure_schema()`，并在 `create_app()` 中逐一调用。
+> 将 `ensure_schema()` 放在 `sqlalchemy_repository.py` 中（而非单独的 `schema.py`），使 schema 定义与拥有该表的仓储放在一起。对于多领域应用，不要使用共享的 schema 文件，而是让每个领域各自保留一个 `ensure_schema()`，并在 `create_app()` 中逐一调用。
 
 ### 行到实体的转换辅助方法
 
@@ -148,7 +148,7 @@ def _build_repository(cfg: AppSettings) -> BookRepositoryInterface:
     return InMemoryBookRepository()      # 测试/本地开发时的回退
 ```
 
-> 将 if/else 分支封装在返回接口类型的辅助函数（如 `_build_repository()`）中。这比在 `create_app()` 中先声明 `repo: BookRepositoryInterface` 再 if/else 更清晰 — 两种方式都满足 `mypy --strict`，但辅助函数让 `create_app()` 更易读。如果更倾向于内联分支，请先声明 `repo: BookRepositoryInterface`，再在各分支中赋值。
+> 将 if/else 分支封装在返回接口类型的辅助函数（如 `_build_repository()`）中。这比在 `create_app()` 中先声明 `repo: BookRepositoryInterface` 再 if/else 更清晰——两种方式都满足 `mypy --strict`，但辅助函数让 `create_app()` 更易读。如果更倾向于内联分支，请先声明 `repo: BookRepositoryInterface`，再在各分支中赋值。
 
 > 内存 SQLite（`DB_NAME=:memory:`）必须使用 `StaticPool`，防止 SQLAlchemy 打开多个连接（每个连接都会看到空数据库）。基于文件的 SQLite 和其他适配器不需要。
 
@@ -160,8 +160,8 @@ def _build_repository(cfg: AppSettings) -> BookRepositoryInterface:
 
 | 操作 | 返回值 |
 |---|---|
-| `INSERT` | `lastrowid` — 新行自动生成的整型主键 |
-| `UPDATE` / `DELETE` | `rowcount` — 受影响的行数（未匹配时为 0） |
+| `INSERT` | `lastrowid`——新行自动生成的整型主键 |
+| `UPDATE` / `DELETE` | `rowcount`——受影响的行数（未匹配时为 0） |
 
 使用 `lastrowid` 在 INSERT 后重建实体：
 
@@ -178,7 +178,7 @@ if affected == 0:
     raise BookNotFoundException(book_id)
 ```
 
-> 对于 SQLite、MySQL、PostgreSQL 上的单行 INSERT，`lastrowid` 保证是正整数。多行 INSERT 或无 `AUTOINCREMENT` / `SERIAL` 列时，它不是可靠的行 ID — 如需取回 ID，请避免这些用法。
+> 对于 SQLite、MySQL、PostgreSQL 上的单行 INSERT，`lastrowid` 保证是正整数。多行 INSERT 或无 `AUTOINCREMENT` / `SERIAL` 列时，它不是可靠的行 ID——如需取回 ID，请避免这些用法。
 
 ---
 
@@ -196,7 +196,7 @@ SQLite 将 `CURRENT_TIMESTAMP` 存储为**纯字符串**（`"2026-05-20 12:34:56
 | MySQL/PostgreSQL | 朴素 `datetime` 对象 | `datetime(…, tzinfo=UTC)` |
 | MySQL/PostgreSQL | 带时区的 `datetime` 对象 | 不变 |
 
-### Schema
+### 数据库结构
 
 ```python
 "created_at DATETIME DEFAULT CURRENT_TIMESTAMP"
@@ -237,9 +237,9 @@ class SqlAlchemyPostRepository(PostRepositoryInterface):
         return _to_post(row)
 ```
 
-> `if row is None: raise RuntimeError(...)` 这一检查是必要的，因为 `fetch_one()` 返回 `dict | None`。INSERT 后的行实际上不可能为 `None` — 这个检查是为了满足类型检查器。优先使用 `RuntimeError` 而非 `assert`：`assert` 在 `python -O` 下会被移除，而且在非测试代码中会被 ruff 的 S101 规则报告。
+> `if row is None: raise RuntimeError(...)` 这一检查是必要的，因为 `fetch_one()` 返回 `dict | None`。INSERT 后的行实际上不可能为 `None`——这个检查是为了满足类型检查器。优先使用 `RuntimeError` 而非 `assert`：`assert` 在 `python -O` 下会被移除，而且在非测试代码中会被 ruff 的 S101 规则报告。
 
-### InMemory repository 中的 datetime
+### InMemory 仓储中的 datetime
 
 `InMemoryXxxRepository` 应在 Python 中生成时间戳：
 
@@ -270,11 +270,11 @@ def _post_dict(post: Post) -> dict[str, object]:
 
 ---
 
-## 5. 嵌套资源 — DELETE 中的归属验证
+## 5. 嵌套资源——DELETE 中的归属验证
 
 当资源嵌套在父资源下（如 `DELETE /posts/{post_id}/comments/{comment_id}`）时，始终在 UseCase 中验证子资源属于父资源，而非仅在数据库层面验证。
 
-### 错误 — 忽略 `post_id`
+### 错误——忽略 `post_id`
 
 ```python
 # handler
@@ -285,7 +285,7 @@ async def delete_comment(post_id: int, comment_id: int) -> None:
 
 这样一来，即使 comment 5 属于 post 2，`DELETE /posts/1/comments/5` 也会将其删除。
 
-### 正确 — 在 UseCase 中验证归属
+### 正确——在 UseCase 中验证归属
 
 ```python
 # use_case.py
@@ -330,7 +330,7 @@ def test_create_book() -> None:
     assert book.title == "Clean Code"
 ```
 
-SQLAlchemy repository 测试使用内存 SQLite 引擎：
+SQLAlchemy 仓储测试使用内存 SQLite 引擎：
 
 ```python
 from sqlalchemy import create_engine
@@ -353,7 +353,7 @@ def _make_repo() -> SqlAlchemyBookRepository:
 
 ## 7. 使用 `transactional()` 进行原子多写操作
 
-当 UseCase 需要原子地写入多张表时，结合使用 `SqlAlchemyTransactionManager.transactional()` 和 repository 的 `_in_tx` 方法。
+当 UseCase 需要原子地写入多张表时，结合使用 `SqlAlchemyTransactionManager.transactional()` 和仓储的 `_in_tx` 方法。
 
 ### 在接口上定义 `_in_tx` 方法
 
@@ -379,7 +379,7 @@ class AccountRepositoryInterface(ABC):
     ) -> None: ...
 ```
 
-### 在 SQLAlchemy repository 中实现 `_in_tx` 方法
+### 在 SQLAlchemy 仓储中实现 `_in_tx` 方法
 
 `_in_tx` 方法使用传入的 `executor` 而非 `self._executor`，从而共享同一连接并参与同一事务。
 
@@ -426,7 +426,7 @@ transfer_use_case = TransferUseCase(transaction_manager, account_repo, transfer_
 
 ### 为单元测试实现 InMemory `_in_tx`
 
-InMemory 实现忽略 executor — 操作直接对内存存储进行。`InMemoryTransactionManager` 会传入一个空操作（no-op）executor，并立即调用回调。
+InMemory 实现忽略 executor——操作直接对内存存储进行。`InMemoryTransactionManager` 会传入一个空操作（no-op）executor，并立即调用回调。
 
 ```python
 from nene2.database import DatabaseQueryExecutorInterface, DatabaseTransactionManagerInterface
@@ -462,7 +462,7 @@ class InMemoryTransactionManager(DatabaseTransactionManagerInterface):
     def rollback(self) -> None: pass
 ```
 
-> **发生异常时回滚**：`SqlAlchemyTransactionManager.transactional()` 使用 `engine.begin()` — 回调内的任何异常都会触发自动回滚。领域异常（`AccountNotFoundException` 等）在回滚后正常传播。
+> **发生异常时回滚**：`SqlAlchemyTransactionManager.transactional()` 使用 `engine.begin()`——回调内的任何异常都会触发自动回滚。领域异常（`AccountNotFoundException` 等）在回滚后正常传播。
 
 ---
 
@@ -470,7 +470,7 @@ class InMemoryTransactionManager(DatabaseTransactionManagerInterface):
 
 ### 所需包
 
-MySQL 8 默认使用 `caching_sha2_password` 认证。同时安装 `pymysql` 和 `cryptography` — 缺少 `cryptography` 会导致连接失败，报错 `Authentication plugin 'caching_sha2_password' is not supported`。
+MySQL 8 默认使用 `caching_sha2_password` 认证。同时安装 `pymysql` 和 `cryptography`——缺少 `cryptography` 会导致连接失败，报错 `Authentication plugin 'caching_sha2_password' is not supported`。
 
 ```bash
 uv add pymysql cryptography
@@ -483,7 +483,7 @@ url = f"mysql+pymysql://{user}:{password}@{host}:{port}/{name}"
 engine = create_engine(url, pool_pre_ping=True)
 ```
 
-推荐 MySQL 使用 `pool_pre_ping=True` — 在使用前测试连接，以应对因服务器 `wait_timeout` 到期而失效的连接。
+推荐 MySQL 使用 `pool_pre_ping=True`——在使用前测试连接，以应对因服务器 `wait_timeout` 到期而失效的连接。
 
 ### 健康检查
 

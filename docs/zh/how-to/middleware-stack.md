@@ -1,4 +1,4 @@
-# 操作指南：正确配置 middleware 栈
+# 操作指南：正确配置中间件栈
 
 ## 推荐：使用 `setup_middlewares()`
 
@@ -23,7 +23,7 @@ setup_middlewares(
 CORS → RequestId → SecurityHeaders → SizeLimit → Throttle → RequestLogging → ErrorHandler
 ```
 
-只有当需要自定义 middleware 时，才使用下面的手动注册模式。
+只有当需要自定义中间件时，才使用下面的手动注册模式。
 
 ---
 
@@ -63,14 +63,14 @@ app.add_middleware(ErrorHandlerMiddleware)  # 最外层
 # 栈：ErrorHandler(RequestId(Router))
 ```
 
-当 handler 抛出异常时：
+当处理器抛出异常时：
 
 1. `ErrorHandlerMiddleware.dispatch` 捕获异常
 2. 直接通过 `problem_details_response(...)` 返回一个**全新的 Response**
-3. 该 Response **不经过**内层的 `RequestId` middleware
+3. 该 Response **不经过**内层的 `RequestId` 中间件
 4. 结果：**500 错误没有 `X-Request-Id`**
 
-同理，如果 `SecurityHeadersMiddleware` 位于 `ErrorHandlerMiddleware` 的内层，错误响应也不会包含安全头。
+同理，如果 `SecurityHeadersMiddleware` 位于 `ErrorHandlerMiddleware` 的内层，错误响应也不会包含安全响应头。
 
 ### 正确的栈示意图
 
@@ -88,9 +88,9 @@ RequestIdMiddleware            ← 为每个响应（200–5xx）添加 X-Reques
 
 ---
 
-## 省略某些 middleware 时
+## 省略某些中间件时
 
-即使省略部分 middleware，其余的仍遵循相同的排序规则：
+即使省略部分中间件，其余的仍遵循相同的排序规则：
 
 ```python
 # 省略 ThrottleMiddleware 和 RequestLoggingMiddleware 时
@@ -104,7 +104,7 @@ app.add_middleware(RequestIdMiddleware)
 
 ## 使用 ErrorHandlerMiddleware.install() 时
 
-`install()` 同时执行 `add_middleware` 和 `add_exception_handler`，但仍需手动设置与其他 middleware 的相对顺序：
+`install()` 同时执行 `add_middleware` 和 `add_exception_handler`，但仍需手动设置与其他中间件的相对顺序：
 
 ```python
 # 先调用 install()（成为最内层）
@@ -124,9 +124,9 @@ app.add_middleware(RequestIdMiddleware)       # 外层
 
 A：两者都可以，但放在 `RequestIdMiddleware` 内层意味着 413 响应也会带有 `X-Request-Id`。按上面推荐的顺序即可。
 
-**Q：自定义 middleware 应该放在哪里？**
+**Q：自定义中间件应该放在哪里？**
 
-A：取决于 middleware 的性质：
+A：取决于中间件的性质：
 - 需要添加到每个响应 → 紧邻 `RequestIdMiddleware` 的外侧
-- 需要捕获 handler 异常 → 紧邻 `ErrorHandlerMiddleware` 的内侧
+- 需要捕获处理器异常 → 紧邻 `ErrorHandlerMiddleware` 的内侧
 - 需要尽早拒绝请求 → 靠近 `RequestSizeLimitMiddleware` 或 `ThrottleMiddleware`

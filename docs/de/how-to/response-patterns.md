@@ -2,13 +2,13 @@
 
 Muster für Antworten mit FastAPI + nene2.
 
-**Der Standard lautet: „eine Instanz des Antwortmodells zurückgeben“** (§1). Sie geben `JSONResponse` nur in Sonderfällen von Hand zurück — benutzerdefinierter Status / Header / Streaming / Mischen von Erfolg und Fehler (§3 und folgende). Die Referenzimplementierung `src/example/*/handler.py` verwendet durchgängig das Standardmuster.
+**Der Standard lautet: „eine Instanz des Antwortmodells zurückgeben“** (1). Sie geben `JSONResponse` nur in Sonderfällen von Hand zurück — benutzerdefinierter Status / Header / Streaming / Mischen von Erfolg und Fehler (3 und folgende). Die Referenzimplementierung `src/example/*/handler.py` verwendet durchgängig das Standardmuster.
 
 ---
 
 ## 1. Standardmuster: eine Antwortmodell-Instanz zurückgeben
 
-Der Handler deklariert `response_model` und **gibt eine Instanz dieses Typs zurück**. FastAPI validiert den Inhalt und serialisiert ihn genau gemäß dem deklarierten Schema (sodass OpenAPI und Antwort-Body übereinstimmen).
+Der Handler deklariert `response_model` und **gibt eine Instanz dieses Typs zurück**. FastAPI validiert den Inhalt und serialisiert ihn genau gemäß dem deklarierten Schema (sodass OpenAPI und Response-Body übereinstimmen).
 
 ```python
 from fastapi import APIRouter
@@ -28,16 +28,16 @@ async def get_note(note_id: int) -> NoteResponse:
     return NoteResponse(note_id=note_id, title="Hello")
 ```
 
-> ⚠️ Auch wenn `response_model` gesetzt ist, **überspringt das direkte Zurückgeben einer `JSONResponse` die Validierung ihres Inhalts** (`response_model` wird nur für die OpenAPI-Schema-Generierung verwendet; der Body wird so gesendet, wie er ist). Geben Sie für normale Routen die Modell-Instanz zurück, damit die Validierung greift. Verwenden Sie `JSONResponse` nur für die Sonderfälle ab §3. CLAUDE.md schreibt außerdem vor: "declare `response_model`; no `Any` returns."
+> ⚠️ Auch wenn `response_model` gesetzt ist, **überspringt das direkte Zurückgeben einer `JSONResponse` die Validierung ihres Inhalts** (`response_model` wird nur für die OpenAPI-Schema-Generierung verwendet; der Body wird so gesendet, wie er ist). Geben Sie für normale Routen die Modell-Instanz zurück, damit die Validierung greift. Verwenden Sie `JSONResponse` nur für die Sonderfälle ab 3. CLAUDE.md schreibt außerdem vor: "declare `response_model`; no `Any` returns."
 
 ---
 
-## 2. Domain-Dataclass vs. Pydantic-Antwortmodell: zwei Definitionen
+## 2. Domänen-Dataclass vs. Pydantic-Antwortmodell: zwei Definitionen
 
-In nene2 sind Domain-Schicht und HTTP-Schicht getrennt, daher erscheinen zwei Klassen mit denselben Feldern.
+In nene2 sind Domänenschicht und HTTP-Schicht getrennt, daher erscheinen zwei Klassen mit denselben Feldern.
 
 ```python
-# Domain-Schicht: frozen dataclass (DB-Rückgabewerte, UseCase-I/O)
+# Domänenschicht: frozen dataclass (DB-Rückgabewerte, Use-Case-I/O)
 @dataclass(frozen=True, slots=True)
 class Note:
     note_id: int
@@ -49,9 +49,9 @@ class NoteResponse(BaseModel):
     title: str = Field(description="Title")
 ```
 
-**Warum zwei?** Eine `dataclass` ist ein Wertobjekt, das Domain-Invarianten ausdrückt; ein Pydantic-`BaseModel` ist die Definition von Serialisierung und Schema an der HTTP-Grenze. Sie haben unterschiedliche Verantwortlichkeiten.
+**Warum zwei?** Eine `dataclass` ist ein Wertobjekt, das Domäneninvarianten ausdrückt; ein Pydantic-`BaseModel` ist die Definition von Serialisierung und Schema an der HTTP-Grenze. Sie haben unterschiedliche Verantwortlichkeiten.
 
-Wandeln Sie explizit im Handler um und **geben Sie die Modell-Instanz zurück** (das Standardmuster aus §1):
+Wandeln Sie explizit im Handler um und **geben Sie die Modell-Instanz zurück** (das Standardmuster aus 1):
 
 ```python
 @router.get("/notes/{note_id}", response_model=NoteResponse)
@@ -81,7 +81,7 @@ def get_note(note_id: int) -> JSONResponse:
 Das Hinzufügen von Headern über FastAPIs `response: Response`-Parameter und das direkte Zurückgeben einer `JSONResponse` **lassen sich nicht kombinieren**.
 
 ```python
-# ❌ über response: Response gesetzte Header werden in einer JSONResponse nicht reflektiert
+# ❌ über response: Antwort gesetzte Header werden in einer JSONResponse nicht reflektiert
 @app.get("/items/{item_id}")
 def get_item(item_id: int, response: Response) -> JSONResponse:
     response.headers["X-Custom"] = "value"  # hat keinen Effekt

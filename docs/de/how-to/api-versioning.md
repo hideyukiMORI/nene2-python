@@ -30,12 +30,12 @@ Das `prefix` eines `APIRouter` wird den Pfaden innerhalb des Routers **automatis
 
 ---
 
-## Die Domain-Schicht teilen; Versionsunterschiede in der HTTP-Schicht absorbieren
+## Die Domänenschicht teilen; Versionsunterschiede in der HTTP-Schicht absorbieren
 
-Halten Sie die versionsübergreifend gemeinsame Logik in der Domain-Schicht, und drücken Sie die versionsspezifischen Unterschiede in den Pydantic-Modellen aus.
+Halten Sie die versionsübergreifend gemeinsame Logik in der Domänenschicht, und drücken Sie die versionsspezifischen Unterschiede in den Pydantic-Modellen aus.
 
 ```python
-# Domain-Schicht (versionsunabhängig)
+# Domänenschicht (versionsunabhängig)
 @dataclass(frozen=True, slots=True)
 class User:
     user_id: int
@@ -85,6 +85,6 @@ Wenn Sie `tags=["v1"]` / `tags=["v2"]` am jeweiligen `APIRouter` setzen, werden 
 
 ---
 
-## Siehe auch
+## Verwandte Themen
 
 - FT109: `docs/field-trials/2026-05-field-trial-109.md`

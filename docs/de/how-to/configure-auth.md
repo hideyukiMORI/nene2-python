@@ -1,8 +1,8 @@
 # Authentifizierung konfigurieren
 
-nene2-python unterstützt Bearer-Token- und API-Key-Authentifizierung, beide als Middleware implementiert und über Umgebungsvariablen aktiviert.
+nene2-python unterstützt Bearer-Token- und API-Schlüssel-Authentifizierung, beide als Middleware implementiert und über Umgebungsvariablen aktiviert.
 
-## Bearer Token
+## Bearer-Token
 
 ### Aktivieren
 
@@ -25,7 +25,7 @@ BEARER_TOKENS=["token1","token2","token3"]
 curl -H "Authorization: Bearer token1" http://localhost:8080/notes
 ```
 
-## API Key
+## API-Schlüssel
 
 ### Aktivieren
 
@@ -37,7 +37,7 @@ API_KEYS=["key1","key2"]
 ### Verhalten
 
 - Jede Anfrage muss `X-Api-Key: <key>` enthalten
-- Ungültige Keys liefern `401 Unauthorized`
+- Ungültige Schlüssel liefern `401 Unauthorized`
 
 ### Beispiel
 
@@ -47,11 +47,11 @@ curl -H "X-Api-Key: key1" http://localhost:8080/notes
 
 ## Beide gleichzeitig verwenden (UND-Bedingung)
 
-Wenn beide Middlewares über `add_middleware` hinzugefügt werden, müssen Anfragen **beide** Prüfungen bestehen (UND-Bedingung). Ein Bearer-Token allein oder ein API-Key allein führt jeweils zu 401.
+Wenn beide Middlewares über `add_middleware` hinzugefügt werden, müssen Anfragen **beide** Prüfungen bestehen (UND-Bedingung). Ein Bearer-Token allein oder ein API-Schlüssel allein führt jeweils zu 401.
 
-## Entweder-oder-Authentifizierung (Bearer Token ODER API Key)
+## Entweder-oder-Authentifizierung (Bearer-Token ODER API-Schlüssel)
 
-Die eingebauten Middlewares lassen sich nicht so kombinieren, dass **entweder** ein Bearer-Token oder ein API-Key genügt. Implementieren Sie eine benutzerdefinierte Middleware, die die vorhandenen Verifier wiederverwendet:
+Die eingebauten Middlewares lassen sich nicht so kombinieren, dass **entweder** ein Bearer-Token oder ein API-Schlüssel genügt. Implementieren Sie eine benutzerdefinierte Middleware, die die vorhandenen Verifier wiederverwendet:
 
 ```python
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
@@ -164,7 +164,7 @@ app.add_middleware(
 
 ## MCP-Server — bei fehlendem Token sofort fehlschlagen
 
-Wenn ein MCP-Server eine Bearer-geschützte API über `HttpxMcpClient` aufruft, prüfen Sie beim Start, ob der Token gesetzt ist, statt erst beim Aufruf festzustellen, dass er fehlt:
+Wenn ein MCP-Server eine Bearer-geschützte API über `HttpxMcpClient` aufruft, prüfen Sie beim Start, ob das Token gesetzt ist, statt erst beim Aufruf festzustellen, dass er fehlt:
 
 ```python
 import os

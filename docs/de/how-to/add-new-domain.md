@@ -1,10 +1,10 @@
-# Neue Domain hinzufügen
+# Neue Domäne hinzufügen
 
-Eine Checkliste für das Hinzufügen einer neuen Domain nach demselben Muster wie Note, Tag und Comment.
+Eine Checkliste für das Hinzufügen einer neuen Domäne nach demselben Muster wie Note, Tag und Comment.
 
 ## Checkliste
 
-### 1. Domain-Paket erstellen
+### 1. Domänen-Paket erstellen
 
 ```bash
 mkdir -p src/example/<domain>
@@ -15,10 +15,10 @@ touch src/example/<domain>/__init__.py
 
 | Datei | Inhalt |
 |---|---|
-| `entity.py` | Entity als `@dataclass(frozen=True, slots=True)` |
+| `entity.py` | Entität als `@dataclass(frozen=True, slots=True)` |
 | `repository.py` | `XxxRepositoryInterface(ABC)` + `InMemoryXxxRepository` |
 | `exceptions.py` | `XxxNotFoundException` + `XxxNotFoundExceptionHandler` |
-| `use_case.py` | 5 UseCases (List / Get / Create / Update / Delete) + Input/Output-DTOs |
+| `use_case.py` | 5 Use-Cases (List / Get / Create / Update / Delete) + Input/Output-DTOs |
 | `handler.py` | `make_xxx_router()` — parse → use-case → response |
 | `sqlalchemy_repository.py` | SQL-Backend-Implementierung |
 
@@ -56,14 +56,14 @@ app.include_router(make_your_router(
 ```
 tests/example/<domain>/
   __init__.py
-  test_<domain>_use_case.py     # UseCase-Unit-Tests (ohne DB)
+  test_<domain>_use_case.py     # Use-Case-Unit-Tests (ohne DB)
   test_<domain>_repository.py   # Repository-Contract-Tests (InMemory + SQLAlchemy)
   test_<domain>_http.py         # HTTP-Integrationstests (TestClient)
 ```
 
 ### 6. MCP-Tools registrieren (optional)
 
-Fügen Sie UseCase-Registrierungen zu `create_mcp_server()` in `src/example/mcp.py` hinzu.
+Fügen Sie Use-Case-Registrierungen zu `create_mcp_server()` in `src/example/mcp.py` hinzu.
 
 ### 7. Alle Prüfungen bestehen
 
@@ -78,12 +78,12 @@ uv run ruff format --check src/ tests/
 
 | Ziel | Konvention | Beispiel |
 |---|---|---|
-| Entity-Klasse | PascalCase | `Note`, `Tag`, `Comment` |
-| UseCase-Input-DTO | `XxxInput` | `CreateNoteInput` |
+| Entitäts-Klasse | PascalCase | `Note`, `Tag`, `Comment` |
+| Use-Case-Input-DTO | `XxxInput` | `CreateNoteInput` |
 | Ausnahme | `XxxNotFoundException` | `NoteNotFoundException` |
 | Handler-Factory | `make_xxx_router()` | `make_note_router()` |
 
 ## Referenzimplementierungen
 
-- `src/example/note/` — einfache CRUD-Domain
-- `src/example/comment/` — verschachtelte Domain mit Fremdschlüssel (`note_id`)
+- `src/example/note/` — einfache CRUD-Domäne
+- `src/example/comment/` — verschachtelte Domäne mit Fremdschlüssel (`note_id`)

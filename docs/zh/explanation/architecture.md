@@ -25,7 +25,7 @@ nene2-python 遵循整洁架构（Clean Architecture），依赖关系由外向�
 ### HTTP Handler
 
 - **单一职责**：解析请求、调用 UseCase、返回响应
-- 使用 Pydantic `BaseModel` 进行请求体验证（仅限 HTTP 边界）
+- 使用 Pydantic `BaseModel` 进行请求体校验（仅限 HTTP 边界）
 - 不包含任何领域逻辑
 - 通过 `make_xxx_router()` 工厂函数对外暴露
 
@@ -46,7 +46,7 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 
 ### RepositoryInterface
 
-- 定义为 ABC — UseCase 只依赖接口，不依赖具体实现
+- 定义为 ABC——UseCase 只依赖接口，不依赖具体实现
 - InMemory 版本和 SQLAlchemy 版本实现同一接口
 - 标准方法：`find_all`、`find_by_id`、`save`、`update`、`delete`、`count`
 
@@ -56,14 +56,14 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 - 通过 `SqlAlchemyQueryExecutor` 执行查询
 - 表结构：示例应用使用集中式的 `src/example/schema.py`；新项目可在各领域的 `sqlalchemy_repository.py` 中定义 `ensure_schema()`，并在 `create_app()` 中逐一调用
 
-## Middleware 栈
+## 中间件栈
 
-请求从最外层到最内层依次经过各 middleware：
+请求从最外层到最内层依次经过各中间件：
 
 ```
 CORSMiddleware               跨域资源共享
-ApiKeyAuthMiddleware         身份验证（API Key）
-BearerTokenMiddleware        身份验证（Bearer Token）
+ApiKeyAuthMiddleware         认证（API Key）
+BearerTokenMiddleware        认证（Bearer 令牌）
 ThrottleMiddleware           限流（固定窗口）
 RequestSizeLimitMiddleware   请求体大小限制
 RequestLoggingMiddleware     结构化请求日志（structlog）
@@ -74,7 +74,7 @@ ErrorHandlerMiddleware       异常 → RFC 9457 Problem Details
 
 ## 依赖注入
 
-FastAPI 的 `Depends` 仅在 HTTP 边界使用。UseCase 和 repository 在 `app.py` 中通过构造函数注入完成组装。
+FastAPI 的 `Depends` 仅在 HTTP 边界使用。UseCase 和仓储在 `app.py` 中通过构造函数注入完成组装。
 
 ```python
 # app.py — 组装示例

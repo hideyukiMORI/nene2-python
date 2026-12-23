@@ -1,19 +1,19 @@
-# 现场试验方法论 — 目的、阶段与终点
+# Field Trial 方法论——目的、阶段与终点
 
-本文档说明现场试验（Field Trial，FT）循环**为何**存在、**其目的如何随时间演变**，以及**何为"完成"**。关于操作流程（节奏、报告模板、DX 审查角色）请参阅 CLAUDE.md §12 以及 [`docs/templates/field-trial-report.md`](../templates/field-trial-report.md)。
+本文档说明 Field Trial（FT）循环**为何**存在、**其目的如何随时间演变**，以及**何为“完成”**。关于操作流程（节奏、报告模板、DX 审查角色）请参阅 CLAUDE.md §12 以及 [`docs/templates/field-trial-report.md`](../templates/field-trial-report.md)。
 
 ---
 
 ## FT 循环存在的原因
 
-现场试验在**独立沙箱**（`/home/xi/docker/nene2-python-FT/ftNNN-*/`）中基于 nene2-python 实现真实工作负载，运行完整的检查套件，并记录实现者实际遇到的摩擦点。其目标是让文档和设计在观察而非推测的基础上不断完善：
+Field Trial 在**独立沙箱**（`/home/xi/docker/nene2-python-FT/ftNNN-*/`）中基于 nene2-python 实现真实工作负载，运行完整的检查套件，并记录实现者实际遇到的摩擦点。其目标是让文档和设计在观察而非推测的基础上不断完善：
 
 - 验证框架 API 在多样领域中**稳定且易用**；
 - 将**摩擦点**（`F-1`、`F-2`、……）记录为具体、可修复的观察结果；
 - 通过安全诊断和渗透测试积累**安全知识**；
 - 通过记录决策保持框架**AI 可读**。
 
-每个 FT 的长期成果是其在 `docs/field-trials/` 中的**报告** — 沙箱本身是可丢弃的（`.venv` 可通过 `uv sync` 重新生成，旧沙箱可用 `ft-status.sh --clean-sandbox` 定期清理）。
+每个 FT 的长期成果是其在 `docs/field-trials/` 中的**报告**——沙箱本身是可丢弃的（`.venv` 可通过 `uv sync` 重新生成，旧沙箱可用 `ft-status.sh --clean-sandbox` 定期清理）。
 
 ---
 
@@ -23,15 +23,15 @@ FT 循环并非单一活动，其目的经历了演变；之所以有 #540，正
 
 ### 阶段 0 — 框架反馈循环（FT1–FT6）
 
-真实示例应用（lunchlog、bookshelf、tasklist、wallet、weather……）对**框架特性**进行了验证：身份验证（Bearer/ApiKey）、middleware 栈、MCP 服务器/客户端、事务、`AsyncUseCaseProtocol`。目标是**强化框架自身的 API**。发现的问题直接反馈至 `nene2.*`。
+真实示例应用（lunchlog、bookshelf、tasklist、wallet、weather……）对**框架特性**进行了验证：认证（Bearer/ApiKey）、中间件栈、MCP 服务器/客户端、事务、`AsyncUseCaseProtocol`。目标是**强化框架自身的 API**。发现的问题直接反馈至 `nene2.*`。
 
 ### 阶段 1 — 系统化标准库验证（FT7–~FT202）
 
-核心 API 稳定后，循环转为每个 FT 用轻薄的 nene2 HTTP 层包裹**一个标准库模块**。每个 FT 回答："框架的解析 → UseCase → 响应模式用在*这个*领域是否顺手，以及*这个*模块的安全使用注意事项是什么？"此阶段产出了 [FT 索引](../field-trials/INDEX.md) 和 how-to 文档库的主体。
+核心 API 稳定后，循环转为每个 FT 用轻薄的 nene2 HTTP 层包裹**一个标准库模块**。每个 FT 回答：“框架的解析 → UseCase → 响应模式用在*这个*领域是否顺手，以及*这个*模块的安全使用注意事项是什么？”此阶段产出了 [FT 索引](../field-trials/INDEX.md) 和 how-to 文档库的主体。
 
 ### 阶段 2 — 深化安全（FT203+）
 
-从约 FT203 起，循环越来越聚焦于**安全原语**和"危险原语规避"系列：`secrets`/`hashlib`/`hmac`（密码学）、`pickle`/`marshal`/`ast.literal_eval`/`eval`（反序列化）、`subprocess`（命令注入）、`urllib.parse`/`ipaddress`（SSRF）、`re`（ReDoS）、`zipfile`/`tarfile`/`zlib`/`gzip`/`lzma`（Zip 穿越与解压炸弹）、`string.Formatter`/`string.Template`（格式字符串/SSTI）。这些 FT 的长期价值最高，因为它们还可以用作**审计清单**。
+从约 FT203 起，循环越来越聚焦于**安全原语**和“危险原语规避”系列：`secrets`/`hashlib`/`hmac`（密码学）、`pickle`/`marshal`/`ast.literal_eval`/`eval`（反序列化）、`subprocess`（命令注入）、`urllib.parse`/`ipaddress`（SSRF）、`re`（ReDoS）、`zipfile`/`tarfile`/`zlib`/`gzip`/`lzma`（Zip 穿越与解压炸弹）、`string.Formatter`/`string.Template`（格式字符串/SSTI）。这些 FT 的长期价值最高，因为它们还可以用作**审计清单**。
 
 ### 节奏
 
@@ -41,14 +41,14 @@ FT 循环并非单一活动，其目的经历了演变；之所以有 #540，正
 
 ---
 
-## 终点 — 何为"完成"
+## 终点——何为“完成”
 
 对标准库的穷尽式排查本来就没打算无限期持续下去。到阶段 2，**与安全相关的标准库范围均已覆盖**（序列化、压缩/归档、解析/标记语言、密码学/认证、子进程、文件系统路径、网络输入、正则表达式、数值输入强化）。继续包裹纯计算性模块（`colorsys`、`cmath`、`calendar`、`math`……）相对于最初目的而言**收益递减**。
 
 因此，FT 循环作为一项穷尽式排查被视为**已经完成**，转入**维护 + 按需**模式。只有当以下触发条件之一发生时，才需要新的 FT：
 
 1. **新框架能力**需要验证（回到阶段 0 式的反馈）。
-2. **新依赖**（标准库或第三方）被*引入框架或示例* — 在依赖它之前先验证。
+2. **新依赖**（标准库或第三方）被*引入框架或示例*——在依赖它之前先验证。
 3. **发现未覆盖的安全类别**（例如新的注入类型）。
 4. **维护者的明确请求**。
 
@@ -56,8 +56,8 @@ FT 循环并非单一活动，其目的经历了演变；之所以有 #540，正
 
 ### 如何决定停止还是继续
 
-- 如果候选 FT **不符合**上述四个触发条件之一，优先选择**不执行** — 结束循环，把精力投入到未关闭的 Issue 或框架特性上。
-- "完成"是一个有记录的决定，而非数字。当循环暂停时，在 [`docs/todo/current.md`](../todo/current.md) 中记录该决定（并更新 [FT 索引](../field-trials/INDEX.md) 的页脚）。
+- 如果候选 FT **不符合**上述四个触发条件之一，优先选择**不执行**——结束循环，把精力投入到未关闭的 Issue 或框架特性上。
+- “完成”是一个有记录的决定，而非数字。当循环暂停时，在 [`docs/todo/current.md`](../todo/current.md) 中记录该决定（并更新 [FT 索引](../field-trials/INDEX.md) 的页脚）。
 
 ---
 
@@ -73,18 +73,18 @@ FT 循环并非单一活动，其目的经历了演变；之所以有 #540，正
 | `feature-gap` | 实现者预期但实际缺失的功能。 |
 | `design-trade-off` | 摩擦是某个有意为之的设计选择所带来的、已被接受的后果。 |
 | `process-gap` | 工具/工作流摩擦（CI、检查、脚手架），而非 API 本身。 |
-| `python-idiomatic-trade-off` | Python 特有摩擦（Pydantic v2 强制转换、async/await、`uv lock`、mypy strict），没有单一"正确"答案。 |
+| `python-idiomatic-trade-off` | Python 特有摩擦（Pydantic v2 强制转换、async/await、`uv lock`、mypy strict），没有单一“正确”答案。 |
 
 最后一种类型取代了 NeNe 旧系统改造项目专用的 `legacy-preserved`，该类型不适用于全新的 Python 框架。
 
-**决策类型** — 每个摩擦点恰好对应其中一种：
+**决策类型**——每个摩擦点恰好对应其中一种：
 
 | 决策 | 行动 |
 |---|---|
 | `fix-in-framework` | 在同一 FT PR 中修改框架/示例代码。 |
 | `document` | 行为正确；补充或澄清文档/CLAUDE.md。 |
 | `keep` | 接受现状并记录理由。 |
-| `defer` | 作为后续 Issue 跟踪并说明原因 — 只有在这种情况下，Issue 才会在 FT PR 结束后继续保留（CLAUDE.md §12）。 |
+| `defer` | 作为后续 Issue 跟踪并说明原因——只有在这种情况下，Issue 才会在 FT PR 结束后继续保留（CLAUDE.md §12）。 |
 
 此分类法从姊妹仓库治理提案（#545）中提炼而来。该提案的其余部分（引导脚本、专用 ADR、独立 FT README）已由 CLAUDE.md §12、现有[报告模板](../templates/field-trial-report.md)和本文档覆盖，或因循环已达终点而价值不大。
 
@@ -92,9 +92,9 @@ FT 循环并非单一活动，其目的经历了演变；之所以有 #540，正
 
 ## 总结
 
-| 阶段 | 范围 | 目的 | 状态 |
+| 阶段 | 范围 | 用途 | 状态 |
 |---|---|---|---|
-| 0 — 框架反馈 | FT1–FT6 | 强化 nene2 API | ✅ 完成 |
-| 1 — 标准库验证 | FT7–~FT202 | 确认易用性 + 积累文档 | ✅ 已排查 |
-| 2 — 深化安全 | FT203+ | 安全原语作为审计清单 | ✅ 安全相关范围已覆盖 |
+| 0——框架反馈 | FT1–FT6 | 强化 nene2 API | ✅ 完成 |
+| 1——标准库验证 | FT7–~FT202 | 确认易用性 + 积累文档 | ✅ 已排查 |
+| 2——深化安全 | FT203+ | 安全原语作为审计清单 | ✅ 安全相关范围已覆盖 |
 | 维护 + 按需 | — | 仅在满足 4 个触发条件之一时执行 FT；每月依赖更新 | 🔄 当前模式 |

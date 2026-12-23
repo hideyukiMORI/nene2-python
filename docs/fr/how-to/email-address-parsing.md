@@ -1,4 +1,4 @@
-# Guide pratique : analyser des adresses email et le comportement de parseaddr()
+# How-to : Analyser des adresses email et le comportement de parseaddr()
 
 ## parseaddr() est un analyseur permissif
 

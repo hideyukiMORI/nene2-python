@@ -1,6 +1,6 @@
 # How-to: Validierungsfehler behandeln
 
-So geben Sie Domain-Validierungsfehler mit `ValidationException` und `ValidationError` aus `nene2.validation` an den Client zurück.
+So geben Sie Domänenvalidierungsfehler mit `ValidationException` und `ValidationError` aus `nene2.validation` an den Client zurück.
 
 ---
 

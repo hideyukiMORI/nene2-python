@@ -1,4 +1,4 @@
-# MCP 设置指南 — Claude Desktop 集成
+# MCP 设置指南——Claude Desktop 集成
 
 ## 概述
 
@@ -112,7 +112,7 @@ Claude Desktop 运行在 Windows 上，但项目位于 WSL2 内。使用 `wsl` �
 uv run python -m example.mcp
 ```
 
-服务器监听 stdin/stdout（stdio 传输）— 这是 MCP 的标准方式。
+服务器监听 stdin/stdout（stdio 传输）——这是 MCP 的标准方式。
 
 ## 自定义传输
 
@@ -128,7 +128,7 @@ server.run(transport="streamable-http")  # HTTP 流式传输
 
 ## 在 MCP 服务器和 HTTP API 之间共享状态
 
-MCP 服务器作为与 HTTP API **独立的进程**运行。`InMemoryXxxRepository` 为每个进程创建独立的存储 — 通过 MCP 写入的数据对 HTTP API 不可见，反之亦然。
+MCP 服务器作为与 HTTP API **独立的进程**运行。`InMemoryXxxRepository` 为每个进程创建独立的存储——通过 MCP 写入的数据对 HTTP API 不可见，反之亦然。
 
 若要共享状态，将两个进程指向同一个持久化数据库：
 

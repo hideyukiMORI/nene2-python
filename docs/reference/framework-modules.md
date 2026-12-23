@@ -339,7 +339,7 @@ FastAPI `Depends()` factory that returns 401 Problem Details when auth headers a
 
 ### `SqlAlchemyQueryExecutor`
 
-Executes parameterised SQL via SQLAlchemy Core.
+Executes parameterized SQL via SQLAlchemy Core.
 
 ```python
 from nene2.database import SqlAlchemyQueryExecutor
@@ -522,7 +522,7 @@ Structural contract for custom MCP HTTP clients. Implement `get()`, `post()`, `p
 
 ### `setup_logging()`
 
-Initialises structlog. Switches between ConsoleRenderer (local) and JSON (production).
+Initializes structlog. Switches between ConsoleRenderer (local) and JSON (production).
 
 ```python
 from nene2.log import setup_logging

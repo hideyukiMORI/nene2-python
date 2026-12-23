@@ -1,4 +1,4 @@
-# Guide pratique : gérer les erreurs de validation
+# How-to : Gérer les erreurs de validation
 
 Comment retourner des erreurs de validation de domaine au client en utilisant
 `ValidationException` et `ValidationError` de `nene2.validation`.
@@ -155,7 +155,7 @@ from fastapi.responses import JSONResponse
 def list_posts(after: str | None = Query(None)) -> JSONResponse:
     if after is not None:
         try:
-            cursor_id = _decode_cursor(after)  # p. ex. base64.urlsafe_b64decode
+            cursor_id = _decode_cursor(after)  # ex. base64.urlsafe_b64decode
         except Exception:
             return JSONResponse({"detail": "Invalid cursor"}, status_code=400)
         # continuer en utilisant cursor_id

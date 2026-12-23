@@ -1,4 +1,4 @@
-# Guide pratique : versionner son API
+# How-to : Versionner son API
 
 Séparez les endpoints en `/v1` et `/v2` à l'aide de l'`APIRouter` de FastAPI et de son paramètre `prefix`.
 

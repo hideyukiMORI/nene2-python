@@ -14,10 +14,10 @@ Alle Einstellungen werden von `AppSettings` (Pydantic Settings) verwaltet und k�
 
 | Variable | Standard | Beschreibung |
 |---|---|---|
-| `SECURITY_HEADERS_ENABLED` | `true` | Sicherheitsheader zu jeder Antwort hinzufügen |
+| `SECURITY_HEADERS_ENABLED` | `true` | Sicherheits-Header zu jeder Antwort hinzufügen |
 | `MAX_BODY_SIZE` | `1048576` | Maximale Request-Body-Größe in Bytes (Standard 1 MiB) |
 
-Sicherheitsheader, die bei Aktivierung hinzugefügt werden:
+Sicherheits-Header, die bei Aktivierung hinzugefügt werden:
 
 | Header | Wert |
 |---|---|
@@ -35,7 +35,7 @@ Sicherheitsheader, die bei Aktivierung hinzugefügt werden:
 | `THROTTLE_LIMIT` | `60` | Maximale Anfragen pro Zeitfenster |
 | `THROTTLE_WINDOW` | `60` | Zeitfenstergröße in Sekunden |
 
-Verwendet einen Festfenster-Algorithmus mit der Client-IP als Schlüssel. Bei Überschreitung des Limits wird `429 Too Many Requests` mit einem `Retry-After`-Header zurückgegeben.
+Verwendet einen Fixed-Window-Algorithmus mit der Client-IP als Schlüssel. Bei Überschreitung des Limits wird `429 Too Many Requests` mit einem `Retry-After`-Header zurückgegeben.
 
 ## CORS
 
@@ -55,8 +55,8 @@ Verwendet einen Festfenster-Algorithmus mit der Client-IP als Schlüssel. Bei Ü
 |---|---|---|
 | `BEARER_TOKEN_ENABLED` | `false` | Bearer-Token-Auth aktivieren |
 | `BEARER_TOKENS` | `[]` | Gültige Tokens — JSON-Array-Format: `["tok-1","tok-2"]` |
-| `API_KEY_ENABLED` | `false` | API-Key-Auth aktivieren |
-| `API_KEYS` | `[]` | Gültige API-Keys — JSON-Array-Format: `["key-1","key-2"]` |
+| `API_KEY_ENABLED` | `false` | API-Schlüssel-Auth aktivieren |
+| `API_KEYS` | `[]` | Gültige API-Schlüssel — JSON-Array-Format: `["key-1","key-2"]` |
 
 > **Listenfelder erfordern JSON-Array-Syntax in `.env`.**
 > Die Angabe `BEARER_TOKENS=token-1` (einfacher String) führt beim Start zu einem `JSONDecodeError`. Verwenden Sie immer `BEARER_TOKENS=["token-1","token-2"]`. Dasselbe gilt für `API_KEYS`, `CORS_ORIGINS`, `CORS_ALLOW_METHODS` und `CORS_ALLOW_HEADERS`.

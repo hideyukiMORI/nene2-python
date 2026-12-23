@@ -93,7 +93,7 @@ from nene2.security import verify_hmac_signature
 
 verify_hmac_signature(
     body: bytes,       # die zu verifizierenden Bytes
-    secret: str,       # das gemeinsame Geheimnis
+    secret: str,       # das gemeinsame Secret
     signature: str,    # der zu verifizierende Signatur-String (Präfix erlaubt)
     *,
     prefix: str = "",  # das Signatur-Präfix (z. B. "sha256=")
@@ -109,7 +109,7 @@ Die Funktion verwendet `hmac.compare_digest()` zum Schutz vor Timing-Angriffen. 
 | Muster | Auth-Methode | nene2-Unterstützung |
 |---|---|---|
 | API-Client-Auth | `Authorization: Bearer <token>` | `BearerTokenMiddleware` |
-| Webhook-Signaturverifizierung | Request-Body + Geheimnis | `verify_hmac_signature()` |
+| Webhook-Signaturverifizierung | Request-Body + Secret | `verify_hmac_signature()` |
 
 Fügen Sie Webhook-Endpunkte zu `BearerTokenMiddleware`s `exclude_paths` hinzu und führen Sie Ihre eigene Signaturverifizierung durch. Da Webhooks über eine Signatur des rohen Bodys authentifiziert werden, kann `BearerTokenMiddleware` dafür nicht verwendet werden.
 

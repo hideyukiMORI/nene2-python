@@ -145,10 +145,10 @@ def test_create_tag() -> None:
 
 ## Terminé
 
-Le domaine Tag que vous venez de créer suit le même schéma que le domaine Comment dans `src/example/comment/`.
+Le domaine Tag que vous venez de créer suit le même pattern que le domaine Comment dans `src/example/comment/`.
 Consultez `src/example/tag/` pour l'implémentation de référence complète.
 
 ## Étapes suivantes
 
-- [Ajouter un nouveau domaine](../how-to/add-new-domain.md) — une checklist pour ajouter des domaines de qualité production
+- [Ajouter un nouveau domaine](../how-to/add-new-domain.md) — une liste de contrôle pour ajouter des domaines de qualité production
 - [Vue d'ensemble de l'architecture](../explanation/architecture.md) — comprendre le rôle de chaque couche

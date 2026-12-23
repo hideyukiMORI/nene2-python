@@ -13,7 +13,7 @@ BEARER_TOKEN_ENABLED=true
 BEARER_TOKENS=["token1","token2","token3"]
 ```
 
-### Behaviour
+### Behavior
 
 - Every request must include `Authorization: Bearer <token>`
 - Tokens are compared with `secrets.compare_digest` (timing-safe)
@@ -34,7 +34,7 @@ API_KEY_ENABLED=true
 API_KEYS=["key1","key2"]
 ```
 
-### Behaviour
+### Behavior
 
 - Every request must include `X-Api-Key: <key>`
 - Invalid keys return `401 Unauthorized`

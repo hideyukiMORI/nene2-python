@@ -42,9 +42,9 @@ my-api/
   pyproject.toml
 ```
 
-## 4. Eine Domain erstellen
+## 4. Eine Domäne erstellen
 
-Folgen Sie dem Tutorial [Eine neue Domain implementieren](../tutorials/first-domain.md).
+Folgen Sie dem Tutorial [Eine neue Domäne implementieren](../tutorials/first-domain.md).
 Verwenden Sie `InMemoryXxxRepository` während der Entwicklung — binden Sie `SqlAlchemyXxxRepository` ein, wenn Sie Persistenz benötigen.
 
 ## 5. Die Anwendung verdrahten

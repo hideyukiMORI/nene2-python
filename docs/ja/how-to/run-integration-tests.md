@@ -1,10 +1,10 @@
 # 実データベース統合テストの実行方法
 
 デフォルトの `uv run pytest` は SQLite / インメモリのみを対象とし、高速で外部依存が
-ない。`tests/integration/` 配下の別スイートは、フレームワークが対応を謳う方言である
-**実 PostgreSQL / MySQL** に対してリポジトリ層を検証する。これらは対応する URL の
+ありません。`tests/integration/` 配下の別スイートは、フレームワークが対応を謳う方言である
+**実 PostgreSQL / MySQL** に対してリポジトリ層を検証します。これらは対応する URL の
 環境変数が設定されている時だけ実行され、未設定なら**スキップ**される — デフォルトの
-実行が遅くなることはない。
+実行が遅くなることはありません。
 
 ## Docker でローカル実行
 
@@ -37,12 +37,12 @@ docker rm -f nene2-pg nene2-mysql
 
 [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) の `integration-db`
 ジョブが PostgreSQL / MySQL をサービスコンテナとして提供し、push / PR ごとに本
-スイートを実行する。これにより方言固有のリグレッション（例: PostgreSQL は `lastrowid`
-を持たず、かつて `save()` が誤った PK を返していた不具合 #747）が自動で検出される。
+スイートを実行します。これにより方言固有のリグレッション（例: PostgreSQL は `lastrowid`
+を持たず、かつて `save()` が誤った PK を返していた不具合 #747）が自動で検出されます。
 
 ## スキーマの作り方
 
 フィクスチャは SQLAlchemy の `Table` 定義（`tests/integration/conftest.py`）から
 スキーマを生成するため、同じ `Integer` autoincrement 主キーが PostgreSQL では
 `SERIAL`、MySQL では `AUTO_INCREMENT`、SQLite では `AUTOINCREMENT` になる — 方言別の
-手書き DDL は不要。各テストは新しく作成したテーブルで実行され、そのテーブルは終了後に破棄される。
+手書き DDL は不要。各テストは新しく作成したテーブルで実行され、そのテーブルは終了後に破棄されます。

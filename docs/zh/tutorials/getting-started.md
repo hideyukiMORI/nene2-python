@@ -1,6 +1,6 @@
 # nene2-python 入门指南
 
-本教程将帮助您在 5 分钟内使用 nene2-python 运行一个 Note CRUD API。
+本教程将帮助你在 5 分钟内使用 nene2-python 运行一个 Note CRUD API。
 
 ## 前提条件
 
@@ -51,5 +51,5 @@ uv run pytest
 
 ## 下一步
 
-- [实现新领域](first-domain.md) — 以 Tag 领域为例，逐层走通完整的架构栈
-- [配置参考](../reference/configuration.md) — 配置真实数据库或启用身份验证
+- [实现新领域](first-domain.md)——以 Tag 领域为例，逐层走通完整的架构栈
+- [配置参考](../reference/configuration.md)——配置真实数据库或启用认证

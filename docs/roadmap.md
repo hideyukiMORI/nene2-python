@@ -21,7 +21,7 @@ Reach feature parity with the PHP version of NENE2, then build on it with a fram
 | Example: Note / Tag / Comment | Full CRUD + UseCase + Handler + SQLite Repository | ✅ |
 | CI | GitHub Actions — pytest (466) / mypy / ruff / pip-audit, Python 3.12 + 3.14 | ✅ |
 | Documentation | Diátaxis + [FT INDEX](field-trials/INDEX.md) + [todo/current](todo/current.md) | ✅ |
-| Field trials | **FT1–FT282 (282 trials)** — exhaustive sweep complete; now in maintenance + on-demand mode ([methodology](explanation/field-trial-methodology.md)) | ✅ |
+| Field Trials | **FT1–FT282 (282 trials)** — exhaustive sweep complete; now in maintenance + on-demand mode ([methodology](explanation/field-trial-methodology.md)) | ✅ |
 
 ### Main features added since v1.8.67
 | Version range | Changes |

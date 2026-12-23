@@ -19,8 +19,8 @@ HTTP Handler はビジネスロジックを持ちません。**parse → use-cas
 ### Security First
 
 セキュリティは後付けではなく、設計上の制約です。
-- Pydantic による HTTP 境界の全入力検証
-- パラメータ化クエリのみ（SQL インジェクション防止）
+- Pydantic による HTTP 境界の全入力バリデーション
+- パラメーター化クエリのみ（SQL インジェクション防止）
 - `secrets.compare_digest` によるタイミング安全なトークン比較
 - すべてのレスポンスにミドルウェアでセキュリティヘッダーを付与
 
@@ -33,8 +33,8 @@ UseCase は HTTP・DB から独立しているため、MCP ツールとして直
 | PHP 版 | Python 版 | 備考 |
 |---|---|---|
 | `readonly class` | `@dataclass(frozen=True, slots=True)` | 不変 Value Object |
-| `ValidationException` + `ValidationError` | 同名クラス (`nene2.validation`) | 422 + Problem Details |
-| `PaginationQueryParser` | `nene2.http.PaginationQueryParser` | クエリパラメータ解析 |
+| `ValidationException` + `ValidationError` | 同名クラス（`nene2.validation`） | 422 + Problem Details |
+| `PaginationQueryParser` | `nene2.http.PaginationQueryParser` | クエリパラメーターパース |
 | `PaginationResponse` | `nene2.http.PaginationResponse` | ページネーションレスポンス |
 | `ProblemDetailsResponseFactory` | `nene2.http.problem_details_response()` | RFC 9457 |
 | `ErrorHandlerMiddleware` | `nene2.middleware.ErrorHandlerMiddleware` | 全例外をキャッチ |
@@ -49,7 +49,7 @@ UseCase は HTTP・DB から独立しているため、MCP ツールとして直
 | `AsyncUseCaseProtocol[I, O]` | PHP に相当するものがない — ネイティブなコルーチンのプロトコル |
 | OpenAPI の自動生成 | FastAPI が設定なしで Swagger UI / ReDoc を生成する |
 | ネイティブの async/await | FastAPI + uvicorn — 全体を通してノンブロッキング I/O |
-| MCP SDK | Anthropic の Python SDK がリファレンス実装である |
+| MCP SDK | Anthropic の Python SDK が参照実装である |
 | `mypy --strict` | 実用上、PHPStan level 8 より厳格 |
 
 ## ADR 一覧
@@ -61,6 +61,6 @@ UseCase は HTTP・DB から独立しているため、MCP ツールとして直
 - [ADR-0003: セキュリティファースト](../../adr/0003-security-first.md)
 - [ADR-0004: AI ファースト設計](../../adr/0004-ai-first-design.md)
 - [ADR-0005: ロギング](../../adr/0005-logging.md)
-- [ADR-0006: レートリミット](../../adr/0006-rate-limiting.md)
+- [ADR-0006: レート制限](../../adr/0006-rate-limiting.md)
 - [ADR-0009: MCP 設計](../../adr/0009-mcp-design.md)
 - [ADR-0010: AsyncUseCase パターン](../../adr/0010-async-use-case.md)

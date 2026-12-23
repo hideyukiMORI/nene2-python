@@ -1,7 +1,7 @@
-# How-to: 並行処理パターンの選び方
+# ハウツー: 並行処理パターンの選び方
 
 FT188（threading）〜 FT192（asyncio）の知見をまとめたガイド。
-nene2-python では **UseCase 層は HTTP に依存しない**ため、並行処理の選択は UseCase または HTTP ハンドラー層で行う。
+nene2-python では **UseCase 層は HTTP に依存しない**ため、並行処理の選択は UseCase または HTTP ハンドラー層で行います。
 
 ---
 
@@ -13,14 +13,14 @@ nene2-python では **UseCase 層は HTTP に依存しない**ため、並行処
 | イベントループをブロックせずに UseCase を実行 | `AsyncUseCaseProtocol` | FT6, FT14 |
 | CPU バウンドをスレッドに逃がす | `asyncio.to_thread()` または `ThreadPoolExecutor` | FT188, FT191 |
 | CPU バウンドをプロセスに逃がす | `ProcessPoolExecutor` / `multiprocessing` | FT190, FT191 |
-| バックグラウンドで外部コマンド | `subprocess`（`shell=False` + allowlist） | FT189 |
+| バックグラウンドで外部コマンド | `subprocess`（`shell=False` + 許可リスト） | FT189 |
 | 共有 in-memory キャッシュ | `TtlCache[V]`（スレッドセーフ） | FT119, FT171 |
 
 ---
 
 ## asyncio（FT192）
 
-FastAPI ルートは `async def` にできる。複数 I/O を並列化する場合:
+FastAPI ルートは `async def` にできます。複数 I/O を並列化する場合:
 
 ```python
 import asyncio
@@ -47,12 +47,12 @@ GIL 下では CPU 並列化には不向きだが、**ブロッキング I/O が 
 
 ## subprocess（FT189）
 
-**必須ルール**（CLAUDE.md / FT189 セキュリティ診断）:
+**必須ルール**（CLAUDE.md / FT189 セキュリティアセスメント）:
 
 1. `shell=False` のみ
-2. コマンド名を allowlist で検証
+2. コマンド名を許可リストで検証
 3. タイムアウトと stdout のサイズ上限を設定
-4. ruff の S603 には、allowlist 検証を済ませたうえでのみ `# noqa: S603` を付ける（理由を docstring に記載）
+4. ruff の S603 には、許可リスト検証を済ませたうえでのみ `# noqa: S603` を付ける（理由を docstring に記載）
 
 ---
 

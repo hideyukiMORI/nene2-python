@@ -1,6 +1,6 @@
-# Guide pratique : réponses en streaming
+# How-to : Réponses en streaming
 
-Schémas de streaming pour SSE, NDJSON et CSV avec `StreamingResponse`.
+Patterns de streaming pour SSE, NDJSON et CSV avec `StreamingResponse`.
 
 ---
 

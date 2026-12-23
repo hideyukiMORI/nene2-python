@@ -1,6 +1,6 @@
-# Guide pratique : middleware d'auth personnalisé et request.state
+# How-to : Middleware d'auth personnalisé et request.state
 
-Un schéma pour stocker les informations d'authentification/autorisation dans `request.state`
+Un pattern pour stocker les informations d'authentification/autorisation dans `request.state`
 depuis un middleware personnalisé et les récupérer dans les handlers via `Depends()`.
 
 ---
@@ -110,7 +110,7 @@ def admin_list_users(
 
 ## 5. Quand utiliser cette approche plutôt que BearerTokenMiddleware
 
-| Schéma | Utilisation | Stocke dans `request.state` |
+| Pattern | Utilisation | Stocke dans `request.state` |
 |---|---|---|
 | `BearerTokenMiddleware` + `make_require_auth()` | Vérifier/obtenir la chaîne du token | Non (via Depends) |
 | `JwtAuthMiddleware` personnalisé | Vérifier le payload JWT, construire AuthUser | Oui (`request.state.user`) |
@@ -125,7 +125,7 @@ def admin_list_users(
 
 ---
 
-## 6. Schéma de test
+## 6. Pattern de test
 
 ```python
 import jwt

@@ -1,13 +1,13 @@
-# How-to: バリデーションエラーを扱う
+# ハウツー: バリデーションエラーを扱う
 
 `nene2.validation` の `ValidationException` と `ValidationError` を使って、
-ドメインバリデーションエラーをクライアントに返す方法を説明する。
+ドメインバリデーションエラーをクライアントに返す方法を説明します。
 
 ---
 
 ## 1. ValidationCode を StrEnum で定義する
 
-フレームワークは標準エラーコードを定義しない。プロジェクトごとに `StrEnum` で定義する。
+フレームワークは標準エラーコードを定義しません。プロジェクトごとに `StrEnum` で定義します。
 
 ```python
 from enum import StrEnum
@@ -22,7 +22,7 @@ class ValidationCode(StrEnum):
 ```
 
 `StrEnum` を使うと:
-- `ValidationError` コンストラクタに直接渡せる（型安全）
+- `ValidationError` コンストラクターに直接渡せる（型安全）
 - JSON シリアライズ時に文字列値として出力される
 - IDE の補完・静的解析が効く
 
@@ -30,7 +30,7 @@ class ValidationCode(StrEnum):
 
 ## 2. 複数フィールドのバリデーション
 
-リストにエラーをためて、1 つの `ValidationException` としてまとめて raise する。
+リストにエラーをためて、1 つの `ValidationException` としてまとめて raise します。
 
 ```python
 from nene2.validation import ValidationError, ValidationException
@@ -49,7 +49,7 @@ def validate_registration(username: str, email: str, age: int) -> None:
         raise ValidationException(errors)
 ```
 
-レスポンス例 (422):
+レスポンス例（422）:
 
 ```json
 {
@@ -67,7 +67,7 @@ def validate_registration(username: str, email: str, age: int) -> None:
 
 ## 3. 単一フィールドのバリデーション
 
-`ValidationException.single()` を使うと、単一フィールドのエラーを 1 行で raise できる。
+`ValidationException.single()` を使うと、単一フィールドのエラーを 1 行で raise できます。
 
 ```python
 from nene2.validation import ValidationException
@@ -90,7 +90,7 @@ ValidationError("items.0.quantity", "1 以上を入力してください", Valid
 
 ## 5. @model_validator エラーの field は "request" になる
 
-Pydantic の `@model_validator(mode="after")` で `raise ValueError(...)` すると、`loc` が空タプルになる。nene2 の `request_validation_error_handler` は、これを `field: "request"` に対応付ける。
+Pydantic の `@model_validator(mode="after")` で `raise ValueError(...)` すると、`loc` が空タプルになります。nene2 の `request_validation_error_handler` は、これを `field: "request"` に対応付けます。
 
 ```python
 class RegisterBody(BaseModel):
@@ -118,14 +118,14 @@ class RegisterBody(BaseModel):
 }
 ```
 
-フロントエンドでは `field: "request"` をフォーム全体に対するエラーとして扱う。バリデーター側では、関係するフィールド名をエラーメッセージの文言に含める。
+フロントエンドでは `field: "request"` をフォーム全体に対するエラーとして扱います。バリデーター側では、関係するフィールド名をエラーメッセージの文言に含めます。
 
 ---
 
 ## 6. ErrorHandlerMiddleware との連携
 
 `nene2.middleware.ErrorHandlerMiddleware` をアプリに追加すると、
-`ValidationException` が自動で 422 Problem Details レスポンスに変換される。
+`ValidationException` が自動で 422 Problem Details レスポンスに変換されます。
 
 ```python
 from nene2.middleware import ErrorHandlerMiddleware
@@ -139,8 +139,8 @@ app.add_middleware(ErrorHandlerMiddleware)
 ## 7. 外部入力のデコード失敗を 400 で返す
 
 FastAPI の `Query()` / `Body()` では型変換に失敗すると 422 になるが、
-カーソル (Base64) やトークンなど「文字列として受け取ってから自前でデコードする」場合、
-デコード失敗の例外を捕捉しないと `ErrorHandlerMiddleware` が 500 として返す。
+カーソル（Base64）やトークンなど「文字列として受け取ってから自前でデコードする」場合、
+デコード失敗の例外をキャッチしないと `ErrorHandlerMiddleware` が 500 として返します。
 
 ```python
 from fastapi.responses import JSONResponse
@@ -155,5 +155,5 @@ def list_posts(after: str | None = Query(None)) -> JSONResponse:
         # 以降は cursor_id を使って処理
 ```
 
-`binascii.Error` などのデコード失敗は `ValueError` / `Exception` でまとめて捕捉し、
+`binascii.Error` などのデコード失敗は `ValueError` / `Exception` でまとめてキャッチし、
 `400 Bad Request` を返すのが適切（ユーザー入力ミスであり、サーバーエラーではない）。

@@ -1,9 +1,9 @@
-# How-to: メールアドレスのパースと parseaddr() の挙動
+# ハウツー: メールアドレスのパースと parseaddr() の挙動
 
 ## parseaddr() は寛容なパーサー
 
-`email.utils.parseaddr()` は RFC 2822 準拠のフォーマット（`"Name <addr@example.com>"` 形式）を解析しますが、
-**不正なアドレスを渡してもエラーを送出せず、アドレス部分が空または不正な形式のままのペアを返すことがあります**。
+`email.utils.parseaddr()` は RFC 2822 準拠のフォーマット（`"Name <addr@example.com>"` 形式）をパースしますが、
+**不正なアドレスを渡してもエラーを raise せず、アドレス部分が空または不正な形式のままのペアを返すことがあります**。
 
 ```python
 from email.utils import parseaddr
@@ -54,4 +54,4 @@ def sanitize_header(value: str) -> str:
 
 ## 関連 Issue
 
-- [FT182] #511: parseaddr() の寛容な挙動を How-to ドキュメントに記載
+- [FT182] #511: parseaddr() の寛容な挙動をハウツードキュメントに記載

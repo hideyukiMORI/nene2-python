@@ -24,7 +24,7 @@ app.add_middleware(RequestIdMiddleware)
 
 ---
 
-## 2. 在 endpoint 中输出日志
+## 2. 在端点中输出日志
 
 ```python
 import structlog
@@ -38,7 +38,7 @@ def create_order(body: OrderRequest) -> JSONResponse:
     ...
 ```
 
-`RequestLoggingMiddleware` 在请求开始时通过 `structlog.contextvars.bind_contextvars()` 绑定 `request_id`、`method` 和 `path`，因此 endpoint 内的每条日志都会自动携带这些字段。
+`RequestLoggingMiddleware` 在请求开始时通过 `structlog.contextvars.bind_contextvars()` 绑定 `request_id`、`method` 和 `path`，因此端点内的每条日志都会自动携带这些字段。
 
 ---
 

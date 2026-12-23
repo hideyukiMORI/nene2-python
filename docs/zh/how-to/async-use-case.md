@@ -56,7 +56,7 @@ async def get_user(
 
 ## 含外部依赖的 UseCase 的依赖注入
 
-如果 UseCase 依赖 repository 或外部客户端，也通过 Depends 注入这些依赖。
+如果 UseCase 依赖仓储或外部客户端，也通过 Depends 注入这些依赖。
 
 ```python
 class FetchUserUseCase:
@@ -122,7 +122,7 @@ inspect.iscoroutinefunction(use_case.execute)  # → True/False
 
 ## 同步数据库调用的阻塞问题
 
-在 `async def` handler 中调用同步数据库接口（例如 SQLAlchemy 同步 API）会阻塞事件循环，导致其他请求停滞。
+在 `async def` 处理器中调用同步数据库接口（例如 SQLAlchemy 同步 API）会阻塞事件循环，导致其他请求停滞。
 
 ```python
 # ❌ 在 async def 中调用同步数据库会阻塞
@@ -143,9 +143,9 @@ async def list_notes() -> JSONResponse:
     return JSONResponse(...)
 ```
 
-**方案二：使用 `def`（同步）handler**
+**方案二：使用 `def`（同步）处理器**
 
-如果使用同步数据库，不要将 handler 定义为 `async def`。FastAPI 会自动在线程池中运行 `def` handler。
+如果使用同步数据库，不要将处理器定义为 `async def`。FastAPI 会自动在线程池中运行 `def` 处理器。
 
 ```python
 # ✅ def handler + 同步数据库 = 无问题

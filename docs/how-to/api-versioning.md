@@ -89,6 +89,6 @@ the schema.
 
 ---
 
-## See also
+## Related
 
 - FT109: `docs/field-trials/2026-05-field-trial-109.md`

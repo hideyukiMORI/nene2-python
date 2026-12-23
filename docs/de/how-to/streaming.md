@@ -114,7 +114,7 @@ def stream() -> StreamingResponse: ...
 
 ## 5. Koexistenz mit Middleware
 
-nene2s `RequestIdMiddleware` und `SecurityHeadersMiddleware` gelten auch für eine `StreamingResponse`. Selbst beim Streaming enthalten die Antwort-Header eine `X-Request-Id`.
+nene2s `RequestIdMiddleware` und `SecurityHeadersMiddleware` gelten auch für eine `StreamingResponse`. Selbst beim Streaming enthalten die Response-Header eine `X-Request-Id`.
 
 ---
 

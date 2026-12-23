@@ -1,6 +1,6 @@
 # 实现新领域
 
-本教程带您从零开始添加 `Tag` 领域，按层逐步构建，直观展示 nene2-python 整洁架构的组织方式。
+本教程带你从零开始添加 `Tag` 领域，按层逐步构建，直观展示 nene2-python 整洁架构的组织方式。
 
 > **前提条件**：请先完成 [入门指南](getting-started.md)。
 
@@ -29,7 +29,7 @@ class Tag:
 
 `frozen=True` 使对象不可变；`slots=True` 减少内存开销。
 
-## 第 2 步：Repository 接口
+## 第 2 步：仓储接口
 
 在 `src/example/tag/repository.py` 中定义契约。
 
@@ -59,7 +59,7 @@ class TagRepositoryInterface(ABC):
 
 ## 第 3 步：InMemory 实现
 
-为测试提供内存中的 repository，无需数据库。
+为测试提供内存中的仓储，无需数据库。
 
 ```python
 class InMemoryTagRepository(TagRepositoryInterface):
@@ -97,9 +97,9 @@ class CreateTagUseCase:
         return self._repository.save(input_.name)
 ```
 
-## 第 5 步：HTTP Handler
+## 第 5 步：HTTP 处理器
 
-`src/example/tag/handler.py` — 仅三步：**解析 → UseCase → 响应**。
+`src/example/tag/handler.py`——仅三步：**解析 → UseCase → 响应**。
 
 ```python
 from fastapi import APIRouter
@@ -144,10 +144,10 @@ def test_create_tag() -> None:
 
 ## 完成
 
-您刚才构建的 Tag 领域与 `src/example/comment/` 中的 Comment 领域遵循相同的模式。
+你刚才构建的 Tag 领域与 `src/example/comment/` 中的 Comment 领域遵循相同的模式。
 完整的参考实现请参阅 `src/example/tag/`。
 
 ## 下一步
 
-- [添加新领域](../how-to/add-new-domain.md) — 按生产级质量添加领域的检查清单
-- [架构概览](../explanation/architecture.md) — 深入理解各层的职责
+- [添加新领域](../how-to/add-new-domain.md)——按生产级质量添加领域的检查清单
+- [架构概览](../explanation/architecture.md)——深入理解各层的职责

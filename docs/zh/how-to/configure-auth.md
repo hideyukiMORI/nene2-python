@@ -1,8 +1,8 @@
-# 配置身份验证
+# 配置认证
 
-nene2-python 支持 Bearer Token 和 API Key 两种身份验证方式，均以 middleware 形式实现，并通过环境变量启用。
+nene2-python 支持 Bearer 令牌和 API Key 两种认证方式，均以中间件形式实现，并通过环境变量启用。
 
-## Bearer Token
+## Bearer 令牌
 
 ### 启用
 
@@ -16,8 +16,8 @@ BEARER_TOKENS=["token1","token2","token3"]
 ### 行为
 
 - 每个请求必须包含 `Authorization: Bearer <token>`
-- Token 使用 `secrets.compare_digest` 进行比较（防时序攻击）
-- 无效 Token 返回 `401 Unauthorized`（RFC 9457 Problem Details）
+- 令牌使用 `secrets.compare_digest` 进行比较（防时序攻击）
+- 无效令牌返回 `401 Unauthorized`（RFC 9457 Problem Details）
 
 ### 示例
 
@@ -47,11 +47,11 @@ curl -H "X-Api-Key: key1" http://localhost:8080/notes
 
 ## 同时使用两种方式（AND 条件）
 
-当两个 middleware 都通过 `add_middleware` 添加时，请求必须同时通过**两项**检查（AND 条件）。只发送 Bearer Token 或只发送 API Key 都会返回 401。
+当两个中间件都通过 `add_middleware` 添加时，请求必须同时通过**两项**检查（AND 条件）。只发送 Bearer 令牌或只发送 API Key 都会返回 401。
 
-## 二选一认证（Bearer Token 或 API Key）
+## 二选一认证（Bearer 令牌或 API Key）
 
-如果您希望 Bearer Token 和 API Key 中**任意一种**通过即可，内置 middleware 无法通过组合实现这种逻辑。请实现一个自定义 middleware，复用现有的验证器：
+如果你希望 Bearer 令牌和 API Key 中**任意一种**通过即可，内置中间件无法通过组合实现这种逻辑。请实现一个自定义中间件，复用现有的验证器：
 
 ```python
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
@@ -126,9 +126,9 @@ class JwtTokenVerifier:
             raise TokenVerificationException(str(exc)) from exc
 ```
 
-将您的 verifier 直接传入 `BearerTokenMiddleware`。
+将你的 verifier 直接传入 `BearerTokenMiddleware`。
 
-## 从环境变量加载 Token
+## 从环境变量加载令牌
 
 使用 `LocalTokenVerifier.from_env()` 避免每次手写拆分和去空格的样板代码。它读取以逗号分隔的列表，而不是 `AppSettings` 所要求的 JSON 数组：
 
@@ -146,7 +146,7 @@ app.add_middleware(
 )
 ```
 
-如果变量未设置或为空，允许列表就是空的 — 所有请求都会被拒绝。
+如果变量未设置或为空，白名单就是空的——所有请求都会被拒绝。
 
 ## 从认证中排除路径
 
@@ -162,9 +162,9 @@ app.add_middleware(
 
 `ApiKeyAuthMiddleware` 支持相同的参数。
 
-## MCP 服务器 — 在缺少 Token 时快速失败
+## MCP 服务器——在缺少令牌时快速失败
 
-当 MCP 服务器通过 `HttpxMcpClient` 调用受 Bearer Token 保护的 API 时，应在启动时检查 Token 是否已设置，而不是等到调用时才发现 Token 缺失：
+当 MCP 服务器通过 `HttpxMcpClient` 调用受 Bearer 令牌保护的 API 时，应在启动时检查令牌是否已设置，而不是等到调用时才发现令牌缺失：
 
 ```python
 import os
@@ -178,7 +178,7 @@ client = HttpxMcpClient(token)
 
 ## 自定义 TokenIssuer（例如 JWT）
 
-实现 `TokenIssuerProtocol` 来签发 Token（例如用于登录 endpoint）。
+实现 `TokenIssuerProtocol` 来签发令牌（例如用于登录端点）。
 
 ```python
 from nene2.auth import TokenIssuerProtocol

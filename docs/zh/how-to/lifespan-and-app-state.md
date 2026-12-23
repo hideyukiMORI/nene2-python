@@ -136,7 +136,7 @@ def get_item(
 
 **全局变量 vs. app.state**：
 
-| 方式 | 优点 | 缺点 |
+| 方案 | 优点 | 缺点 |
 |---|---|---|
 | 全局变量 | 简单 | 测试间共享状态 |
 | `app.state` | 每个测试可通过独立 `TestClient` 重置 | 需要 `type: ignore` |
@@ -145,10 +145,10 @@ def get_item(
 
 ## 5. 在 lifespan 内设置 app.state 的值
 
-在 `lifespan` 内设置 `app.state` 的值。旧的 `startup` 事件 API 在 FastAPI 0.93+ 中已废弃。
+在 `lifespan` 内设置 `app.state` 的值。旧的 `startup` 事件 API 在 FastAPI 0.93+ 中已弃用。
 
 ```python
-# ❌ 旧 API（已废弃）
+# ❌ 旧 API（已弃用）
 @app.on_event("startup")
 async def startup() -> None:
     app.state.db = await create_db_connection()

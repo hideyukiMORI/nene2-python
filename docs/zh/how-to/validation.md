@@ -1,6 +1,6 @@
-# 操作指南：处理验证错误
+# 操作指南：处理校验错误
 
-如何使用 `nene2.validation` 中的 `ValidationException` 和 `ValidationError` 向客户端返回领域验证错误。
+如何使用 `nene2.validation` 中的 `ValidationException` 和 `ValidationError` 向客户端返回领域校验错误。
 
 ---
 
@@ -27,7 +27,7 @@ class ValidationCode(StrEnum):
 
 ---
 
-## 2. 验证多个字段
+## 2. 校验多个字段
 
 将错误累积到列表中，然后一次性抛出 `ValidationException`。
 
@@ -64,7 +64,7 @@ def validate_registration(username: str, email: str, age: int) -> None:
 
 ---
 
-## 3. 验证单个字段
+## 3. 校验单个字段
 
 使用 `ValidationException.single()`，只需一行代码即可抛出单字段错误。
 
@@ -117,7 +117,7 @@ class RegisterBody(BaseModel):
 }
 ```
 
-在前端中，将 `field: "request"` 视为整个表单的错误。在验证器中，请在错误消息文本中包含相关字段名。
+在前端中，将 `field: "request"` 视为整个表单的错误。在校验器中，请在错误消息文本中包含相关字段名。
 
 ---
 
@@ -136,7 +136,7 @@ app.add_middleware(ErrorHandlerMiddleware)
 
 ## 7. 对外部输入解码失败返回 400
 
-FastAPI 的 `Query()` / `Body()` 在类型转换失败时会返回 422。但对于"以字符串接收并自行解码"的内容 — 如游标（Base64）、Token 等 — 若不捕获解码异常，`ErrorHandlerMiddleware` 会将其作为 500 返回。
+FastAPI 的 `Query()` / `Body()` 在类型转换失败时会返回 422。但对于“以字符串接收并自行解码”的内容——如游标（Base64）、令牌等——若不捕获解码异常，`ErrorHandlerMiddleware` 会将其作为 500 返回。
 
 ```python
 from fastapi.responses import JSONResponse
@@ -151,4 +151,4 @@ def list_posts(after: str | None = Query(None)) -> JSONResponse:
         # 继续使用 cursor_id
 ```
 
-通过 `ValueError` / `Exception` 等基类捕获 `binascii.Error` 之类的解码失败，返回 `400 Bad Request` — 这是用户输入错误，而非服务器错误。
+通过 `ValueError` / `Exception` 等基类捕获 `binascii.Error` 之类的解码失败，返回 `400 Bad Request`——这是用户输入错误，而非服务器错误。

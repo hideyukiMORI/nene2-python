@@ -56,7 +56,7 @@ app.include_router(make_your_router(
 ```
 tests/example/<domain>/
   __init__.py
-  test_<domain>_use_case.py     # UseCase 単体テスト（DB なし）
+  test_<domain>_use_case.py     # UseCase ユニットテスト（DB なし）
   test_<domain>_repository.py   # Repository 契約テスト（InMemory + SQLAlchemy）
   test_<domain>_http.py         # HTTP 統合テスト（TestClient）
 ```
@@ -81,7 +81,7 @@ uv run ruff format --check src/ tests/
 | エンティティクラス | PascalCase | `Note`, `Tag`, `Comment` |
 | UseCase 入力 DTO | `XxxInput` | `CreateNoteInput` |
 | 例外 | `XxxNotFoundException` | `NoteNotFoundException` |
-| ハンドラーファクトリ | `make_xxx_router()` | `make_note_router()` |
+| ハンドラーファクトリー | `make_xxx_router()` | `make_note_router()` |
 
 ## 参考実装
 

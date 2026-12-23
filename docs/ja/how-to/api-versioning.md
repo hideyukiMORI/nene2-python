@@ -1,4 +1,4 @@
-# How-to: API バージョニング
+# ハウツー: API バージョニング
 
 FastAPI の `APIRouter` + `prefix` でエンドポイントを `/v1`, `/v2` に分離するパターン。
 
@@ -26,14 +26,14 @@ app.include_router(v1_router)
 app.include_router(v2_router)
 ```
 
-`APIRouter` の `prefix` はルーター内のパスに **自動的に付加**される。
+`APIRouter` の `prefix` はルーター内のパスに **自動的に付加**されます。
 ルーター内のパスに `/v1` は書かない（書くと二重になる）。
 
 ---
 
 ## ドメイン層は共有、HTTP 層でバージョン差分を吸収
 
-バージョン間の共有ロジックはドメイン層に置き、各バージョンの Pydantic モデルで差分を表現する。
+バージョン間の共有ロジックはドメイン層に置き、各バージョンの Pydantic モデルで差分を表現します。
 
 ```python
 # ドメイン層（バージョン非依存）
@@ -83,10 +83,10 @@ class UserResponseV2(BaseModel):
 ## OpenAPI スキーマ
 
 `tags=["v1"]` / `tags=["v2"]` を `APIRouter` に指定すると Swagger UI でバージョンごとに
-グループ化される。スキーマには `UserResponseV1` / `UserResponseV2` が個別に定義される。
+グループ化されます。スキーマには `UserResponseV1` / `UserResponseV2` が個別に定義されます。
 
 ---
 
-## 参照
+## 関連
 
 - FT109: `docs/field-trials/2026-05-field-trial-109.md`

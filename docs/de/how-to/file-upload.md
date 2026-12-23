@@ -48,9 +48,9 @@ async def upload_image(file: UploadFile) -> JSONResponse:
 
 ---
 
-## 3. Validierung anhand von Magic Bytes (Dateisignatur)
+## 3. Validierung anhand von Magic-Bytes (Dateisignatur)
 
-Der Content-Type-Header kann gefälscht werden. Überprüfen Sie das Dateiformat anhand seiner führenden Bytes (Magic Bytes).
+Der Content-Type-Header kann gefälscht werden. Überprüfen Sie das Dateiformat anhand seiner führenden Bytes (Magic-Bytes).
 
 ```python
 MAGIC_BYTES: dict[bytes, str] = {
@@ -116,7 +116,7 @@ from io import BytesIO
 from fastapi.testclient import TestClient
 
 def test_upload_image() -> None:
-    # minimales gültiges JPEG (JPEG Magic Bytes)
+    # minimales gültiges JPEG (JPEG Magic-Bytes)
     fake_jpeg = b"\xff\xd8\xff" + b"\x00" * 100
     r = client.post(
         "/images",

@@ -42,7 +42,7 @@ tests/
 
 ### UseCase 单元测试
 
-无数据库，无 HTTP — 使用 InMemory repository，速度最快。
+无数据库，无 HTTP——使用 InMemory 仓储，速度最快。
 
 ```python
 def test_create_note() -> None:
@@ -51,7 +51,7 @@ def test_create_note() -> None:
     assert note.title == "t"
 ```
 
-### Repository 契约测试
+### 仓储契约测试
 
 `@pytest.fixture(params=["inmemory", "sqlalchemy"])` 对两种实现运行相同的断言。
 
@@ -66,7 +66,7 @@ def test_save_and_find(repo) -> None:
 
 ### HTTP 集成测试
 
-使用 FastAPI 的 `TestClient`，测试从 HTTP 到 repository 的完整栈。
+使用 FastAPI 的 `TestClient`，测试从 HTTP 到仓储的完整栈。
 
 ```python
 def test_create_note_returns_201() -> None:
@@ -133,7 +133,7 @@ def test_handler_logs(caplog: pytest.LogCaptureFixture) -> None:
     assert any("processing echo" in r.message for r in caplog.records)
 ```
 
-**注意**：`caplog.records` 返回标准库的 `LogRecord` 对象。通过 `structlog.contextvars.bind_contextvars()` 绑定的字段（如 `request_id`）不能直接通过 `record.request_id` 访问 — 它们会作为格式化后的消息字符串的一部分出现。
+**注意**：`caplog.records` 返回标准库的 `LogRecord` 对象。通过 `structlog.contextvars.bind_contextvars()` 绑定的字段（如 `request_id`）不能直接通过 `record.request_id` 访问——它们会作为格式化后的消息字符串的一部分出现。
 
 ## TestClient HTTP 方法与 json 参数
 

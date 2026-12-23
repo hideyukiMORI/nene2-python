@@ -1,10 +1,10 @@
-# Guide pratique : upload de fichiers
+# How-to : Téléversement de fichiers
 
-Schémas d'upload de fichiers avec `UploadFile` de FastAPI.
+Patterns de téléversement de fichiers avec `UploadFile` de FastAPI.
 
 ---
 
-## 1. Schéma de base
+## 1. Pattern de base
 
 ```python
 from fastapi import FastAPI, UploadFile

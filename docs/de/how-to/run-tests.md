@@ -40,9 +40,9 @@ tests/
 
 ## Testtypen
 
-### UseCase-Unit-Tests
+### Use-Case-Unit-Tests
 
-Keine Datenbank, kein HTTP — sie verwenden InMemory-Repositories. Am schnellsten.
+Keine Datenbank, kein HTTP — sie verwenden InMemory-Repositorys. Am schnellsten.
 
 ```python
 def test_create_note() -> None:
@@ -124,7 +124,7 @@ from nene2.log import configure_for_testing
 configure_for_testing()
 ```
 
-Prüfen Sie dann in den Tests die Nachrichtenstrings mit Assertions:
+Prüfen Sie dann in den Tests die Nachrichten-Strings mit Assertions:
 
 ```python
 def test_handler_logs(caplog: pytest.LogCaptureFixture) -> None:
@@ -133,7 +133,7 @@ def test_handler_logs(caplog: pytest.LogCaptureFixture) -> None:
     assert any("processing echo" in r.message for r in caplog.records)
 ```
 
-**Hinweis**: `caplog.records` gibt stdlib-`LogRecord`-Objekte zurück. Mit `structlog.contextvars.bind_contextvars()` gebundene Felder (wie `request_id`) sind nicht direkt als `record.request_id` zugänglich — sie erscheinen stattdessen als Teil des formatierten Nachrichtenstrings.
+**Hinweis**: `caplog.records` gibt stdlib-`LogRecord`-Objekte zurück. Mit `structlog.contextvars.bind_contextvars()` gebundene Felder (wie `request_id`) sind nicht direkt als `record.request_id` zugänglich — sie erscheinen stattdessen als Teil des formatierten Nachrichten-Strings.
 
 ## TestClient-HTTP-Methoden und der json-Parameter
 
@@ -151,7 +151,7 @@ r = client.delete("/items/bulk", json={"ids": [1, 2]})  # TypeError
 r = client.request("DELETE", "/items/bulk", json={"ids": [1, 2]})
 ```
 
-**Designhinweis**: Das Übergeben eines Request-Bodys an DELETE ist gemäß RFC 9110 „nicht empfohlen“ (einige Server ignorieren ihn). Erwägen Sie für Massenlöschungen alternativ auch das Muster `POST /items/bulk-delete`.
+**Designhinweis**: Das Übergeben eines Request-Bodys an DELETE ist gemäß RFC 9110 „nicht empfohlen“ (einige Server ignorieren ihn). Erwägen Sie für Bulk-Löschungen alternativ auch das Muster `POST /items/bulk-delete`.
 
 ---
 
@@ -159,10 +159,10 @@ r = client.request("DELETE", "/items/bulk", json={"ids": [1, 2]})
 
 | Bereich | Ziel |
 |---|---|
-| Gesamt | ≥ 80% (in der CI erzwungen via `pytest --cov-fail-under=80`) |
-| UseCase / Domain | ≥ 90% (in der CI erzwungen für `example/*/use_case.py`, `entity.py`, `async_use_case.py`) |
+| Gesamt | ≥ 80 % (in der CI erzwungen via `pytest --cov-fail-under=80`) |
+| Use-Case / Domäne | ≥ 90 % (in der CI erzwungen für `example/*/use_case.py`, `entity.py`, `async_use_case.py`) |
 
-Aktuelle Basis: **466 Tests**, ~93% Gesamtcoverage.
+Aktuelle Basis: **466 Tests**, ~93 % Gesamtcoverage.
 
 ## Statische Analyse
 

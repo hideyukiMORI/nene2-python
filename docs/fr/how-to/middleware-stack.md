@@ -1,4 +1,4 @@
-# Guide pratique : configurer correctement la pile de middlewares
+# How-to : Configurer correctement la pile de middlewares
 
 ## Recommandé : utiliser `setup_middlewares()`
 
@@ -24,7 +24,7 @@ Pile résultante (externe → interne) :
 CORS → RequestId → SecurityHeaders → SizeLimit → Throttle → RequestLogging → ErrorHandler
 ```
 
-N'utilisez le schéma d'enregistrement manuel ci-dessous que si vous avez besoin d'un middleware
+N'utilisez le pattern d'enregistrement manuel ci-dessous que si vous avez besoin d'un middleware
 personnalisé.
 
 ---

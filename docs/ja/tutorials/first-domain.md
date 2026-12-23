@@ -145,7 +145,7 @@ def test_create_tag() -> None:
 
 ## 完了
 
-実装した Tag ドメインは Comment ドメイン (`src/example/comment/`) と同じ構造です。
+実装した Tag ドメインは Comment ドメイン（`src/example/comment/`）と同じ構造です。
 実際の実装は `src/example/tag/` を参照してください。
 
 ## 次のステップ

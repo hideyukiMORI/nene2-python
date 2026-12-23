@@ -1,10 +1,10 @@
 # Ajouter un nouveau domaine
 
-Une checklist pour ajouter un nouveau domaine en suivant le même schéma que Note, Tag et Comment.
+Une liste de contrôle pour ajouter un nouveau domaine en suivant le même pattern que Note, Tag et Comment.
 
-## Checklist
+## Liste de contrôle
 
-### 1. Créer le package du domaine
+### 1. Créer le paquet du domaine
 
 ```bash
 mkdir -p src/example/<domain>
@@ -18,7 +18,7 @@ touch src/example/<domain>/__init__.py
 | `entity.py` | Entité sous forme de `@dataclass(frozen=True, slots=True)` |
 | `repository.py` | `XxxRepositoryInterface(ABC)` + `InMemoryXxxRepository` |
 | `exceptions.py` | `XxxNotFoundException` + `XxxNotFoundExceptionHandler` |
-| `use_case.py` | 5 UseCases (List / Get / Create / Update / Delete) + DTOs Input/Output |
+| `use_case.py` | 5 UseCases (List / Get / Create / Update / Delete) + DTO Input/Output |
 | `handler.py` | `make_xxx_router()` — parse → use-case → response |
 | `sqlalchemy_repository.py` | Implémentation du backend SQL |
 
@@ -61,7 +61,7 @@ tests/example/<domain>/
   test_<domain>_http.py         # Tests d'intégration HTTP (TestClient)
 ```
 
-### 6. Enregistrer les outils MCP (optionnel)
+### 6. Enregistrer les outils MCP (facultatif)
 
 Ajoutez les enregistrements de UseCase à `create_mcp_server()` dans `src/example/mcp.py`.
 

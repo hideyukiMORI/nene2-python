@@ -1,4 +1,4 @@
-# How-to: FastAPI Depends-Muster
+# How-to: FastAPI-Depends-Muster
 
 So verwenden Sie FastAPIs `Depends()` – mit der Konvention, einheitlich den `Annotated`-Stil zu nutzen.
 

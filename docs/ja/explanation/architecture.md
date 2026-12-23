@@ -24,10 +24,10 @@ nene2-python はクリーンアーキテクチャに基づいており、依存�
 
 ### HTTP Handler
 
-- **唯一の責務**: リクエストを解析し UseCase を呼び、レスポンスを返す
+- **唯一の責務**: リクエストをパースし UseCase を呼び、レスポンスを返す
 - Pydantic `BaseModel` でリクエストボディを検証（HTTP 境界のみ）
 - ドメインロジックを持たない
-- `make_xxx_router()` ファクトリ関数がルーターを返す
+- `make_xxx_router()` ファクトリー関数がルーターを返す
 
 ```python
 @router.post("", status_code=201)
@@ -52,7 +52,7 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 
 ### ConcreteRepository
 
-- SQLAlchemy Core（ORM なし）でパラメータ化クエリを実行
+- SQLAlchemy Core（ORM なし）でパラメーター化クエリを実行
 - クエリは `SqlAlchemyQueryExecutor` を介して実行
 - テーブルスキーマ: example アプリは `src/example/schema.py` で一元管理。新規プロジェクトでは各ドメインの `sqlalchemy_repository.py` に `ensure_schema()` を定義し `create_app()` から順番に呼ぶ
 
@@ -64,7 +64,7 @@ async def create_note(body: CreateNoteBody) -> JSONResponse:
 CORSMiddleware               CORS
 ApiKeyAuthMiddleware         認証 (API Key)
 BearerTokenMiddleware        認証 (Bearer Token)
-ThrottleMiddleware           レートリミット
+ThrottleMiddleware           レート制限
 RequestSizeLimitMiddleware   ペイロードサイズ制限
 RequestLoggingMiddleware     リクエストロギング
 RequestIdMiddleware          リクエスト ID 付与
@@ -74,10 +74,10 @@ ErrorHandlerMiddleware       例外 → RFC 9457 Problem Details 変換
 
 ## DI パターン
 
-FastAPI の `Depends` は HTTP 境界のみで使用します。UseCase とリポジトリは、`app.py` でコンストラクタインジェクションによって組み立てます。
+FastAPI の `Depends` は HTTP 境界のみで使用します。UseCase とリポジトリは、`app.py` でコンストラクターインジェクションによって組み立てます。
 
 ```python
-# app.py — ワイヤリング
+# app.py — 配線
 note_repo = SqlAlchemyNoteRepository(executor)
 app.include_router(make_note_router(
     list_use_case=ListNotesUseCase(note_repo),

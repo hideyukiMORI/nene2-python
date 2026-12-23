@@ -16,8 +16,8 @@ function navZh() {
   return [
     { text: '教程',     link: '/zh/tutorials/getting-started', activeMatch: '/zh/tutorials/' },
     { text: '操作指南', link: '/zh/how-to/add-new-domain',     activeMatch: '/zh/how-to/' },
-    { text: '概念解析', link: '/zh/explanation/architecture',  activeMatch: '/zh/explanation/' },
-    { text: '参考文档', link: '/zh/reference/configuration',   activeMatch: '/zh/reference/' },
+    { text: '原理说明', link: '/zh/explanation/architecture',  activeMatch: '/zh/explanation/' },
+    { text: '参考', link: '/zh/reference/configuration',   activeMatch: '/zh/reference/' },
     { text: 'v1.0.0', items: [{ text: 'Releases', link: 'https://github.com/hideyukiMORI/nene2-python/releases' }] },
   ]
 }
@@ -26,7 +26,7 @@ function navDe() {
   return [
     { text: 'Tutorial',     link: '/de/tutorials/getting-started', activeMatch: '/de/tutorials/' },
     { text: 'Anleitungen',  link: '/de/how-to/add-new-domain',     activeMatch: '/de/how-to/' },
-    { text: 'Erklärungen',  link: '/de/explanation/architecture',  activeMatch: '/de/explanation/' },
+    { text: 'Erläuterungen',  link: '/de/explanation/architecture',  activeMatch: '/de/explanation/' },
     { text: 'Referenz',     link: '/de/reference/configuration',   activeMatch: '/de/reference/' },
     { text: 'v1.0.0', items: [{ text: 'Releases', link: 'https://github.com/hideyukiMORI/nene2-python/releases' }] },
   ]
@@ -52,20 +52,20 @@ function sidebarFr() {
       { text: 'Mise en place', items: [
         { text: 'Nouveau projet',                         link: '/fr/how-to/new-project' },
         { text: 'Ajouter un domaine',                    link: '/fr/how-to/add-new-domain' },
-        { text: 'Implémenter un dépôt SQLAlchemy',       link: '/fr/how-to/sqlalchemy-repository' },
+        { text: 'Implémenter un repository SQLAlchemy',       link: '/fr/how-to/sqlalchemy-repository' },
         { text: 'Configurer l\'authentification',        link: '/fr/how-to/configure-auth' },
         { text: 'Middleware d\'auth personnalisé',        link: '/fr/how-to/custom-auth-middleware' },
         { text: 'Configurer MCP',                        link: '/fr/howto/mcp-setup' },
       ]},
-      { text: 'Patrons', items: [
-        { text: 'Patrons de réponse',         link: '/fr/how-to/response-patterns' },
+      { text: 'Patterns', items: [
+        { text: 'Patterns de réponse',         link: '/fr/how-to/response-patterns' },
         { text: 'Gérer les erreurs de validation', link: '/fr/how-to/validation' },
         { text: 'RFC 9457 Problem Details',   link: '/fr/how-to/problem-details' },
         { text: 'Injection de dépendances',   link: '/fr/how-to/dependency-injection' },
-        { text: 'Ordre du middleware',         link: '/fr/how-to/middleware-stack' },
+        { text: 'Ordre des middlewares',         link: '/fr/how-to/middleware-stack' },
         { text: 'Lifespan & app.state',        link: '/fr/how-to/lifespan-and-app-state' },
         { text: 'UseCase asynchrone',          link: '/fr/how-to/async-use-case' },
-        { text: 'Patrons de concurrence',      link: '/fr/how-to/concurrency-patterns' },
+        { text: 'Patterns de concurrence',      link: '/fr/how-to/concurrency-patterns' },
         { text: 'Tâches en arrière-plan',      link: '/fr/how-to/background-tasks' },
         { text: 'Événements de domaine',       link: '/fr/how-to/domain-events' },
         { text: 'Suppression logique',         link: '/fr/how-to/soft-delete' },
@@ -78,7 +78,7 @@ function sidebarFr() {
         { text: 'Journalisation structurée',   link: '/fr/how-to/structured-logging' },
         { text: 'Webhook & HMAC',              link: '/fr/how-to/webhook' },
         { text: 'Decimal & saisie Unicode',    link: '/fr/how-to/decimal-unicode-input' },
-        { text: 'Analyse d\'e-mail',           link: '/fr/how-to/email-address-parsing' },
+        { text: 'Analyse d\'email',           link: '/fr/how-to/email-address-parsing' },
       ]},
       { text: 'Tests & déploiement', items: [
         { text: 'Exécuter les tests',          link: '/fr/how-to/run-tests' },
@@ -90,12 +90,12 @@ function sidebarFr() {
       { text: 'Architecture',                        link: '/fr/explanation/architecture' },
       { text: 'Philosophie de conception',           link: '/fr/explanation/design-philosophy' },
       { text: 'Un UseCase, deux surfaces',           link: '/fr/explanation/one-usecase-two-surfaces' },
-      { text: 'Méthodologie des essais terrain',     link: '/fr/explanation/field-trial-methodology' },
+      { text: 'Méthodologie des Field Trials',     link: '/fr/explanation/field-trial-methodology' },
     ]}],
     '/fr/reference/': [{ text: 'Référence', items: [
       { text: 'Configuration',         link: '/fr/reference/configuration' },
       { text: 'Modules du framework',  link: '/fr/reference/framework-modules' },
-      { text: 'REST API',              link: '/fr/reference/api' },
+      { text: 'API REST',              link: '/fr/reference/api' },
     ]}],
   }
 }
@@ -103,22 +103,22 @@ function sidebarFr() {
 function sidebarZh() {
   return {
     '/zh/tutorials/': [{ text: '教程', items: [
-      { text: '快速上手',        link: '/zh/tutorials/getting-started' },
+      { text: '入门',        link: '/zh/tutorials/getting-started' },
       { text: '实现第一个领域',  link: '/zh/tutorials/first-domain' },
     ]}],
     '/zh/how-to/': [
       { text: '基础操作', items: [
         { text: '新建项目',                link: '/zh/how-to/new-project' },
         { text: '添加新领域',              link: '/zh/how-to/add-new-domain' },
-        { text: '实现 SQLAlchemy 存储库',  link: '/zh/how-to/sqlalchemy-repository' },
-        { text: '配置身份认证',            link: '/zh/how-to/configure-auth' },
+        { text: '实现 SQLAlchemy 仓储',  link: '/zh/how-to/sqlalchemy-repository' },
+        { text: '配置认证',            link: '/zh/how-to/configure-auth' },
         { text: '自定义认证中间件',        link: '/zh/how-to/custom-auth-middleware' },
         { text: '配置 MCP',               link: '/zh/howto/mcp-setup' },
       ]},
       { text: '开发模式', items: [
         { text: '响应模式',        link: '/zh/how-to/response-patterns' },
-        { text: '处理验证错误',    link: '/zh/how-to/validation' },
-        { text: 'RFC 9457 问题详情',link: '/zh/how-to/problem-details' },
+        { text: '处理校验错误',    link: '/zh/how-to/validation' },
+        { text: 'RFC 9457 Problem Details',link: '/zh/how-to/problem-details' },
         { text: '依赖注入',        link: '/zh/how-to/dependency-injection' },
         { text: '中间件栈配置',    link: '/zh/how-to/middleware-stack' },
         { text: 'Lifespan 与 app.state', link: '/zh/how-to/lifespan-and-app-state' },
@@ -127,7 +127,7 @@ function sidebarZh() {
         { text: '后台任务',        link: '/zh/how-to/background-tasks' },
         { text: '领域事件模式',    link: '/zh/how-to/domain-events' },
         { text: '软删除（逻辑删除）',link: '/zh/how-to/soft-delete' },
-        { text: 'API 版本控制',    link: '/zh/how-to/api-versioning' },
+        { text: 'API 版本管理',    link: '/zh/how-to/api-versioning' },
         { text: 'CORS 配置',       link: '/zh/how-to/cors' },
       ]},
       { text: 'I/O、数据与输入', items: [
@@ -136,7 +136,7 @@ function sidebarZh() {
         { text: '结构化日志',      link: '/zh/how-to/structured-logging' },
         { text: 'Webhook 与 HMAC', link: '/zh/how-to/webhook' },
         { text: 'Decimal 与 Unicode 输入', link: '/zh/how-to/decimal-unicode-input' },
-        { text: '电子邮件地址解析',link: '/zh/how-to/email-address-parsing' },
+        { text: '邮件地址解析',link: '/zh/how-to/email-address-parsing' },
       ]},
       { text: '测试与发布', items: [
         { text: '运行测试',        link: '/zh/how-to/run-tests' },
@@ -144,13 +144,13 @@ function sidebarZh() {
         { text: '发布到 PyPI',     link: '/zh/how-to/release-and-publish' },
       ]},
     ],
-    '/zh/explanation/': [{ text: '概念解析', items: [
-      { text: '架构概述',              link: '/zh/explanation/architecture' },
-      { text: '设计理念',              link: '/zh/explanation/design-philosophy' },
-      { text: '一个 UseCase，两个接口',link: '/zh/explanation/one-usecase-two-surfaces' },
-      { text: '现场试验方法论',        link: '/zh/explanation/field-trial-methodology' },
+    '/zh/explanation/': [{ text: '原理说明', items: [
+      { text: '架构概览',              link: '/zh/explanation/architecture' },
+      { text: '设计哲学',              link: '/zh/explanation/design-philosophy' },
+      { text: '一个 UseCase，两个接入面',link: '/zh/explanation/one-usecase-two-surfaces' },
+      { text: 'Field Trial 方法论',        link: '/zh/explanation/field-trial-methodology' },
     ]}],
-    '/zh/reference/': [{ text: '参考文档', items: [
+    '/zh/reference/': [{ text: '参考', items: [
       { text: '配置参考',      link: '/zh/reference/configuration' },
       { text: '框架模块',      link: '/zh/reference/framework-modules' },
       { text: 'REST API',      link: '/zh/reference/api' },
@@ -162,12 +162,12 @@ function sidebarDe() {
   return {
     '/de/tutorials/': [{ text: 'Tutorials', items: [
       { text: 'Erste Schritte',          link: '/de/tutorials/getting-started' },
-      { text: 'Erste Domain implementieren', link: '/de/tutorials/first-domain' },
+      { text: 'Erste Domäne implementieren', link: '/de/tutorials/first-domain' },
     ]}],
     '/de/how-to/': [
       { text: 'Einstieg', items: [
         { text: 'Neues Projekt',                       link: '/de/how-to/new-project' },
-        { text: 'Neue Domain hinzufügen',              link: '/de/how-to/add-new-domain' },
+        { text: 'Neue Domäne hinzufügen',              link: '/de/how-to/add-new-domain' },
         { text: 'SQLAlchemy-Repository implementieren',link: '/de/how-to/sqlalchemy-repository' },
         { text: 'Authentifizierung konfigurieren',     link: '/de/how-to/configure-auth' },
         { text: 'Eigene Auth-Middleware',              link: '/de/how-to/custom-auth-middleware' },
@@ -177,13 +177,13 @@ function sidebarDe() {
         { text: 'Antwortmuster',           link: '/de/how-to/response-patterns' },
         { text: 'Validierungsfehler',      link: '/de/how-to/validation' },
         { text: 'RFC 9457 Problem Details',link: '/de/how-to/problem-details' },
-        { text: 'Abhängigkeitsinjektion',  link: '/de/how-to/dependency-injection' },
+        { text: 'Dependency-Injection',  link: '/de/how-to/dependency-injection' },
         { text: 'Middleware-Stack',        link: '/de/how-to/middleware-stack' },
         { text: 'Lifespan & app.state',    link: '/de/how-to/lifespan-and-app-state' },
-        { text: 'Asynchrone UseCases',     link: '/de/how-to/async-use-case' },
-        { text: 'Parallelitätsmuster',     link: '/de/how-to/concurrency-patterns' },
+        { text: 'Asynchrone Use-Cases',     link: '/de/how-to/async-use-case' },
+        { text: 'Nebenläufigkeitsmuster',     link: '/de/how-to/concurrency-patterns' },
         { text: 'Hintergrundaufgaben',     link: '/de/how-to/background-tasks' },
-        { text: 'Domänenereignisse',       link: '/de/how-to/domain-events' },
+        { text: 'Domänen-Events',       link: '/de/how-to/domain-events' },
         { text: 'Soft Delete',             link: '/de/how-to/soft-delete' },
         { text: 'API-Versionierung',       link: '/de/how-to/api-versioning' },
         { text: 'CORS',                    link: '/de/how-to/cors' },
@@ -202,16 +202,16 @@ function sidebarDe() {
         { text: 'Auf PyPI veröffentlichen',link: '/de/how-to/release-and-publish' },
       ]},
     ],
-    '/de/explanation/': [{ text: 'Erklärungen', items: [
+    '/de/explanation/': [{ text: 'Erläuterungen', items: [
       { text: 'Architekturübersicht',          link: '/de/explanation/architecture' },
       { text: 'Designphilosophie',             link: '/de/explanation/design-philosophy' },
-      { text: 'Ein UseCase, zwei Oberflächen', link: '/de/explanation/one-usecase-two-surfaces' },
-      { text: 'Feldversuchs-Methodik',         link: '/de/explanation/field-trial-methodology' },
+      { text: 'Ein Use-Case, zwei Oberflächen', link: '/de/explanation/one-usecase-two-surfaces' },
+      { text: 'Field-Trial-Methodik',         link: '/de/explanation/field-trial-methodology' },
     ]}],
     '/de/reference/': [{ text: 'Referenz', items: [
       { text: 'Konfiguration',        link: '/de/reference/configuration' },
       { text: 'Framework-Module',     link: '/de/reference/framework-modules' },
-      { text: 'REST API',             link: '/de/reference/api' },
+      { text: 'REST-API',             link: '/de/reference/api' },
     ]}],
   }
 }
@@ -458,7 +458,7 @@ function sidebarJa() {
       text: 'テスト・リリース',
       items: [
         { text: 'テストを実行する',                   link: '/ja/how-to/run-tests' },
-        { text: '実DB統合テストの実行',               link: '/ja/how-to/run-integration-tests' },
+        { text: '実 DB 統合テストの実行',               link: '/ja/how-to/run-integration-tests' },
         { text: 'リリースと PyPI 公開',               link: '/ja/how-to/release-and-publish' },
       ],
     }],
@@ -468,7 +468,7 @@ function sidebarJa() {
         { text: 'アーキテクチャ概要',        link: '/ja/explanation/architecture' },
         { text: '設計思想と PHP との対応',   link: '/ja/explanation/design-philosophy' },
         { text: '1 つの UseCase、2 つのサーフェス（HTTP + MCP）', link: '/ja/explanation/one-usecase-two-surfaces' },
-        { text: 'フィールドトライアル方法論', link: '/ja/explanation/field-trial-methodology' },
+        { text: 'Field Trial 方法論', link: '/ja/explanation/field-trial-methodology' },
       ],
     }],
     '/ja/reference/': [{
@@ -541,7 +541,7 @@ export default defineConfig({
           text: 'GitHub でこのページを編集',
         },
         footer: {
-          message: 'MIT ライセンスの下でリリースされています。',
+          message: 'MIT ライセンスの下で公開されています。',
           copyright: 'Copyright © 2026 hideyukiMORI',
         },
       },
@@ -552,8 +552,8 @@ export default defineConfig({
       themeConfig: {
         nav: navFr(),
         sidebar: sidebarFr(),
-        editLink: { pattern: 'https://github.com/hideyukiMORI/nene2-python/edit/main/docs/:path', text: 'Éditer cette page sur GitHub' },
-        footer: { message: 'Publié sous la licence MIT.', copyright: 'Copyright © 2026 hideyukiMORI' },
+        editLink: { pattern: 'https://github.com/hideyukiMORI/nene2-python/edit/main/docs/:path', text: 'Modifier cette page sur GitHub' },
+        footer: { message: 'Publié sous licence MIT.', copyright: 'Copyright © 2026 hideyukiMORI' },
       },
     },
     zh: {
@@ -562,8 +562,8 @@ export default defineConfig({
       themeConfig: {
         nav: navZh(),
         sidebar: sidebarZh(),
-        editLink: { pattern: 'https://github.com/hideyukiMORI/nene2-python/edit/main/docs/:path', text: '在 GitHub 上编辑此页面' },
-        footer: { message: '根据 MIT 许可证发布。', copyright: 'Copyright © 2026 hideyukiMORI' },
+        editLink: { pattern: 'https://github.com/hideyukiMORI/nene2-python/edit/main/docs/:path', text: '在 GitHub 上编辑此页' },
+        footer: { message: '基于 MIT 许可证发布。', copyright: 'Copyright © 2026 hideyukiMORI' },
       },
     },
     'pt-br': {

@@ -1,4 +1,4 @@
-# Guide pratique : choisir un schéma de concurrence
+# How-to : Choisir un pattern de concurrence
 
 Un guide qui synthétise les résultats de FT188 (threading) à FT192 (asyncio).
 Dans nene2-python, la **couche UseCase est indépendante de HTTP**, donc le choix du modèle de
@@ -14,7 +14,7 @@ concurrence se fait dans le UseCase ou la couche handler HTTP.
 | Exécuter un UseCase sans bloquer la boucle d'événements | `AsyncUseCaseProtocol` | FT6, FT14 |
 | Déléguer du travail CPU à un thread | `asyncio.to_thread()` ou `ThreadPoolExecutor` | FT188, FT191 |
 | Déléguer du travail CPU à un processus | `ProcessPoolExecutor` / `multiprocessing` | FT190, FT191 |
-| Exécuter une commande externe en arrière-plan | `subprocess` (`shell=False` + allowlist) | FT189 |
+| Exécuter une commande externe en arrière-plan | `subprocess` (`shell=False` + liste blanche) | FT189 |
 | Cache partagé en mémoire | `TtlCache[V]` (thread-safe) | FT119, FT171 |
 
 ---
@@ -53,9 +53,9 @@ Sous le GIL, le threading ne convient pas au parallélisme CPU, mais il est util
 **Règles obligatoires** (CLAUDE.md / diagnostic de sécurité FT189) :
 
 1. `shell=False` uniquement
-2. Vérifier que le nom de la commande figure dans une allowlist
-3. Définir un timeout et une limite de taille pour stdout
-4. `# noqa: S603` pour ruff uniquement après la vérification de l'allowlist (indiquer la raison dans la docstring)
+2. Vérifier que le nom de la commande figure dans une liste blanche
+3. Définir un délai d'expiration et une limite de taille pour stdout
+4. `# noqa: S603` pour ruff uniquement après la vérification de la liste blanche (indiquer la raison dans la docstring)
 
 ---
 

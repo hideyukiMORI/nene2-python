@@ -1,6 +1,6 @@
 # How-to: Nebenläufigkeitsmuster auswählen
 
-Ein Leitfaden, der die Erkenntnisse von FT188 (Threading) bis FT192 (asyncio) zusammenfasst. In nene2-python ist die **UseCase-Schicht HTTP-unabhängig**, sodass die Wahl der Nebenläufigkeit im UseCase oder in der HTTP-Handler-Schicht getroffen wird.
+Ein Leitfaden, der die Erkenntnisse von FT188 (Threading) bis FT192 (asyncio) zusammenfasst. In nene2-python ist die **Use-Case-Schicht HTTP-unabhängig**, sodass die Wahl der Nebenläufigkeit im Use-Case oder in der HTTP-Handler-Schicht getroffen wird.
 
 ---
 
@@ -9,7 +9,7 @@ Ein Leitfaden, der die Erkenntnisse von FT188 (Threading) bis FT192 (asyncio) zu
 | Anwendungsfall | Empfehlung | FT |
 |---|---|---|
 | Auf I/O innerhalb eines FastAPI-Handlers warten | `async def` + `await` | FT192 |
-| Einen UseCase ausführen, ohne die Event-Loop zu blockieren | `AsyncUseCaseProtocol` | FT6, FT14 |
+| Einen Use-Case ausführen, ohne die Event-Loop zu blockieren | `AsyncUseCaseProtocol` | FT6, FT14 |
 | CPU-intensive Arbeit in einen Thread auslagern | `asyncio.to_thread()` oder `ThreadPoolExecutor` | FT188, FT191 |
 | CPU-intensive Arbeit in einen Prozess auslagern | `ProcessPoolExecutor` / `multiprocessing` | FT190, FT191 |
 | Externen Befehl im Hintergrund ausführen | `subprocess` (`shell=False` + Allowlist) | FT189 |
@@ -59,9 +59,9 @@ Unter dem GIL ist dies für CPU-Parallelismus ungeeignet, aber nützlich als Br�
 
 | Schicht | Nebenläufigkeit |
 |---|---|
-| UseCase | `AsyncUseCaseProtocol` oder rein synchron (mit InMemory-Repositories testbar) |
+| Use-Case | `AsyncUseCaseProtocol` oder rein synchron (mit InMemory-Repositorys testbar) |
 | HTTP | `async def`-Handler, `BackgroundTasks` ([background-tasks.md](background-tasks.md)) |
 | Middleware | Asynchrones ASGI; keine blockierende Arbeit innerhalb der Middleware |
-| MCP | UseCase direkt als Tool bereitstellen — Nebenläufigkeit bleibt innerhalb des UseCase |
+| MCP | Use-Case direkt als Tool bereitstellen — Nebenläufigkeit bleibt innerhalb des Use-Case |
 
 Detaillierte Berichte: [FT188](../field-trials/2026-05-field-trial-188.md) · [FT189](../field-trials/2026-05-field-trial-189.md) · [FT190](../field-trials/2026-05-field-trial-190.md) · [FT191](../field-trials/2026-05-field-trial-191.md) · [FT192](../field-trials/2026-05-field-trial-192.md)

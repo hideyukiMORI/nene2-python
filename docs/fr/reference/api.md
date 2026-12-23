@@ -15,7 +15,7 @@ Lister les notes avec pagination.
 
 **Paramètres de requête**
 
-| Paramètre | Type | Défaut | Description |
+| Paramètre | Type | Valeur par défaut | Description |
 |---|---|---|---|
 | `limit` | int | 20 | Nombre maximal de résultats (max 100) |
 | `offset` | int | 0 | Nombre de résultats à ignorer |
@@ -71,7 +71,7 @@ Supprimer une note. Retourne `204 No Content` / `404 Not Found`.
 
 ## Tags
 
-`/tags` suit le même schéma CRUD que les Notes.
+`/tags` suit le même pattern CRUD que les Notes.
 
 | Méthode | Chemin | Description |
 |---|---|---|

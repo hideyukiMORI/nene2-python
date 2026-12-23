@@ -19,7 +19,7 @@ touch src/example/<domain>/__init__.py
 | `repository.py` | `XxxRepositoryInterface(ABC)` + `InMemoryXxxRepository` |
 | `exceptions.py` | `XxxNotFoundException` + `XxxNotFoundExceptionHandler` |
 | `use_case.py` | 5 个 UseCase（List / Get / Create / Update / Delete）+ Input/Output DTO |
-| `handler.py` | `make_xxx_router()` — 解析 → UseCase → 响应 |
+| `handler.py` | `make_xxx_router()`——解析 → UseCase → 响应 |
 | `sqlalchemy_repository.py` | SQL 后端实现 |
 
 ### 3. 将表添加到 schema.py
@@ -81,9 +81,9 @@ uv run ruff format --check src/ tests/
 | 实体类 | PascalCase | `Note`、`Tag`、`Comment` |
 | UseCase 输入 DTO | `XxxInput` | `CreateNoteInput` |
 | 异常 | `XxxNotFoundException` | `NoteNotFoundException` |
-| Handler 工厂 | `make_xxx_router()` | `make_note_router()` |
+| 处理器工厂 | `make_xxx_router()` | `make_note_router()` |
 
 ## 参考实现
 
-- `src/example/note/` — 基础 CRUD 领域
-- `src/example/comment/` — 含外键（`note_id`）的嵌套领域
+- `src/example/note/`——基础 CRUD 领域
+- `src/example/comment/`——含外键（`note_id`）的嵌套领域

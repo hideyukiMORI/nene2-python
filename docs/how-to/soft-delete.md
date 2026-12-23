@@ -91,6 +91,6 @@ Returning `deleted_at` only on admin endpoints is the recommended design.
 
 ---
 
-## See also
+## Related
 
 - FT110: `docs/field-trials/2026-05-field-trial-110.md`

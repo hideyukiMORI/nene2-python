@@ -27,7 +27,7 @@ def create_user(body: CreateUserBody, background_tasks: BackgroundTasks) -> JSON
 
 ## 2. EventBus 模式：从 UseCase 发布领域事件
 
-UseCase 发布事件，handler 订阅。UseCase 不感知 HTTP（不包含 BackgroundTasks）。
+UseCase 发布事件，处理器订阅。UseCase 不感知 HTTP（不包含 BackgroundTasks）。
 
 ```python
 from dataclasses import dataclass
@@ -76,7 +76,7 @@ event_bus.subscribe(UserCreatedEvent, on_user_created)
 
 ## 3. 结合 BackgroundTasks 和 EventBus
 
-在 HTTP handler 中使用 BackgroundTasks，在后台运行 EventBus handler。
+在 HTTP 处理器中使用 BackgroundTasks，在后台运行 EventBus 处理器。
 
 ```python
 @app.post("/users", status_code=201)
@@ -115,8 +115,8 @@ assert executed[0].email == "alice@example.com"
 
 ## 注意事项
 
-- `EventBus` 容易成为模块级全局变量。如果 handler 在多个测试之间不断累积，请用 `autouse` fixture 重置它。
-- 在 UseCase 内部发布事件时，通过构造函数参数传入 `EventBus`（构造函数注入）— 避免直接引用全局变量。
+- `EventBus` 容易成为模块级全局变量。如果处理器在多个测试之间不断累积，请用 `autouse` fixture 重置它。
+- 在 UseCase 内部发布事件时，通过构造函数参数传入 `EventBus`（构造函数注入）——避免直接引用全局变量。
 
 ---
 

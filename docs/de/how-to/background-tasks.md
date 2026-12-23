@@ -28,12 +28,12 @@ def create_order(
 
 ---
 
-## 2. Vom UseCase trennen
+## 2. Vom Use-Case trennen
 
-Um den UseCase HTTP-unabhängig zu halten, übergeben Sie `BackgroundTasks` nicht an ihn. Nehmen Sie das Ergebnis in der Handler-Schicht entgegen und fügen Sie die Aufgabe dort zu BackgroundTasks hinzu.
+Um den Use-Case HTTP-unabhängig zu halten, übergeben Sie `BackgroundTasks` nicht an ihn. Nehmen Sie das Ergebnis in der Handler-Schicht entgegen und fügen Sie die Aufgabe dort zu BackgroundTasks hinzu.
 
 ```python
-# ✅ der UseCase weiß nichts von BackgroundTasks
+# ✅ der Use-Case weiß nichts von BackgroundTasks
 class CreateOrderUseCase:
     def execute(self, body: CreateOrderInput) -> CreateOrderOutput:
         order = Order(...)

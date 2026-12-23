@@ -1,6 +1,6 @@
 # Un UseCase, deux surfaces (HTTP + MCP)
 
-La promesse centrale de NENE2 est d'être **"prêt à être exposé aux LLM"** : la même logique de
+La promesse centrale de NENE2 est d'être **« prêt à être exposé aux LLM »** : la même logique de
 domaine est exposée à la fois sous forme d'API JSON HTTP pour les applications *et* comme des outils
 [MCP](https://modelcontextprotocol.io/) pour les agents LLM — écrite une seule fois, sans duplication
 par surface. Cette page montre précisément comment, dans l'application de référence.
@@ -33,7 +33,7 @@ def create_note(title: str, body: str) -> dict:
 ```
 
 Même `CreateNoteUseCase`, même `CreateNoteInput`, même repository — seule la **frontière** diffère.
-Les DTOs `Input`/`Output` du UseCase *sont* le contrat pour les deux surfaces ; FastMCP dérive
+Les DTO `Input`/`Output` du UseCase *sont* le contrat pour les deux surfaces ; FastMCP dérive
 le schéma de l'outil depuis la signature de la fonction, FastAPI dérive le schéma OpenAPI depuis
 le corps Pydantic et le `response_model`.
 
@@ -68,10 +68,10 @@ reste à la frontière.
 | Aspect | Emplacement | Partagé avec MCP ? |
 |---|---|---|
 | Limites de longueur (`max_length`), contenu non vide | `CreateNoteInput.__post_init__` dans `use_case.py` | **Oui** |
-| Logique de création / lecture / mise à jour / suppression, sémantique "non trouvé" | UseCase + entité | **Oui** |
-| Parsing de la requête, forme/types des arguments | Corps Pydantic (HTTP) / signature FastMCP (MCP) | Propre à chaque surface |
+| Logique de création / lecture / mise à jour / suppression, sémantique « non trouvé » | UseCase + entité | **Oui** |
+| Analyse de la requête, forme/types des arguments | Corps Pydantic (HTTP) / signature FastMCP (MCP) | Propre à chaque surface |
 | Authentification, CORS, throttling | middleware dans `app.py` | Non |
-| Parsing de la pagination, formatage d'erreur RFC 9457 | Couche HTTP | Non |
+| Analyse de la pagination, formatage d'erreur RFC 9457 | Couche HTTP | Non |
 
 Le `CreateNoteBody` HTTP reflète `max_length` via la même constante `MAX_NOTE_TITLE_LENGTH` —
 la limite est donc déclarée une seule fois, documentée dans OpenAPI, *et* appliquée dans le domaine
@@ -83,7 +83,7 @@ tandis que le centre porte le domaine. La règle pratique pour les implémenteur
 > Si une règle doit s'appliquer aux **deux** surfaces, mettez-la dans le UseCase ou l'entité —
 > pas dans le handler. Une vérification qui ne vit que dans le handler HTTP ne **protège pas**
 > l'outil MCP. (C'est précisément pourquoi les vérifications de longueur et de contenu non vide ont été
-> déplacées dans les DTOs d'entrée — voir les tests de parité.)
+> déplacées dans les DTO d'entrée — voir les tests de parité.)
 
 ## Voir aussi
 

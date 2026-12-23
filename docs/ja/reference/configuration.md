@@ -27,11 +27,11 @@
 | `Content-Security-Policy` | `default-src 'self'` |
 | `Permissions-Policy` | `geolocation=(), microphone=()` |
 
-## レートリミット
+## レート制限
 
 | 変数 | デフォルト | 説明 |
 |---|---|---|
-| `THROTTLE_ENABLED` | `true` | レートリミットを有効化 |
+| `THROTTLE_ENABLED` | `true` | レート制限を有効化 |
 | `THROTTLE_LIMIT` | `60` | ウィンドウ内の最大リクエスト数 |
 | `THROTTLE_WINDOW` | `60` | ウィンドウの秒数 |
 
@@ -43,7 +43,7 @@
 |---|---|---|
 | `CORS_ENABLED` | `false` | CORS ミドルウェアを有効化 |
 | `CORS_ORIGINS` | `[]` | 許可オリジンのリスト — JSON 配列形式: `["https://a.com","https://b.com"]` |
-| `CORS_ALLOW_CREDENTIALS` | `false` | クレデンシャルを許可するか |
+| `CORS_ALLOW_CREDENTIALS` | `false` | 認証情報を許可するか |
 | `CORS_ALLOW_METHODS` | `["GET","POST","PUT","DELETE","OPTIONS"]` | 許可メソッド |
 | `CORS_ALLOW_HEADERS` | `["Content-Type","Authorization","X-Api-Key","X-Request-Id"]` | 許可ヘッダー |
 

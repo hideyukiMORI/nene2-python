@@ -4,7 +4,7 @@ Ein Muster für logisches Löschen mit einem `deleted_at: datetime | None`-Feld.
 
 ---
 
-## Domain-Entity
+## Domänenentität
 
 ```python
 from dataclasses import dataclass
@@ -21,7 +21,7 @@ class Article:
         return self.deleted_at is not None
 ```
 
-Die `is_deleted`-Property hält die Geschäftslogik in der Domain, sodass Aufrufer nicht über `deleted_at is not None` nachdenken müssen.
+Die `is_deleted`-Property hält die Geschäftslogik in der Domäne, sodass Aufrufer nicht über `deleted_at is not None` nachdenken müssen.
 
 ---
 
@@ -87,6 +87,6 @@ Es empfiehlt sich, `deleted_at` nur bei Admin-Endpunkten zurückzugeben.
 
 ---
 
-## Siehe auch
+## Verwandte Themen
 
 - FT110: `docs/field-trials/2026-05-field-trial-110.md`

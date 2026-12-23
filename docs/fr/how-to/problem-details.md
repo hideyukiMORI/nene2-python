@@ -1,4 +1,4 @@
-# Guide pratique : RFC 9457 Problem Details
+# How-to : RFC 9457 Problem Details
 
 ## Utilisation de base
 
@@ -39,7 +39,7 @@ Pour remplacer la `base_url` par défaut (`https://nene2.dev/problems/`) par une
 au projet, appelez `configure_problem_details()` une fois au démarrage de l'application.
 
 ```python
-# Dans la factory d'application, p. ex. app.py
+# Dans la factory d'application, ex. app.py
 from nene2.http import configure_problem_details
 
 configure_problem_details(base_url="https://api.myapp.com/problems/")

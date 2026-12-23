@@ -1,12 +1,12 @@
-# How-to: FastAPI Depends パターン
+# ハウツー: FastAPI Depends パターン
 
-FastAPI の `Depends()` の使い方と、`Annotated` スタイルに統一する方針を説明する。
+FastAPI の `Depends()` の使い方と、`Annotated` スタイルに統一する方針を説明します。
 
 ---
 
 ## 1. 2 つの Depends スタイル
 
-FastAPI には `Depends()` の書き方が 2 通りある。
+FastAPI には `Depends()` の書き方が 2 通りあります。
 
 ```python
 # スタイル A: = Depends(...) （デフォルト値スタイル）
@@ -26,7 +26,7 @@ def handler(
 
 ## 2. スタイル混在で起きる SyntaxError
 
-同じ関数で `= Depends(...)` の引数の後に `Annotated[T, Depends()]` の引数を置くと **SyntaxError** が発生する。
+同じ関数で `= Depends(...)` の引数の後に `Annotated[T, Depends()]` の引数を置くと **SyntaxError** が発生します。
 
 ```python
 # ❌ SyntaxError: parameter without a default follows parameter with a default
@@ -42,14 +42,14 @@ def list_articles(
 ) -> JSONResponse: ...
 ```
 
-Python の仕様として、デフォルト値を持つ引数の後にデフォルト値なしの引数は置けない。
-`Annotated[T, Depends()]` はデフォルト値を持たないため、`= Depends(...)` の後には書けない。
+Python の仕様として、デフォルト値を持つ引数の後にデフォルト値なしの引数は置けません。
+`Annotated[T, Depends()]` はデフォルト値を持たないため、`= Depends(...)` の後には書けません。
 
 ---
 
 ## 3. PaginationQueryParser の正しい使い方
 
-`PaginationQueryParser` は `Annotated[T, Depends()]` で使う。`as_depends()` は存在しない。
+`PaginationQueryParser` は `Annotated[T, Depends()]` で使います。`as_depends()` は存在しません。
 
 ```python
 from typing import Annotated
@@ -73,7 +73,7 @@ def list_items(
 
 ## 4. カスタムフィルター + ページネーション
 
-複数の `Depends()` パラメーターを組み合わせる場合はすべて `Annotated` スタイルで統一する。
+複数の `Depends()` パラメーターを組み合わせる場合はすべて `Annotated` スタイルで統一します。
 
 ```python
 from dataclasses import dataclass

@@ -54,9 +54,9 @@ async def get_user(
 
 ---
 
-## DI für einen UseCase mit externen Abhängigkeiten
+## DI für einen Use-Case mit externen Abhängigkeiten
 
-Benötigt ein UseCase ein Repository oder einen externen Client, injizieren Sie diese Abhängigkeit ebenfalls über Depends.
+Benötigt ein Use-Case ein Repository oder einen externen Client, injizieren Sie diese Abhängigkeit ebenfalls über Depends.
 
 ```python
 class FetchUserUseCase:
@@ -108,7 +108,7 @@ async def dashboard(
 `AsyncUseCaseProtocol` ist `@runtime_checkable`, aber `isinstance()` prüft nur das Vorhandensein eines `execute`-Attributs (und unterscheidet nicht zwischen synchron und asynchron).
 
 ```python
-# isinstance() gibt True auch für einen sync UseCase zurück (False Positive)
+# isinstance() gibt True auch für einen sync Use-Case zurück (False Positive)
 isinstance(sync_use_case, AsyncUseCaseProtocol)  # → True
 
 # die korrekte Methode zur Prüfung auf async

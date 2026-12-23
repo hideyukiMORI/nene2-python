@@ -1,4 +1,4 @@
-# How-to: benutzerdefinierte Auth-Middleware und request.state
+# How-to: Benutzerdefinierte Auth-Middleware und request.state
 
 Ein Muster, bei dem eine benutzerdefinierte Middleware Authentifizierungs-/Autorisierungsinformationen in `request.state` speichert und Handler sie über `Depends()` abrufen.
 
