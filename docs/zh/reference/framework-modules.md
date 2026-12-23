@@ -350,8 +350,10 @@ executor.write("INSERT INTO notes (title, body) VALUES (:t, :b)", {"t": "t", "b"
 | 操作 | 返回值 |
 |---|---|
 | 带 `AUTOINCREMENT` / `SERIAL` 的 `INSERT` | `lastrowid`——新行主键（始终 > 0） |
-| 无自增主键或多行 `INSERT` | `rowcount`——插入的行数 |
+| 无自增主键或多行 `INSERT` | 取决于驱动——不要依赖这个值 |
 | `UPDATE` / `DELETE` | `rowcount`——受影响的行数（未匹配时为 0） |
+
+对于多行 `INSERT`，SQLite 返回最后生成的 ID，MySQL 返回第一个。要统计插入的行数，请另外执行一次查询，不要使用返回值。
 
 使用 `lastrowid` 在单行 INSERT 后重建实体：
 

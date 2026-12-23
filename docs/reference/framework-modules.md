@@ -356,8 +356,10 @@ executor.write("INSERT INTO notes (title, body) VALUES (:t, :b)", {"t": "t", "b"
 | Operation | Return value |
 |---|---|
 | `INSERT` with `AUTOINCREMENT` / `SERIAL` | `lastrowid` — the new row's primary key (always > 0) |
-| `INSERT` without auto-PK, or multi-row `INSERT` | `rowcount` — number of rows inserted |
+| `INSERT` without auto-PK, or multi-row `INSERT` | Driver-dependent — do not rely on it |
 | `UPDATE` / `DELETE` | `rowcount` — rows affected (0 if nothing matched) |
+
+For a multi-row `INSERT`, SQLite returns the last generated ID and MySQL returns the first. To count inserted rows, run a separate query instead of using the return value.
 
 Use `lastrowid` to reconstruct the entity after a single-row INSERT:
 

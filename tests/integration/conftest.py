@@ -11,7 +11,7 @@ import os
 from collections.abc import Iterator
 
 import pytest
-from sqlalchemy import Column, Integer, MetaData, Table, Text, create_engine
+from sqlalchemy import Column, Integer, MetaData, String, Table, Text, create_engine
 
 from nene2.database import SqlAlchemyQueryExecutor
 
@@ -30,6 +30,14 @@ Table(
     Column("id", Integer, primary_key=True, autoincrement=True),
     Column("title", Text, nullable=False),
     Column("body", Text, nullable=False),
+)
+# A table with no auto-generated key: INSERT touches no sequence, so on PostgreSQL
+# ``lastval()`` has nothing to report for it.
+Table(
+    "labels",
+    _metadata,
+    Column("code", String(32), primary_key=True),
+    Column("name", Text, nullable=False),
 )
 
 
