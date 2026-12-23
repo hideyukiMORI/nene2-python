@@ -11,7 +11,7 @@ import os
 from collections.abc import Iterator
 
 import pytest
-from sqlalchemy import Column, Integer, MetaData, Table, Text, create_engine
+from sqlalchemy import Column, Integer, MetaData, String, Table, Text, create_engine
 
 from nene2.database import SqlAlchemyQueryExecutor
 
@@ -36,7 +36,7 @@ Table(
 Table(
     "labels",
     _metadata,
-    Column("code", Text, primary_key=True),
+    Column("code", String(32), primary_key=True),
     Column("name", Text, nullable=False),
 )
 
