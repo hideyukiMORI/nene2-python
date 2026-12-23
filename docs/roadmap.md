@@ -88,7 +88,7 @@ Reach feature parity with the PHP version of NENE2, then build on it with a fram
 - [x] `SecurityHeadersMiddleware` (X-Content-Type-Options, X-Frame-Options, Referrer-Policy, CSP)
 - [x] `RequestIdMiddleware` (sets a UUID v4 in X-Request-Id)
 - [x] `RequestLoggingMiddleware` (structured logging with structlog, including the Request ID)
-- [x] `RequestSizeLimitMiddleware` (body size limit, 1MB by default)
+- [x] `RequestSizeLimitMiddleware` (body size limit, 1 MB by default)
 - [x] `ThrottleMiddleware` / `RateLimitMiddleware` (fixed window, InMemory storage)
 - [x] CORS: Read the settings for FastAPI's built-in middleware from `AppSettings`
 - [x] `structlog` setup (JSON output, Request ID correlation)

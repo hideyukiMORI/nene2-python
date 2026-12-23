@@ -546,7 +546,7 @@ raise ValidationException(errors)
 
 ### `TtlCache[V]`
 
-线程安全的内存缓存，支持为每个键单独设置 TTL 过期。适用于幂等性键、短期查询结果或限流辅助数据。
+线程安全的内存缓存，支持为每个键单独设置 TTL 过期。适用于幂等键、短期查询结果或限流辅助数据。
 
 ```python
 from nene2.cache import TtlCache

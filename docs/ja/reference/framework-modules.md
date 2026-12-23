@@ -279,7 +279,7 @@ setup_middlewares(
 | シンボル | 役割 |
 |---|---|
 | `RateLimitStorageProtocol` | スロットルのカウンター用の差し替え可能なストレージ |
-| `InMemoryRateLimitStorage` | 既定のプロセス内実装 |
+| `InMemoryRateLimitStorage` | デフォルトのプロセス内実装 |
 | `ThrottleMiddleware` | 独自のバックエンドを使うための `storage=` を任意で受け取る |
 
 ---
@@ -309,7 +309,7 @@ verifier.verify("wrong")    # False
 
 ### `CompositeAuthMiddleware`
 
-複数の認証方式を併用するための、パスの prefix ごとのルール（例: `/api/*` は Bearer、`/internal/*` は API Key）。
+複数の認証方式を併用するための、パスのプレフィックスごとのルール（例: `/api/*` は Bearer、`/internal/*` は API Key）。
 
 ```python
 from nene2.auth import CompositeAuthMiddleware, CompositeAuthRule, bearer_check, api_key_check
@@ -325,7 +325,7 @@ app.add_middleware(
 
 ### `LocalTokenIssuer` / `LocalBearerJwtVerifier`
 
-HMAC 署名付き bearer トークンの開発用ヘルパー（`src/example/` の保護ルートを参照）。
+HMAC 署名付き Bearer Token の開発用ヘルパー（`src/example/` の保護ルートを参照）。
 
 ### `make_require_auth()`
 
@@ -550,7 +550,7 @@ raise ValidationException(errors)
 
 ### `TtlCache[V]`
 
-キーごとに TTL で失効する、スレッドセーフなインメモリキャッシュ。冪等キー、短期間だけ保持する参照結果、レートリミットの補助データなどに使います。
+キーごとに TTL で失効する、スレッドセーフなインメモリキャッシュ。冪等性キー、短期間だけ保持する参照結果、レートリミットの補助データなどに使います。
 
 ```python
 from nene2.cache import TtlCache

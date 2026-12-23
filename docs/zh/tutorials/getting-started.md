@@ -47,7 +47,7 @@ curl http://localhost:8080/examples/notes
 uv run pytest
 ```
 
-所有测试应全部通过。
+所有测试都应通过。
 
 ## 下一步
 

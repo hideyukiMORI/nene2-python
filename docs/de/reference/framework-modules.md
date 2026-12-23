@@ -195,7 +195,7 @@ app.add_middleware(
 | `SecurityHeadersMiddleware` | `nene2.middleware.security_headers` | Sicherheits-Response-Header hinzufügen |
 | `RequestIdMiddleware` | `nene2.middleware.request_id` | `X-Request-ID` generieren / weitergeben |
 | `RequestLoggingMiddleware` | `nene2.middleware.request_logging` | Strukturiertes Anfrage-/Antwort-Logging |
-| `RequestSizeLimitMiddleware` | `nene2.middleware.request_size_limit` | Zu große Request-Bodies ablehnen |
+| `RequestSizeLimitMiddleware` | `nene2.middleware.request_size_limit` | Zu große Request-Bodys ablehnen |
 | `ThrottleMiddleware` | `nene2.middleware.throttle` | Festfenster-Rate-Limiting pro IP |
 
 #### `add_middleware`-Argumente
