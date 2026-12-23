@@ -45,7 +45,7 @@
 | `CORS_ORIGINS` | `[]` | 允许的来源（JSON 数组） |
 | `CORS_ALLOW_CREDENTIALS` | `false` | 允许凭据 |
 | `CORS_ALLOW_METHODS` | `["GET","POST","PUT","DELETE","OPTIONS"]` | 允许的方法 |
-| `CORS_ALLOW_HEADERS` | `["Content-Type","Authorization","X-Api-Key","X-Request-Id"]` | 允许的头部 |
+| `CORS_ALLOW_HEADERS` | `["Content-Type","Authorization","X-Api-Key","X-Request-Id"]` | 允许的请求头 |
 
 > **禁止使用 `CORS_ORIGINS=*`。** 请始终指定明确的来源。
 

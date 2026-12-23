@@ -23,7 +23,7 @@ features:
 
   - icon: ⚡
     title: FastAPI + 异步支持
-    details: ASGI 原生，通过 AsyncUseCaseProtocol 支持非阻塞 I/O。使用 asyncio.gather 进行并发仓库调用。
+    details: ASGI 原生，通过 AsyncUseCaseProtocol 支持非阻塞 I/O。使用 asyncio.gather 进行并发仓储调用。
 
   - icon: 🤖
     title: 内置 MCP
@@ -31,7 +31,7 @@ features:
 
   - icon: 🏛️
     title: 整洁架构
-    details: HTTP Handler → UseCase → RepositoryInterface → SQLAlchemy。每层都可使用 InMemory 仓库独立测试。
+    details: HTTP Handler → UseCase → RepositoryInterface → SQLAlchemy。每层都可使用 InMemory 仓储独立测试。
 
   - icon: 🛡️
     title: 安全优先

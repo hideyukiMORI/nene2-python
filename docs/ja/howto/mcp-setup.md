@@ -69,7 +69,7 @@ Claude Desktop は Windows で動作しますが、プロジェクトは WSL2 �
 }
 ```
 
-> パスはすべて **WSL の Linux パス**（例: `/home/user/...`）で指定します。
+> パスはすべて、Windows のパスではなく **WSL の Linux パス**（例: `/home/user/...`）で指定します。
 > `DB_NAME` も Linux パスにすることで、SQLite ファイルが WSL 内に作成されます。
 > `WSLENV` は、`wsl` が WSL 内に渡す変数の一覧です。これがないと、`DB_ADAPTER` と `DB_NAME` はサーバーに届きません。
 

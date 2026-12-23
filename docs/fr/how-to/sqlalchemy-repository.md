@@ -203,8 +203,8 @@ if affected == 0:
     raise BookNotFoundException(book_id)
 ```
 
-> `lastrowid` est toujours un `int` positif pour les INSERTs d'une seule ligne sur SQLite,
-> MySQL et PostgreSQL. Ce n'est pas un ID de ligne fiable pour les INSERTs multi-lignes ou quand la table n'a pas de
+> `lastrowid` est toujours un `int` positif pour les INSERT d'une seule ligne sur SQLite,
+> MySQL et PostgreSQL. Ce n'est pas un ID de ligne fiable pour les INSERT multi-lignes ou quand la table n'a pas de
 > colonne `AUTOINCREMENT` / `SERIAL` — évitez ces cas si vous avez besoin de l'ID en retour.
 
 ---

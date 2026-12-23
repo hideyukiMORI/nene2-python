@@ -246,7 +246,7 @@ class SqlAlchemyPostRepository(PostRepositoryInterface):
         return _to_post(row)
 ```
 
-> Die Prüfung `if row is None: raise RuntimeError(...)` ist nötig, weil `fetch_one()` `dict | None` zurückgibt. Direkt nach dem INSERT kann die Zeile nicht tatsächlich `None` sein — die Prüfung dient dazu, den Typprüfer zufriedenzustellen. Verwenden Sie bevorzugt `RuntimeError` statt `assert`: `assert` wird durch `python -O` entfernt und in Nicht-Test-Code von der ruff-Regel S101 beanstandet.
+> Die Prüfung `if row is None: raise RuntimeError(...)` ist nötig, weil `fetch_one()` `dict | None` zurückgibt. Direkt nach dem INSERT kann die Zeile in der Praxis nicht `None` sein — die Prüfung dient dazu, den Typprüfer zufriedenzustellen. Verwenden Sie bevorzugt `RuntimeError` statt `assert`: `assert` wird durch `python -O` entfernt und außerhalb von Testcode von der ruff-Regel S101 beanstandet.
 
 ### InMemory-Repository mit datetime
 

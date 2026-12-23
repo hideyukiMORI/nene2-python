@@ -63,7 +63,7 @@ Ces FT ont la valeur la plus durable car ils servent également de **liste de co
 
 ---
 
-## Point d'arrivée — ce que "terminé" signifie
+## Point d'arrivée — ce que « terminé » signifie
 
 Le balayage exhaustif de la stdlib n'était pas censé s'exécuter indéfiniment, et dès la Phase 2 la
 **surface de la bibliothèque standard pertinente pour la sécurité est couverte** (sérialisation,
